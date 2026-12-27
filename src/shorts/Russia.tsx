@@ -15,7 +15,7 @@ const NAVY = '#1d3a4c';
 
 const map = makeMap(
   geoConicEqualArea().parallels([50, 70]).rotate([-100, 0]).center([0, 62]).scale(880).translate(CENTER)
-    .clipExtent([[-900, -900], [2000, 2700]]),
+    .clipExtent([[-500, -700], [1700, 2100]]),
 );
 // Modern Russia only. The annexed Crimean peninsula is left out, as on UN maps.
 const inside = ([x, y]: number[]) => x > 32 && x < 36.8 && y > 44 && y < 46.3;
@@ -63,7 +63,7 @@ const rivers = [
   [[106, 54], [108, 58], [116, 60.3], [125, 60.5], [129.7, 62], [125, 65], [124, 69.5], [127, 72.5]],
 ].map((r) => map.line(r as LonLat[]));
 
-const Held: React.FC<{show: Record<string, number>; zoom: number; dim?: number}> = ({show, zoom, dim = 0}) => {
+const Held: React.FC<{show: Record<string, number>; zoom: number; dim?: number; full?: number}> = ({show, zoom, dim = 0, full = 0}) => {
   const on = Object.keys(steps).filter((k) => (show[k] ?? 0) > 0);
   return (
     <g>
@@ -84,6 +84,8 @@ const Held: React.FC<{show: Record<string, number>; zoom: number; dim?: number}>
           )),
         )}
       </g>
+      {/* Today's whole country, for the opening and the ending */}
+      {full > 0 ? <path d={russia} fill={RED} opacity={full} /> : null}
       {rivers.map((r) => (
         <path key={r} d={r} fill="none" stroke="#5f9db5" strokeWidth={3.4 / zoom} strokeLinecap="round" />
       ))}
@@ -199,7 +201,7 @@ export const Russia: React.FC = () => {
     <Shell id="russia" theme={theme}>
       {!on(6) && !on(12, 13) ? (
         <MapView map={map} camera={camera}>
-          <Held show={held} zoom={z} dim={on(10) ? 0.35 * p(10, 0, 20) : 0} />
+          <Held show={held} zoom={z} dim={on(10) ? 0.35 * p(10, 0, 20) : 0} full={on(0) ? p(0, 30, 16) : on(1) || f >= at(14) ? 1 : 0} />
           {on(7, 9) ? <Draw d={route} p={trek} color={theme.ink} width={6 / z} /> : null}
         </MapView>
       ) : null}

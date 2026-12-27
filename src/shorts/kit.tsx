@@ -235,13 +235,35 @@ export const country = (name: string) => {
 
 export const CENTER: XY = [540, 900];
 
+// Full coastlines are slow to draw on every frame. This drops points closer
+// together than "step" pixels and islands smaller than "tiny" pixels.
+const simplify = (d: string, step: number, tiny: number) =>
+  d
+    .split('M')
+    .slice(1)
+    .map((ring) => {
+      const pts = ring.replace('Z', '').split('L').map((p) => p.split(',').map(Number));
+      const xs = pts.map((p) => p[0]);
+      const ys = pts.map((p) => p[1]);
+      if (Math.max(...xs) - Math.min(...xs) < tiny && Math.max(...ys) - Math.min(...ys) < tiny) return '';
+      const kept = [pts[0]];
+      for (const p of pts) {
+        const last = kept[kept.length - 1];
+        if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= step) kept.push(p);
+      }
+      return kept.length < 3 ? '' : `M${kept.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L')}Z`;
+    })
+    .join('');
+
 export const makeMap = (projection: GeoProjection) => {
   const path = geoPath(projection);
   const project = (p: LonLat) => projection(p) as XY;
+  const land = path(landGeo) as string;
   return {
     project,
-    land: path(landGeo) as string,
-    shape: (geo: any) => path(geo) as string,
+    land: simplify(land, 1.2, 3),
+    coast: simplify(land, 7, 14),
+    shape: (geo: any) => simplify(path(geo) as string, 1.2, 3),
     line: (pts: LonLat[]) => line().curve(curveCatmullRom.alpha(0.5))(pts.map(project)) as string,
     area: (pts: LonLat[]) => line().curve(curveCatmullRomClosed.alpha(0.5))(pts.map(project)) as string,
     look: (p: LonLat, zoom: number): Camera => {
@@ -274,13 +296,13 @@ export const MapView: React.FC<{map: MapKit; camera: Camera; children?: React.Re
     <AbsoluteFill style={{backgroundColor: t.sea}}>
       <svg width={1080} height={1920} style={{position: 'absolute'}}>
         <g transform={`translate(${CENTER[0]} ${CENTER[1]}) scale(${c.zoom}) translate(${-c.x} ${-c.y})`}>
-          {[46, 30, 15].map((w, i) => (
+          {[42, 20].map((w, i) => (
             <path
               key={w}
-              d={map.land}
+              d={map.coast}
               fill="none"
               stroke={t.ripple}
-              strokeOpacity={0.3 + i * 0.2}
+              strokeOpacity={0.4 + i * 0.3}
               strokeWidth={w / c.zoom}
               strokeLinejoin="round"
             />
