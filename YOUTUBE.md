@@ -3,6 +3,18 @@
 Copy the title and description for each video. When you upload, answer YouTube's
 "altered or synthetic content" question yourself; the narration is an AI voice.
 
+## New look (trial): plassey-short.mp4
+
+**Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
+
+**Description:**
+23 June 1757. Nawab Siraj-ud-Daulah ke paas 50,000 sainik. Company ke paas sirf 3,000. Phir bhi Company jeeti, kyunki jung maidan mein nahi, saude mein jeeti gayi thi.
+Sainikon ki ginti alag kitaabon mein thodi alag milti hai. Pagdi wali baat purane kisson se hai.
+Pictures: Wikimedia Commons (public domain). "Clive Examining the Enemy's Lines", R. Caton Woodville / Raphael Tuck & Son, CC BY 4.0, cut out from the original.
+Mir Jafar ne sahi kiya ya galat? Comment karo.
+
+#history #plassey #indianhistory #bengal #hinglish
+
 ## 1. mughal-empire-short.mp4
 
 **Title:** 12,000 sainik se 40 lakh sq km: Mughal Empire ki kahani #shorts
