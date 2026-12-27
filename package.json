@@ -9,6 +9,7 @@
     "dev": "npm run scan && remotion studio",
     "render": "npm run scan && remotion render Reel out/reel.mp4",
     "sound:mughal": "node scripts/mughal-sound.mjs",
+    "sound:shorts": "node scripts/shorts-sound.mjs",
     "render:mughal": "remotion render MughalEmpire out/mughal-empire.mp4",
     "upgrade": "remotion upgrade",
     "vendor:ffmpeg": "node scripts/vendor-ffmpeg.mjs"

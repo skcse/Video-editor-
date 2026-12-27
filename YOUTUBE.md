@@ -1,0 +1,57 @@
+# YouTube text for the shorts
+
+Copy the title and description for each video. When you upload, answer YouTube's
+"altered or synthetic content" question yourself; the narration is an AI voice.
+
+## 1. mughal-empire-short.mp4
+
+**Title:** 12,000 sainik se 40 lakh sq km: Mughal Empire ki kahani #shorts
+
+**Description:**
+Babur ke 12,000 sainik, Panipat 1526, Humayun ki haar, Akbar ke teen raaz, aur Aurangzeb ke baad sab kaise bikhra.
+Map ki seemaayein lagbhag hain.
+Aap ka favourite badshah kaun? Comment karo.
+
+#history #mughal #akbar #indianhistory #hinglish
+
+## 2. egypt-short.mp4
+
+**Title:** Egypt itna khaali kyun hai? 95% log sirf ek patti mein! #shorts
+
+**Description:**
+Egypt India ka lagbhag ek-tihaai hai, par zyadatar log Nile ke paas rehte hain. Kyun? Nile, baadh, Aswan Dam aur nayi rajdhani ki kahani, ek minute mein.
+Agla desh kaunsa? Comment karo.
+
+#egypt #nile #geography #history #hinglish
+
+## 3. russia-short.mp4
+
+**Title:** Russia itna bada kaise bana? Jawab: fur! #shorts
+
+**Description:**
+Moscow ek chhota raajya tha. Phir Kazan, Siberia, Pacific, aur Alaska bhi! 1480 se aaj tak, ek minute mein.
+Laal ilaaka har samay ka lagbhag kabza dikhata hai, aur sirf aaj ke Russia ke andar.
+Agla desh kaunsa? Comment karo.
+
+#russia #siberia #history #geography #hinglish
+
+## 4. east-india-company-short.mp4
+
+**Title:** Ek company ne India kaise jeet liya? #shorts
+
+**Description:**
+1600 mein London ki ek company vyapaar karne nikli. Plassey, Mir Jafar, Bengal ka tax, 2 lakh ki fauj, aur 1857.
+Map ki seemaayein lagbhag hain. 1770 ke akaal mein kitne log mare, is par andaaze alag hain: 12 lakh se 1 crore.
+Agli kahani kaunsi? Comment karo.
+
+#eastindiacompany #plassey #indianhistory #history #hinglish
+
+## 5. america-short.mp4
+
+**Title:** America ameer, Latin America peeche. Kyun? 3 kaaran #shorts
+
+**Description:**
+Sona-chaandi, zameen aur bhoogol: teen kaaran jin par historians aaj bhi behas karte hain. GDP per person 2024 mein lagbhag 8 guna farak (World Bank, current US dollars).
+Sabse bada kaaran kaunsa? Comment karo.
+
+#america #latinamerica #economy #history #hinglish

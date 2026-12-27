@@ -127,3 +127,22 @@ npm run sound:mughal    # rebuilds the soundtrack (needs ffmpeg)
 - `src/history/geo.ts` holds the map. Coastlines are from Natural Earth; the
   empire's borders are approximate and drawn by hand.
 - Army sizes and area are estimates, and sources differ on them.
+
+## Narrated shorts
+
+Five one-minute videos with a Hindi voice: `Egypt`, `Russia`, `Company`
+(East India Company), `America` and `Mughal`.
+
+```bash
+npx remotion render Egypt out/egypt-short.mp4   # or any name above
+npm run sound:shorts                            # rebuilds the music (needs ffmpeg)
+```
+
+- `src/shorts/scripts.json` holds the captions and the Hindi text for the voice.
+- `scripts/voice.py` records the voice with Kokoro (Apache 2.0) on your own
+  computer and writes `timing.json`; the pictures follow those timings. Setup
+  is at the top of the file.
+- `src/shorts/kit.tsx` holds the shared captions, map and labels. Each video
+  has its own file next to it.
+- `YOUTUBE.md` has a title, description and hashtags for each one.
+- Borders are approximate, and several numbers are estimates.

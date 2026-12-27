@@ -319,7 +319,8 @@ const scenes: [number, number, React.FC, boolean][] = [
   [S.fall, MUGHAL_DURATION, Fall, true],
 ];
 
-export const MughalEmpire: React.FC = () => {
+// The pictures alone, so the narrated version can reuse them.
+export const MughalScenes: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.sea}}>
       {scenes.map(([from, to, Scene, isMap]) => (
@@ -331,11 +332,17 @@ export const MughalEmpire: React.FC = () => {
       <Sequence from={S.battle} durationInFrames={S.humayun - S.battle}>
         <BattleTitle />
       </Sequence>
-      <Captions lines={captions} />
-      <Audio src={staticFile('history/mughal-sound.mp3')} />
     </AbsoluteFill>
   );
 };
+
+export const MughalEmpire: React.FC = () => (
+  <AbsoluteFill>
+    <MughalScenes />
+    <Captions lines={captions} />
+    <Audio src={staticFile('history/mughal-sound.mp3')} />
+  </AbsoluteFill>
+);
 
 const BattleTitle: React.FC = () => {
   const p = prog(useCurrentFrame(), 2, 16);

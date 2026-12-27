@@ -1,0 +1,109 @@
+{
+  "egypt": {
+    "lines": [
+      {"t": "Egypt, India ka lagbhag *ek-tihaai* hai.", "hi": "इजिप्ट, इंडिया का लगभग एक तिहाई है।", "cut": 2},
+      {"t": "Phir bhi *95%* log is patli patti mein rehte hain.", "hi": "फिर भी पंचानवे प्रतिशत लोग इस पतली पट्टी में रहते हैं।", "cut": 1},
+      {"t": "Baaki desh lagbhag *khaali* hai. Kyun?", "hi": "बाकी देश लगभग खाली है। क्यों?"},
+      {"t": "Jawab hai ek nadi: *Nile.*", "hi": "जवाब है एक नदी: नाइल।", "cut": 2},
+      {"t": "Egypt ka zyadatar hissa *registaan* hai.", "hi": "इजिप्ट का ज़्यादातर हिस्सा रेगिस्तान है।"},
+      {"t": "Aswan mein saal bhar baarish *na* *ke* *barabar.*", "hi": "असवान में साल भर बारिश, ना के बराबर।"},
+      {"t": "Par Nile *hazaaron* *km* door se paani laati hai.", "hi": "पर नाइल हज़ारों किलोमीटर दूर से पानी लाती है।"},
+      {"t": "Purane zamaane mein har saal *baadh* aati thi.", "hi": "पुराने ज़माने में हर साल बाढ़ आती थी।", "cut": 1},
+      {"t": "Baadh jaati, par *kaali* *mitti* chhod jaati.", "hi": "बाढ़ जाती, पर काली मिट्टी छोड़ जाती।"},
+      {"t": "Usi mitti par kheti hui, aur *pyramid* bane.", "hi": "उसी मिट्टी पर खेती हुई, और पिरामिड बने।"},
+      {"t": "1970 mein *Aswan* *Dam* ne baadh rok di.", "hi": "उन्नीस सौ सत्तर में, असवान डैम ने बाढ़ रोक दी।", "cut": 1},
+      {"t": "Ab log *10* *crore* se zyada, par zameen wahi.", "hi": "अब लोग दस करोड़ से ज़्यादा, पर ज़मीन वही।", "cut": 1},
+      {"t": "Isliye registaan mein *nayi* *rajdhani* ban rahi hai.", "hi": "इसलिए रेगिस्तान में नई राजधानी बन रही है।"},
+      {"t": "Aur upar, *Ethiopia* ne apna bada dam bana liya.", "hi": "और ऊपर, इथियोपिया ने अपना बड़ा डैम बना लिया।", "cut": 1},
+      {"t": "Egypt ko darr hai: paani *kam* na ho jaaye.", "hi": "इजिप्ट को डर है: पानी कम ना हो जाए।"},
+      {"t": "5,000 saal baad bhi, Egypt matlab *Nile.*", "hi": "पाँच हज़ार साल बाद भी, इजिप्ट मतलब नाइल।", "cut": 2},
+      {"t": "Agla desh kaunsa? *Comment* karo.", "hi": "अगला देश कौन सा? कमेंट करो।"}
+    ]
+  },
+  "russia": {
+    "lines": [
+      {"t": "Russia duniya ka *sabse* *bada* desh hai.", "hi": "रशिया दुनिया का सबसे बड़ा देश है।", "cut": 2},
+      {"t": "India se *5* *guna* bada!", "hi": "इंडिया से पाँच गुना बड़ा!", "cut": 1},
+      {"t": "Par shuruaat hui ek chhote raajya se: *Moscow.*", "hi": "पर शुरुआत हुई एक छोटे राज्य से: मॉस्को।", "cut": 2},
+      {"t": "1480 mein woh *Mongol* raaj se azaad hua.", "hi": "चौदह सौ अस्सी में, वो मंगोल राज से आज़ाद हुआ।"},
+      {"t": "1552 mein *Ivan* *the* *Terrible* ne Kazan jeeta.", "hi": "पंद्रह सौ बावन में, आइवन द टेरिबल ने कज़ान जीता।"},
+      {"t": "Ab poorab ka raasta khula tha: *Siberia.*", "hi": "अब पूरब का रास्ता खुला था: साइबेरिया।"},
+      {"t": "Wahan kya tha? *Fur,* yaani naram sona.", "hi": "वहाँ क्या था? फ़र, यानी नरम सोना।", "cut": 1},
+      {"t": "1580s mein *Yermak* Ural pahaad paar gaya.", "hi": "पंद्रह सौ अस्सी के दशक में, यरमक यूराल पहाड़ पार गया।", "cut": 1},
+      {"t": "Ek nadi, ek *qila.* Phir agli nadi.", "hi": "एक नदी, एक क़िला। फिर अगली नदी।"},
+      {"t": "Sirf *60* *saal* mein woh Pacific pahunch gaye!", "hi": "सिर्फ़ साठ साल में, वो पैसिफ़िक पहुँच गए!"},
+      {"t": "Siberia ke purane logon ne badi *keemat* chukayi.", "hi": "साइबेरिया के पुराने लोगों ने बड़ी क़ीमत चुकाई।"},
+      {"t": "Phir *Peter* Baltic tak, *Catherine* Black Sea tak.", "hi": "फिर पीटर बाल्टिक तक, कैथरीन ब्लैक सी तक।", "cut": 1},
+      {"t": "Aur *Alaska?* Woh bhi Russia ka tha.", "hi": "और अलास्का? वो भी रशिया का था।", "cut": 1},
+      {"t": "1867 mein America ko bech diya, *72* *lakh* dollar mein.", "hi": "अठारह सौ सड़सठ में, अमेरिका को बेच दिया, बहत्तर लाख डॉलर में।"},
+      {"t": "Aaj Russia mein *11* time zone hain.", "hi": "आज रशिया में ग्यारह टाइम ज़ोन हैं।", "cut": 2},
+      {"t": "Agla desh kaunsa? *Comment* karo.", "hi": "अगला देश कौन सा? कमेंट करो।"}
+    ]
+  },
+  "company": {
+    "lines": [
+      {"t": "Ek *company* ne India kaise jeet liya?", "hi": "एक कंपनी ने इंडिया कैसे जीत लिया?", "cut": 2},
+      {"t": "1600, London. *East* *India* *Company* bani.", "hi": "सोलह सौ, लंदन। ईस्ट इंडिया कंपनी बनी।", "cut": 1},
+      {"t": "Unhe chahiye the *masaale* aur *kapda.*", "hi": "उन्हें चाहिए थे मसाले और कपड़ा।"},
+      {"t": "Pehle Surat, phir Madras, Bombay, *Calcutta.*", "hi": "पहले सूरत, फिर मद्रास, बॉम्बे, कलकत्ता।", "cut": 1},
+      {"t": "1707 ke baad *Mughal* kamzor pad gaye.", "hi": "सत्रह सौ सात के बाद, मुग़ल कमज़ोर पड़ गए।"},
+      {"t": "1757, Plassey. *3,000* ke saamne *50,000.*", "hi": "सत्रह सौ सत्तावन, प्लासी। तीन हज़ार के सामने पचास हज़ार।", "cut": 2},
+      {"t": "Par Nawab ka senapati *Mir* *Jafar* mil chuka tha.", "hi": "पर नवाब का सेनापति मीर जाफ़र, अंग्रेज़ों से मिल चुका था।"},
+      {"t": "Ek hi din mein Company *jeet* gayi.", "hi": "एक ही दिन में कंपनी जीत गई।"},
+      {"t": "1765 mein mila asli khazaana: *Bengal* *ka* *tax.*", "hi": "सत्रह सौ पैंसठ में मिला असली ख़ज़ाना: बंगाल का टैक्स।", "cut": 1},
+      {"t": "Ab India ke hi *paise* se India jeeta gaya.", "hi": "अब इंडिया के ही पैसे से, इंडिया जीता गया।"},
+      {"t": "1770 ke akaal mein *lakhon* log mare.", "hi": "सत्रह सौ सत्तर के अकाल में, लाखों लोग मरे।", "cut": 1},
+      {"t": "Fauj ban gayi *2* *lakh* ki. Zyadatar Indian sipahi.", "hi": "फ़ौज बन गई दो लाख की। ज़्यादातर इंडियन सिपाही।"},
+      {"t": "Mysore, phir Marathe, phir *Punjab.*", "hi": "मैसूर, फिर मराठे, फिर पंजाब।", "cut": 1},
+      {"t": "1857 mein sipahiyon ne *bagaawat* ki.", "hi": "अठारह सौ सत्तावन में, सिपाहियों ने बग़ावत की।", "cut": 1},
+      {"t": "Company gayi, par British *sarkaar* aa gayi.", "hi": "कंपनी गई, पर ब्रिटिश सरकार आ गई।"},
+      {"t": "Sabse bada hathiyaar talwar nahi, *paisa* tha.", "hi": "सबसे बड़ा हथियार तलवार नहीं, पैसा था।", "cut": 2},
+      {"t": "Agli kahani kaunsi? *Comment* karo.", "hi": "अगली कहानी कौन सी? कमेंट करो।"}
+    ]
+  },
+  "america": {
+    "lines": [
+      {"t": "America itna *ameer,* Latin America peeche. Kyun?", "hi": "अमेरिका इतना अमीर, लैटिन अमेरिका पीछे। क्यों?", "cut": 2},
+      {"t": "Dono ko *Europe* ne jeeta. Dono azaad hue.", "hi": "दोनों को यूरोप ने जीता। दोनों आज़ाद हुए।"},
+      {"t": "Par aaj per person GDP mein *8* *guna* farak hai.", "hi": "पर आज पर पर्सन जीडीपी में, आठ गुना फ़र्क है।", "cut": 1},
+      {"t": "Pehla kaaran: *sona* aur *chaandi.*", "hi": "पहला कारण: सोना और चाँदी।", "cut": 2},
+      {"t": "Spain ne khadaanein banayi, aur *zabardasti* kaam karwaya.", "hi": "स्पेन ने खदानें बनाईं, और ज़बरदस्ती काम करवाया।"},
+      {"t": "North mein sona nahi mila, toh log *kheti* karne base.", "hi": "नॉर्थ में सोना नहीं मिला, तो लोग खेती करने बसे।"},
+      {"t": "Par *ghulaami* wahan bhi thi, khaaskar South mein.", "hi": "पर ग़ुलामी वहाँ भी थी, ख़ासकर साउथ में।"},
+      {"t": "Doosra kaaran: *zameen.*", "hi": "दूसरा कारण: ज़मीन।", "cut": 2},
+      {"t": "Latin America mein zameen *kuch* *pariwaaron* ke paas rahi.", "hi": "लैटिन अमेरिका में, ज़मीन कुछ परिवारों के पास रही।"},
+      {"t": "America ne *lakhon* pariwaaron mein zameen baanti.", "hi": "अमेरिका ने लाखों परिवारों में ज़मीन बाँटी।"},
+      {"t": "Woh zameen *Native* *Americans* se chheeni gayi thi.", "hi": "वो ज़मीन, नेटिव अमेरिकन्स से छीनी गई थी।"},
+      {"t": "Teesra kaaran: *bhoogol.*", "hi": "तीसरा कारण: भूगोल।", "cut": 2},
+      {"t": "*Mississippi* nadi America ka sasta highway bani.", "hi": "मिसिसिपी नदी, अमेरिका का सस्ता हाईवे बनी।"},
+      {"t": "Udhar *Andes* aur *Amazon* ne shehron ko alag rakha.", "hi": "उधर एंडीज़ और अमेज़न ने, शहरों को अलग रखा।"},
+      {"t": "Par kismat pakki nahi: *Uruguay* aaj high income hai.", "hi": "पर क़िस्मत पक्की नहीं: उरुग्वे आज हाई इनकम देश है।", "cut": 1},
+      {"t": "Sabse bada kaaran kaunsa? Aap *batao!*", "hi": "सबसे बड़ा कारण कौन सा? आप बताओ!"}
+    ]
+  },
+  "mughal": {
+    "lines": [
+      {"t": "Shuruaat: lagbhag *12,000* sainik.", "hi": "शुरुआत: लगभग बारह हज़ार सैनिक।", "cut": 2, "story": 14},
+      {"t": "Anjaam: *40* *lakh* sq km ka empire.", "hi": "अंजाम: चालीस लाख स्क्वेयर किलोमीटर का एम्पायर।", "story": 78},
+      {"t": "Babur *Kabul* se Dilli ki taraf nikla.", "hi": "बाबर काबुल से दिल्ली की तरफ़ निकला।", "cut": 1, "story": 156},
+      {"t": "Saamne tha sultan *Ibrahim* *Lodi.*", "hi": "सामने था सुल्तान इब्राहिम लोदी।", "story": 243},
+      {"t": "Lodi ki fauj *kai* *guna* badi thi.", "hi": "लोदी की फ़ौज कई गुना बड़ी थी।", "cut": 2, "story": 336},
+      {"t": "Par Babur ke paas *topein* thi.", "hi": "पर बाबर के पास तोपें थीं।", "story": 408},
+      {"t": "Haathi dar kar bhaage. *Dilli* *Babur* *ki!*", "hi": "हाथी डर कर भागे। दिल्ली बाबर की!", "story": 478},
+      {"t": "Phir beta *Humayun* sab haar gaya.", "hi": "फिर बेटा हुमायूँ सब हार गया।", "cut": 1, "story": 578},
+      {"t": "*Sher* *Shah* ne use bhaga diya.", "hi": "शेर शाह ने उसे भगा दिया।", "story": 653},
+      {"t": "*15* *saal* baad Dilli wapas li.", "hi": "पंद्रह साल बाद दिल्ली वापस ली।", "story": 718},
+      {"t": "Akbar badshah bana, sirf *13* *saal* ka.", "hi": "अकबर बादशाह बना, सिर्फ़ तेरह साल का।", "cut": 1, "story": 786},
+      {"t": "Phir usne *ek-ek* *karke* raajya jode.", "hi": "फिर उसने एक-एक करके राज्य जोड़े।", "story": 865},
+      {"t": "*Gujarat* se *Bengal,* Kashmir se Sindh.", "hi": "गुजरात से बंगाल, कश्मीर से सिंध।", "story": 963},
+      {"t": "Raaz? Sirf talwar *nahi.*", "hi": "राज़? सिर्फ़ तलवार नहीं।", "cut": 2, "story": 1116},
+      {"t": "Pehla: topein aur *barood.*", "hi": "पहला: तोपें और बारूद।", "story": 1162},
+      {"t": "Doosra: *Rajput* raajaon se rishte.", "hi": "दूसरा: राजपूत राजाओं से रिश्ते।", "story": 1243},
+      {"t": "Teesra: *Mansabdari.* Har afsar ka rank.", "hi": "तीसरा: मनसबदारी। हर अफ़सर का रैंक।", "story": 1325},
+      {"t": "Phir Aurangzeb ne *Deccan* bhi jeeta.", "hi": "फिर औरंगज़ेब ने दक्कन भी जीता।", "cut": 1, "story": 1416},
+      {"t": "Ab tak ka *sabse* *bada* Mughal Empire.", "hi": "अब तक का सबसे बड़ा मुग़ल एम्पायर।", "cut": 2, "story": 1508},
+      {"t": "Par *1707* ke baad sab bikharne laga.", "hi": "पर सत्रह सौ सात के बाद सब बिखरने लगा।", "cut": 2, "story": 1626},
+      {"t": "Jeetna ek baat, *sambhalna* *doosri.*", "hi": "जीतना एक बात, संभालना दूसरी।", "story": 1701}
+    ]
+  }
+}

@@ -2,6 +2,12 @@ import {Composition} from 'remotion';
 import {Reel, type Clip, type ReelProps} from './Reel';
 import {config} from './config';
 import {MughalEmpire, MUGHAL_DURATION} from './history/MughalEmpire';
+import {Egypt} from './shorts/Egypt';
+import {America} from './shorts/America';
+import {Company} from './shorts/Company';
+import {Russia} from './shorts/Russia';
+import {Mughal} from './shorts/Mughal';
+import {durationOf, type ShortId} from './shorts/kit';
 import manifestJson from './manifest.json';
 
 type Manifest = {
@@ -10,6 +16,14 @@ type Manifest = {
 };
 
 const manifest = manifestJson as Manifest;
+
+const shorts: [string, ShortId, React.FC][] = [
+  ['Egypt', 'egypt', Egypt],
+  ['Russia', 'russia', Russia],
+  ['Company', 'company', Company],
+  ['America', 'america', America],
+  ['Mughal', 'mughal', Mughal],
+];
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -22,6 +36,17 @@ export const RemotionRoot: React.FC = () => {
       width={1080}
       height={1920}
     />
+    {shorts.map(([name, id, component]) => (
+      <Composition
+        key={name}
+        id={name}
+        component={component}
+        durationInFrames={durationOf(id)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+    ))}
     <Composition
       id="Reel"
       component={Reel}
