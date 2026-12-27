@@ -110,3 +110,20 @@ the folders are re-scanned automatically.
   timeline length (accounting for crossfade overlap).
 - `src/Reel.tsx` lays the clips out in a `TransitionSeries` with fades and
   overlays the looping music track.
+
+---
+
+## History video: Mughal Empire
+
+A 60-second vertical explainer in Hinglish, "Mughal Empire itna bada kaise
+bana?", drawn entirely in code (map, battle scene, captions and sound).
+
+```bash
+npm run render:mughal   # writes out/mughal-empire.mp4
+npm run sound:mughal    # rebuilds the soundtrack (needs ffmpeg)
+```
+
+- `src/history/MughalEmpire.tsx` holds the captions, scene times and years.
+- `src/history/geo.ts` holds the map. Coastlines are from Natural Earth; the
+  empire's borders are approximate and drawn by hand.
+- Army sizes and area are estimates, and sources differ on them.

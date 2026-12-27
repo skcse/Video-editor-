@@ -8,21 +8,33 @@
     "scan": "node scripts/scan.mjs",
     "dev": "npm run scan && remotion studio",
     "render": "npm run scan && remotion render Reel out/reel.mp4",
+    "sound:mughal": "node scripts/mughal-sound.mjs",
+    "render:mughal": "remotion render MughalEmpire out/mughal-empire.mp4",
     "upgrade": "remotion upgrade",
     "vendor:ffmpeg": "node scripts/vendor-ffmpeg.mjs"
   },
   "dependencies": {
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
     "@remotion/cli": "^4.0.0",
     "@remotion/media-parser": "^4.0.467",
     "@remotion/transitions": "^4.0.0",
+    "d3-geo": "^3.1.2",
+    "d3-shape": "^3.2.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@ffmpeg/core": "^0.12.10",
     "@ffmpeg/ffmpeg": "^0.12.15",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-shape": "^3.2.0",
+    "@types/geojson": "^7946.0.16",
     "@types/react": "^18.3.12",
+    "@types/topojson-client": "^3.1.5",
     "typescript": "^5.6.3"
   }
 }

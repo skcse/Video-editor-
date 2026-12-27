@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {Reel, type Clip, type ReelProps} from './Reel';
 import {config} from './config';
+import {MughalEmpire, MUGHAL_DURATION} from './history/MughalEmpire';
 import manifestJson from './manifest.json';
 
 type Manifest = {
@@ -12,6 +13,15 @@ const manifest = manifestJson as Manifest;
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+    <Composition
+      id="MughalEmpire"
+      component={MughalEmpire}
+      durationInFrames={MUGHAL_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="Reel"
       component={Reel}
@@ -65,5 +75,6 @@ export const RemotionRoot: React.FC = () => {
         };
       }}
     />
+    </>
   );
 };
