@@ -172,7 +172,7 @@ const Bank: React.FC<{f: number; flood: number; silt: number; crops: number; dam
   );
 };
 
-const PERSON = 'M0,-70 a19,19 0 1,1 0.1,0Z M-30,38 V-4 Q-30,-26 0,-26 Q30,-26 30,-4 V38Z';
+const PERSON = 'M0,-33 a19,19 0 1,1 0.1,0Z M-30,38 V-4 Q-30,-26 0,-26 Q30,-26 30,-4 V38Z';
 
 export const Egypt: React.FC = () => {
   const {f, at, p, on} = useTimeline('egypt');
