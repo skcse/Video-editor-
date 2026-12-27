@@ -90,7 +90,7 @@ def build():
     K = 9300; add(Sheet(K, 23300, 5200, 8400, "calcutta", .4, 1)); add(Picture("penny", K, 22700, 3900)); kz = W(13, 5); add(CoinRain(K, 26000, 4600, kz - .15, E(13) + .5)); add(Bar("BENGAL KA KHAZANA", K, 20500, 440, kz)); hold(W(13, 0) + .3, E(13) + .1, K, 23300, 1.02, 0, 160, 1.09); f.cue("riser", kz - .9, .5, dur=.9)
 
     # ---- 14  used, then thrown away
-    Q = 15800; ut = W(14, 12); add(Sheet(Q, 23200, 5600, 8200, "calcutta", .3, 1)); p = add(Picture("mirjafar", Q, 23000, 3700)); p.fall = (ut, 1.3); add(Bar("1760", Q, 21600, 1500, ut + .1, sub="GADDI SE BAHAR")).z = 4
+    Q = 15800; ut = W(14, 11); add(Sheet(Q, 23200, 5600, 8200, "calcutta", .3, 1)); p = add(Picture("mirjafar", Q, 23000, 3700)); p.fall = (ut, .95); add(Bar("1760", Q, 21700, 1120, ut + .1, sub="GADDI SE BAHAR")).z = 4
     hold(W(14, 2), ut, Q, 23300, .98, 0, -60, 1.14); f.cam(ut + .35, Q, 23000, 1.06); f.cam(E(14) + .1, Q, 23000, 1.10); f.cue("impact", ut + .02, 1); f.shake(ut, 22, .5)
 
     # ---- 15  the name that became a word

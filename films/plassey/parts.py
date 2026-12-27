@@ -41,7 +41,7 @@ class Picture(Item):
         h = self.h(res); W, H = self.w + 2*self.b, h + 2*self.b; u = ramp(t, self.t_in, .35); s = 1 + .14 * (1 - ease_out_cubic(u)) if self.t_in > 0 else 1
         c.save(); c.translate(self.x, self.y)
         if self.fall:
-            v = ramp(t, *self.fall); c.translate(-W/2, -H/2); c.rotate(26 * ease_out_back(clamp(v * 1.8), 2.2)); c.translate(W/2, H/2 + 9000 * max(0, v - .45) ** 2)
+            v = ramp(t, *self.fall); c.translate(-W/2, -H/2); c.rotate(26 * ease_out_back(clamp(v * 1.8), 2.2)); c.translate(W/2, H/2 + 26000 * max(0, v - .4) ** 2)
         c.rotate(self.rot); c.scale(s, s); a = u if self.t_in > 0 else 1
         c.drawRect(skia.Rect.MakeXYWH(-W/2+20, -H/2+50, W, H), paint((0, 0, 0), .65*a, blur=60))
         c.drawRect(skia.Rect.MakeXYWH(-W/2, -H/2, W, H), paint((236, 226, 204), a))

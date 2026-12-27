@@ -26,9 +26,9 @@ n = np.arange(N) / SR; pad = sum(np.sin(2*np.pi*SA/2*r*n + i) * a for i, (r, a) 
 def beat(a, b, step, g0, g1, off=.5):
     q = a; k = 0
     while q < b: u = (q - a) / (b - a); put(music, drum(58 if k % 4 == 0 else 78, .45 if k % 4 == 0 else .22), q, (g0 + (g1 - g0) * u) * (1 if k % 4 == 0 else off), 0); q += step; k += 1
-beat(0.05, W(4, 0), .66, .32, .42); beat(W(5, 4), W(7, 11), .66, .16, .26, .35); beat(W(9, 0), W(10, 0), .5, .26, .46); beat(W(11, 5), W(12, 4), .5, .24, .5); beat(W(12, 10), W(13, 9), .66, .3, .44); beat(W(14, 2), W(14, 11), .5, .24, .5)
+beat(0.05, W(4, 0), .66, .32, .42); beat(W(5, 4), W(7, 11), .66, .16, .26, .35); beat(W(9, 0), W(10, 0), .5, .26, .46); beat(W(11, 5), W(12, 4), .5, .24, .5); beat(W(12, 10), W(13, 9), .66, .3, .44); beat(W(14, 2), W(14, 10), .5, .24, .5)
 gate = np.ones(N)                                 # the bed steps back so the big words land in a hole
-for a, b, g in ((W(4, 0), W(4, 6), .35), (W(7, 12), W(7, 14), .12), (W(10, 0), W(11, 4), .5), (W(12, 6), W(12, 8), .15), (W(14, 11), W(14, 12), .08), (W(15, 0), W(15, 5), .4), (W(15, 9), W(15, 10), .1)):
+for a, b, g in ((W(4, 0), W(4, 6), .35), (W(7, 12), W(7, 14), .12), (W(10, 0), W(11, 4), .5), (W(12, 6), W(12, 8), .15), (W(14, 10), W(14, 11), .08), (W(15, 0), W(15, 5), .4), (W(15, 9), W(15, 10), .1)):
     gate[int((a - .08) * SR):int(b * SR)] = g
 k = int(.05 * SR); gate = np.convolve(np.pad(gate, (k, k), "edge"), np.hanning(2*k+1) / np.hanning(2*k+1).sum(), "valid")[:N]; music *= gate
 
@@ -36,17 +36,17 @@ LV = dict(whoosh=.30, pop=.34, slide=.13, marker=.32, pencil=.24, stamp=.75, imp
 import inspect
 for i, c in enumerate(json.load(open("sfx_cues.json"))["cues"]):
     fn = bs.SOUNDS[c["type"]]; kw = {"dur": c["dur"]} if "dur" in c and "dur" in inspect.signature(fn).parameters else {}; s = fn(seed=100 + i, **kw); put(sfx, s / (np.abs(s).max() + 1e-9), c["t"], LV[c["type"]] * c.get("gain", 1), rng.uniform(-.25, .25))
-for at, g in ((W(4, 6), .5), (W(7, 14) + .02, .32), (W(7, 14) + .28, .5), (W(14, 12) + .8, .3), (D - .9, .22)): put(sfx, ting(), at, g * .5); put(sfx, ting(2960), at + .09, g * .22)
+for at, g in ((W(4, 6), .5), (W(7, 14) + .02, .32), (W(7, 14) + .28, .5), (W(14, 11) + .8, .3), (D - .9, .22)): put(sfx, ting(), at, g * .5); put(sfx, ting(2960), at + .09, g * .22)
 for q in np.linspace(W(13, 5) - .1, E(13) + .7, 46): put(sfx, ting(rng.uniform(1900, 3900)), q + rng.uniform(-.03, .03), rng.uniform(.04, .12), rng.uniform(-.6, .6))
 r0, r1 = W(9, 6) - .3, W(11, 5) + .4; i0, i1 = int(r0*SR), int(r1*SR); m = i1 - i0; g = np.clip(np.minimum(np.arange(m) / (.5*SR), (m - np.arange(m)) / (.8*SR)), 0, 1)
-for ch in (0, 1): sfx[ch, i0:i1] += (lp(rng.standard_normal(m), [500, 7000], "band") * .055 + lp((rng.random(m) > .9996) * rng.uniform(0, 1, m), [1200, 6000], "band") * .8) * g
-for at in (W(9, 6) - .05, W(9, 9)): z = np.arange(int(3*SR)) / SR; put(sfx, lp(rng.standard_normal(len(z)), 260, o=3) * np.exp(-z / .8) * np.minimum(1, z / .01) * (1 + .6*np.sin(2*np.pi*5.1*z)), at + .05, 1.5)
+for ch in (0, 1): sfx[ch, i0:i1] += (lp(rng.standard_normal(m), [500, 7000], "band") * .024 + lp((rng.random(m) > .9996) * rng.uniform(0, 1, m), [1200, 6000], "band") * .45) * g
+for at in (W(9, 6) - .05, W(9, 9)): z = np.arange(int(3*SR)) / SR; put(sfx, lp(rng.standard_normal(len(z)), 260, o=3) * np.exp(-z / .8) * np.minimum(1, z / .01) * (1 + .6*np.sin(2*np.pi*5.1*z)), at + .05, .7)
 ir = rng.standard_normal((2, int(1.8*SR))) * np.exp(-np.arange(int(1.8*SR)) / SR / .42); ir /= np.sqrt((ir**2).sum(1, keepdims=True))
 wet = lambda b, a: b + a * np.stack([fftconvolve(b[c], ir[c])[:N] for c in (0, 1)])
 music, sfx = wet(music, .28), wet(sfx, .16)
 
 v = np.zeros(N); x = read("audio/voice.flac"); v[:min(N, len(x))] = x[:N]; v /= np.abs(v).max(); env = np.sqrt(np.maximum(0, lp(v**2, 6, o=1))); duck = 1 / (1 + 7 * np.clip(env * 4, 0, 1)) ; duck = np.maximum(duck, .26)
 v = lp(v, 75, "high"); room = np.stack([fftconvolve(v, ir[c][:int(.35*SR)] * np.exp(-np.arange(int(.35*SR)) / SR / .07))[:N] for c in (0, 1)])     # a touch of small-room air, so it is not studio-dead
-rms = lambda b: np.sqrt((b**2).mean()); vr = np.sqrt((v[np.abs(v) > .02]**2).mean()); music *= .42 * vr / rms(music); sfx *= .5 / max(.5, np.abs(sfx).max())
-mix = v * .85 + room * .045 + music * duck * 1.0 + sfx * (.45 + .55 * duck) * 1.15; f = np.ones(N); k = int(.35*SR); f[-k:] = np.linspace(1, 0, k) ** .7; mix *= f; mix /= np.abs(mix).max() / .9
+rms = lambda b: np.sqrt((b**2).mean()); vr = np.sqrt((v[np.abs(v) > .02]**2).mean()); music *= .30 * vr / rms(music); sfx *= .5 / max(.5, np.abs(sfx).max())
+mix = v * .85 + room * .045 + music * duck * 1.0 + sfx * (.35 + .65 * duck) * 1.0; f = np.ones(N); k = int(.35*SR); f[-k:] = np.linspace(1, 0, k) ** .7; mix *= f; mix /= np.abs(mix).max() / .9
 p = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "acompressor=threshold=-16dB:ratio=2.2:attack=8:release=160,loudnorm=I=-14.5:TP=-1.5:LRA=11", "-ar", "48000", "audio/mix.wav"], input=mix.T.tobytes()); print("mix", round(D, 1), "s")
