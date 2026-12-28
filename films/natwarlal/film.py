@@ -34,8 +34,9 @@ def ask(c, x, y, u, size=300, col="#ffc648"):
 CINE = HERE / "cinema"; LAST = int((CUT(1, 9)) * 30) + 7
 @functools.lru_cache(12)
 def still_(n): f = CINE / f"{n:05d}.png"; return skia.Image.open(str(f)) if f.exists() else None
+FALL = ((at(1, 7) - .32) * 30, (at(1, 7) + .50) * 30)       # while the board moves fast, show whole pictures: blending two would ghost
 def film(c, f):
-    f = clamp(f, 0, LAST); i = int(f); A, B = still_(i), still_(min(LAST, i + 1)); r = skia.Rect.MakeWH(W, H)
+    f = clamp(f, 0, LAST); f = round(f) if FALL[0] < f < FALL[1] else f; i = int(f); A, B = still_(i), still_(min(LAST, i + 1)); r = skia.Rect.MakeWH(W, H)
     if A is None: background(c, "dusk", 0); return
     c.drawImageRect(A, r, SAMP)
     if B is not None and f - i > .03: c.drawImageRect(B, r, SAMP, P(Alphaf=f - i))
@@ -45,7 +46,7 @@ def cinema(c, t):
 def ending(c, t):
     b = CUT(9, 5); m = LAST - 4; film(c, m - 6 + 6 * clamp((t - CUT(9)) / (b - CUT(9))) if t < b else m * (1 - inout(t, at(9, 8) - .10, DUR - at(9, 8) - .1))); topshade(c, .56); z = DUR - .2
     small(c, "night", t, ws(9, 0, 2), 260, 92, t1=b - .02); line(c, "night", t, ws(9, 2, 4), 460, size=230, t1=b - .02); line(c, "night", t, ws(9, 4, 5), 660, size=230, lit=True, t1=b - .02)
-    small(c, "night", t, ws(9, 5, 6), 260, 92, t1=z); line(c, "night", t, ws(9, 6, 7), 430, size=220, t1=z); small(c, "night", t, ws(9, 7, 8), 550, 92, t1=z); line(c, "night", t, ws(9, 8, 9), 800, size=280, lit=True, t1=z)
+    small(c, "night", t, ws(9, 5, 6), 260, 92, t1=z); line(c, "night", t, ws(9, 6, 7), 430, size=220, t1=z); small(c, "night", t, ws(9, 7, 8), 550, 92, t1=z); line(c, "night", t, ws(9, 8, 9), 782, size=270, lit=True, t1=z)
 
 # ---- scenes ----
 def three(c, t):
