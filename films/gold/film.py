@@ -30,7 +30,7 @@ def cinema(c, t):
     if f.exists(): c.drawImageRect(skia.Image.open(str(f)), skia.Rect.MakeWH(W, H), SAMP)
     else: background(c, "night", t)
     c.drawRect(skia.Rect.MakeWH(W, H), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 760)], [skia.Color4f(0, 0, 0, .62).toColor(), 0])))
-    small(c, "night", t, ws(1, 0, 2), 330, 78, t1=CUT(1, 3) - .1); line(c, "night", t, ws(1, 2, 3), 545, size=300, lit=True, t1=CUT(1, 3) - .1); line(c, "night", t, ws(1, 3, 5), 470, size=190, t1=CUT(1, 5) - .08); line(c, "night", t, ws(1, 5, 8), 470, size=170, t1=CUT(1, 8) - .1)
+    small(c, "night", t, [(w, -1) for w, _ in ws(1, 0, 2)], 330, 88, t1=CUT(1, 3) - .1); line(c, "night", t, [(w, a - .22) for w, a in ws(1, 2, 3)], 545, size=300, lit=True, t1=CUT(1, 3) - .1); line(c, "night", t, ws(1, 3, 5), 470, size=190, t1=CUT(1, 5) - .08); line(c, "night", t, ws(1, 5, 8), 470, size=170, t1=CUT(1, 8) - .1)
     small(c, "night", t, ws(1, 8, 9), 320, 78); line(c, "night", t, ws(1, 9, 11), 480, size=180); small(c, "night", t, ws(1, 11), 580, 78)
 def london(c, t):
     t0 = CUT(2); background(c, "cream", t); pushin(c, t, t0, .02, y=1200); disc(c, "cream", t, t0 - .2, y=1230, r=400); s = "1919"; w = blob(s, 8, 470)[1]
