@@ -17,14 +17,17 @@ Facts below come from search summaries. Check them again before writing each scr
 - Issued 16 January 2009; currency suspended 12 April 2009; old notes withdrawn in 2015.
 - Reported as not enough for a week of bus rides. In 2015 the bank gave about 40 US cents for one (250 trillion to 1 US dollar).
 - Worth about US$30 when it first appeared (one source). Collectors now pay far more than the 40 cents.
-- The inflation percentage is not confirmed yet.
+- Peak: 79.6 billion percent in a month (mid-November 2008), prices doubling about every 24.7 hours. An estimate by Hanke and Kwok (Cato Journal, 2009), as official numbers had stopped by then. The script says "har din double".
+- Today's price: dealers ask about US$89 to 129 for a clean note (Planet Banknote, late 2026), another site says US$8 to 20. The script says "kuch dealer ise hazaaron rupaye mein bechte hain".
 - https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note
 - https://www.nbcnews.com/business/economy/175-quadrillion-zimbabwean-dollars-now-equals-5-n374171
 
 ## 3. The 10,000 Bitcoin pizza
 - Laszlo Hanyecz offered 10,000 BTC on 18 May 2010 and got two Papa John's pizzas on 22 May 2010, through Jeremy Sturdivant, then 19.
 - The coins were worth about US$41 then. "Over US$1 billion" was true at record prices, so check the price on the day of making.
-- Twist: he kept buying pizza that summer; one source (Bitcoin Magazine) says over 79,000 BTC in all.
+- Price on 28 December 2026: about ₹45 lakh for one coin (CoinMarketCap, Coinbase India), so 10,000 coins are about ₹4,500 crore. The video dates this on screen.
+- Twist: he kept buying pizza that summer. Totals differ: over 79,000 BTC (Bitcoin Magazine) or about 100,000 BTC (several others). The script says "kehte hain, kareeb".
+- No regrets: "Someone had to start it" (he told CNN, reported by CoinDesk).
 - Tell it as a story, never as advice to buy.
 - https://fortune.com/article/pizza-bitcoin-day-story-laszlo-hanyecz-papa-johns-pizzas-value/
 - https://www.nasdaq.com/articles/bitcoin-pizza-day-15-years-10000-btc-bought-two-pizzas-and-changed-everything
