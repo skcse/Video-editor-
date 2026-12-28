@@ -6,7 +6,7 @@ import things as O
 from things import *
 HERE = pathlib.Path(script.__file__).resolve().parent
 _w = HERE / "audio/words.json"; WT = json.load(open(_w))["words"] if _w.exists() else None; at = lambda l, j=0: WT[str(l)][j][0]; FPS = 30
-DROP, END = (at(1, 5) - .10, at(1, 6) + .62) if WT else (1.75, 2.75)
+DROP, END = (at(1, 5) - .10, at(1, 8) - .05) if WT else (1.75, 2.75)
 def aim(o, q): o.rotation_euler = (Vector(q) - o.location).to_track_quat("-Z", "Y").to_euler()
 def lamp(loc, at_, e, c, size=.5, size2=None): l = bpy.data.lights.new("l", "AREA"); l.energy = e; l.color = c; l.shape = "RECTANGLE"; l.size = size; l.size_y = size2 or size; o = link(bpy.data.objects.new("l", l)); o.location = loc; aim(o, at_); return o
 def sky():
