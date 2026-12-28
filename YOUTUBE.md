@@ -106,6 +106,20 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aap 2010 mein hote, toh 10,000 Bitcoin dete ya rakhte? 👇
 
+### 8. lift-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Lift ki rassi toot jaaye toh kya hoga? 😱 #shorts
+
+**Description:**
+Lift ki rassi toot gayi, toh kya aap girenge? Rassi ek nahi hoti, aur neeche brake bhi hote hain. Phir 1945 mein ek lift 75 manzil kaise giri, aur Betty kaise bachi?
+Dhyan dein: ye aam rassi wali passenger lift ki baat hai. Har lift ka design thoda alag hota hai, aur dekhbhaal zaroori hai. Betty Lou Oliver ko gambhir chotein aayi thi. Wo kaise bachi, iski pakki wajah tay nahi hai.
+Lift phas jaaye toh darwaza zabardasti mat kholein, alarm dabayein aur madad ka intezaar karein.
+Machine aur jagah humne khud banayi hain, asli lift ki naap nahi. Awaaz aur animation: AI aur code ki madad se.
+
+#lift #elevator #facts #science #aisakyun #hinglish
+
+**Pinned comment:** Aap kabhi lift mein phase ho? Kya kiya tha? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
