@@ -53,14 +53,14 @@ for l, j in ((2, 0), (3, 0), (4, 0), (5, 7), (6, 12), (7, 0), (8, 0)): add(swell
 for l, j in ((2, 13), (5, 0), (6, 6), (7, 13), (9, 0)): add(whoosh(.5, 200, 3000), CUT(l, j) - .30, .32)
 add(chalk(.42), CUT(6), .20); add(shimmer(.5), CUT(6) + .42, .14)
 add(temple(), CUT(2) + .05, .24); h = W(2, 9); add(thud(), h, .85); add(tock(420), h, .5); add(boom(.9), h, .45); add(thud(), h + .16, .22)
-o = W(2, 14); add(drag(.7), o - .12, .5); add(iron(), o + .40, .25); add(shimmer(1.), o + .15, .24); add(boom(1.5), o, .45)
+o = W(2, 14); add(drag(.7), o - .42, .24); add(iron(), o + .42, .22); add(shimmer(1.), o + .36, .20); add(boom(1.5), o - .04, .26)
 h = W(3, 1); add(coins(40, 1.3), h - .1, .34); add(thud(), h, .3); add(shimmer(.9), CUT(3, 4) + .02, .26); add(bell(1568), W(3, 4), .14)
 d = W(3, 11) + .2 - CUT(3, 5); [add(ting(1100 + 90 * (i % 5), .4), CUT(3, 5) + d * (i / 18) ** .9, .09, .3 * (-1) ** i) for i in range(18)]; add(iron(.9), W(3, 11) + .16, .30)
 [add(tock(1100 + 90 * i), W(4, 1) - .03 + i * (W(4, 3) - W(4, 1) + .1) / 12, .13) for i in range(13)]; add(boom(1.4), W(4, 3) + .08, .6); add(temple(2.), W(4, 3) + .08, .14)
 add(coins(34, .7), W(4, 7) - .1, .26); [add(paper(.35), W(4, 9) - .12 + i * .1, .26) for i in range(3)]; add(boom(1.), W(4, 9), .4)
 [add(iron(.7), CUT(5) - .06 + i * .08, .14, (i % 3 - 1) * .4) for i in range(5)]; add(boom(1.8), W(5, 6), .7); add(iron(1.8), W(5, 6), .28)
 for x, g in ((W(5, 8), .3), (W(5, 9) + .12, .35), (W(5, 10), .75)): add(iron(), x, g); add(thud(), x, g * .8)
-add(drag(.5), W(5, 9), .24); [add(ting(700 + 120 * i, .3), W(5, 12) + i * .13, .16) for i in range(4)]; add(iron(.8), W(5, 12), .2); h = W(5, 18); add(thud(), h, .95); add(boom(1.1), h, .65)
+add(drag(.5), W(5, 9), .24); [add(ting(700 + 120 * i, .3), W(5, 13) + .1 + i * .13, .10) for i in range(4)]; add(iron(.8), E(5, 11) + .12, .12); h = W(5, 18); add(thud(), h, .95); add(boom(1.1), h, .65)
 add(hiss(.9), W(6, 2) - .05, .16); add(hiss(.7), W(6, 3) + .2, .10); [add(ting(3200 + 200 * i, .5), W(6, 2) + i * .06, .04) for i in range(5)]
 add(temple(), W(6, 9) - .04, .32); [add(bell(262 * 2 ** (n / 12), 1.8), W(6, 9) + i * .29, .10) for i, n in enumerate((0, 1, 0, 7))]
 add(whoosh(.7, 200, 1300), CUT(6, 12) + .1, .12); add(dissolve(1.1), W(6, 13), .30); add(thud(), W(6, 13), .4)
