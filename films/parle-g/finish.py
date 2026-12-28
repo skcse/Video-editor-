@@ -51,7 +51,7 @@ def frame(src, t):
     im = np.array(src.convert("RGBA").resize((W, H), Image.LANCZOS)) if src.size != (W, H) else np.array(src.convert("RGBA")); im = np.ascontiguousarray(im); s = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))
     with s as c:
         c.drawImage(skia.Image.fromarray(im, colorType=skia.ColorType.kRGBA_8888_ColorType), 0, 0); captions(c, t)
-        card(c, t, T[14][6][0] + .4, DUR + 9, [("AGLA VIDEO", 58, 0xFF1D1A2B, YEL), ("₹99 kyun, ₹100 nahi?", 88, RED, WHITE)], 130)
+        card(c, t, T[14][6][0] + .4, DUR + 9, [("AGLA VIDEO", 58, 0xFF1D1A2B, YEL), ("Sone ka rate kaun tay", 80, RED, WHITE), ("karta hai?", 80, RED, WHITE)], 130)
     return s.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3]
 
 if __name__ == "__main__":
