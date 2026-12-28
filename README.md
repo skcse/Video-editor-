@@ -128,6 +128,11 @@ npm run sound:mughal    # rebuilds the soundtrack (needs ffmpeg)
   empire's borders are approximate and drawn by hand.
 - Army sizes and area are estimates, and sources differ on them.
 
+## Parle-G film (3D clay look)
+
+`films/parle-g` is the first video for the "Aisa Kyun?" channel. Its character
+kit, `toon.py`, is made to be reused. See its own README.
+
 ## Plassey film (new look)
 
 `films/plassey` is a one-minute film made from real paintings and maps, with a

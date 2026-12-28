@@ -3,6 +3,24 @@
 Copy the title and description for each video. When you upload, answer YouTube's
 "altered or synthetic content" question yourself; the narration is an AI voice.
 
+## Channel: Aisa Kyun?
+
+**About:** Roz ki cheezein. Asli wajah. Ek minute mein, ek "kyun" ka jawab.
+
+### 1. parle-g-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Parle-G ka packet chhota kyun hota gaya? 50 paise ka raaz #shorts
+
+**Description:**
+2004 mein Parle-G ka daam sirf 50 paise badha, aur bikri 40% se zyada gir gayi. Uske baad daam nahi, packet badla: 100 gram se 55 gram (2022).
+Per kilo hisaab: ₹4 / 100 g = ₹40. ₹5 / 55 g = lagbhag ₹91.
+2025 ke tax badlaav ke baad daam aur wazan phir badle hain, isliye apne packet ka wazan khud dekho.
+Ye video company ne nahi banayi hai. Sources: Business Standard (2009), Outlook Business, Parle-G pricing case study.
+
+**Pinned comment:** Aapke ghar mein kaunsa packet chupke se chhota hua hai? Naam likho!
+
+#parleg #business #shrinkflation #india #hinglish
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
