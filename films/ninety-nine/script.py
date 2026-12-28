@@ -2,8 +2,8 @@
 `*` marks the key word (highlighted), `/` ends an on-screen caption chunk, `~` shares the caption before it."""
 RAW = {
     1: "निन्यानवे|*₹99 रुपये...|~ / सौ|*₹100 क्यों|kyun नहीं?|nahi? / एक|Ek रुपये|rupaye से|se किसे|kise फ़र्क़|*fark पड़ता|padta है?|hai? / आपके|Aapke दिमाग़|*dimaag को!|ko!",
-    2: "अमेरिका|*America में|mein एक|ek टेस्ट|*test हुआ।|hua / एक|Ek ही|hi ड्रेस,|*dress / तीन|*teen दाम।|*daam / चौंतीस,|*$34 उनतालीस,|*$39 और|aur चवालीस|*$44 डॉलर।|~",
-    3: "सबसे|Sabse ज़्यादा|zyada कौन|kaun सी|si बिकी?|*biki? / सबसे|Sabse सस्ती?|*sasti? / नहीं!|*Nahi! / उनतालीस|*$39 वाली!|wali!",
+    2: "अमेरिका|*America में|mein एक|ek टेस्ट|*test हुआ।|hua / एक|Ek ही|hi ड्रेस,|*dress / तीन|*teen दाम।|*daam / थर्टी|*$34 फ़ोर,|~ थर्टी|*$39 नाइन,|~ और|aur फ़ॉर्टी|*$44 फ़ोर|~ डॉलर।|~",
+    3: "सबसे|Sabse ज़्यादा|zyada कौन|kaun सी|si बिकी?|*biki? / सबसे|Sabse सस्ती?|*sasti? / नहीं!|*Nahi! / थर्टी|*$39 नाइन|~ वाली!|wali!",
     4: "क्यों?|*Kyun? / क्योंकि|Kyunki दिमाग़|dimaag दाम|daam को|ko / बाएँ|*left से|se पढ़ता|padhta है।|hai",
     5: "दो|*₹299 सौ|~ निन्यानवे|~ देखा,|dekha / तो|toh दिमाग़|dimaag ने|ne पकड़ा...|pakda / दो!|*2! / तीन|*₹300 सौ|~ देखा,|dekha / तो|toh तीन!|*3!",
     6: "फ़र्क़|Fark सिर्फ़|sirf एक|*₹1 रुपये|~ का,|ka / पर|par लगता|lagta है|hai बहुत|*bahut बड़ा!|*bada!",

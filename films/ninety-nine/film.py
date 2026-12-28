@@ -39,7 +39,7 @@ def cinema(c, t):
     small(c, "night", t, ws(1, 12, 13), 320, 88); line(c, "night", t, ws(1, 13), 510, size=220, lit=True)
 def america(c, t):
     t0 = CUT(2); background(c, "cream", t); pushin(c, t, t0, .02); disc(c, "cream", t, t0 - .2, y=1190, r=410); ground(c, 540, 1630, 620, .3); obj(c, "dress", 540, 1190, 1060, rot=1.4 * math.sin(t * 2), sh=.3); says(c, "cream", t, ws(2, 0, 3), ws(2, 3, 5), 320, 220)
-XS = (195, 540, 885); TAGS = (("$34", 10), ("$39", 11), ("$44", 13))
+XS = (195, 540, 885); TAGS = (("$34", 10), ("$39", 12), ("$44", 15))
 def three(c, t):
     t0 = CUT(2, 5); background(c, "green", t); glow_spot(c, 540, 1100, 760, "#7fe0c0", .20)
     for i in (0, 2, 1):

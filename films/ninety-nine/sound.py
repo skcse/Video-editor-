@@ -49,7 +49,7 @@ for l, j in ((2, 5), (5, 0), (5, 9), (7, 7), (7, 19), (9, 15), (12, 0)): add(who
 for l, j in ((4, 0), (6, 0), (7, 0), (7, 16), (10, 0), (11, 0)): add(swell(.42), CUT(l, j) - .26, .26); add(pop(300), CUT(l, j) + .10, .12)
 for l, j in ((3, 0), (8, 0)): add(whoosh(.5, 200, 3000), CUT(l, j) - .30, .34)
 for i in range(3): add(flap(), CUT(2, 5) + .05 + i * .14, .22, (0, -.4, .4)[i])
-for i, j in enumerate((10, 11, 13)): add(pop(460 + 90 * i), W(2, j) - .06, .30, (-.5, 0, .5)[i]); add(flap(), W(2, j), .25, (-.5, 0, .5)[i])
+for i, j in enumerate((10, 12, 15)): add(pop(460 + 90 * i), W(2, j) - .06, .30, (-.5, 0, .5)[i]); add(flap(), W(2, j), .25, (-.5, 0, .5)[i])
 add(drumroll(max(.4, W(3, 5) - W(3, 0) - .1)), W(3, 0), .10); add(boom(1.0), W(3, 7), .75); add(thud(), W(3, 7), .5); add(swell(.4), W(3, 8) - .42, .25); add(kaching(), W(3, 8), .38); add(boom(), W(3, 8), .5); add(shimmer(.7), W(3, 8) + .15, .20)
 for i in range(10): add(tock(1400 + 110 * i), W(3, 8) + i * .045, .08)
 add(boom(1.), W(4), .5); add(pop(420), W(4, 2) - .05, .22); add(chalk(.8), W(4, 5) - .10, .14); [add(tock(1300 + 150 * i), W(4, 5) - .05 + i * .19, .13) for i in range(4)]
