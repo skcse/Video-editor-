@@ -27,7 +27,7 @@ def heap(c, x, y, w, n, u, seed=1, step=.205):
         if q > 0: obj(c, "bundle", x + dx, y - i * w * step - 340 * (1 - q) ** 2, w, rot=r, a=min(1, q * 3), sh=.22)
 
 # ---- the film-like shot ----
-CINE = HERE / "cinema"; DROP = at(1, 5) - .10; LAST = int((at(1, 8) - .05) * 30) + 7
+CINE = HERE / "cinema"; DROP = at(1, 5) - .10; LAST = int((at(1, 11) - .06) * 30) + 7
 @functools.lru_cache(12)
 def still_(n): f = CINE / f"{n:05d}.png"; return skia.Image.open(str(f)) if f.exists() else None
 def film(c, f):
@@ -36,14 +36,14 @@ def film(c, f):
     c.drawImageRect(A, r, SAMP)
     if B is not None and f - i > .03: c.drawImageRect(B, r, SAMP, P(Alphaf=f - i))
 def topshade(c, a=.45): c.drawRect(skia.Rect.MakeWH(W, 820), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 820)], [skia.Color4f(.02, .05, .08, a).toColor(), skia.Color4f(.02, .05, .08, a * .6).toColor(), 0], [0, .6, 1])))
-def cinema(c, t): film(c, t * 30); topshade(c); z = CUT(1, 6); small(c, "dusk", t, ws(1, 0, 3), 235, 96, t1=z); line(c, "dusk", t, ws(1, 3, 5), 515, size=300, t1=z, lit=True); small(c, "dusk", t, ws(1, 5, 6), 650, 96, t1=z); small(c, "dusk", t, ws(1, 6, 8), 330, 110)
+def cinema(c, t): film(c, t * 30); topshade(c); z = CUT(1, 6); small(c, "dusk", t, ws(1, 0, 3), 235, 96, t1=z); line(c, "dusk", t, ws(1, 3, 5), 515, size=300, t1=z, lit=True); small(c, "dusk", t, ws(1, 5, 6), 650, 96, t1=z); small(c, "dusk", t, ws(1, 6, 8), 250, 104); line(c, "dusk", t, ws(1, 8, 11), 450, size=210)
 def ending(c, t):
     t0, m = CUT(9, 12), LAST - 4; b = at(9, 14) + .10; z = DUR - .2; film(c, m * (1 - inout(t, b, max(.5, DUR - b - .05)))); topshade(c, .5); small(c, "dusk", t, ws(9, 12, 14), 285, 96, t1=z); line(c, "dusk", t, ws(9, 14, 15), 520, size=270, t1=z, lit=True); small(c, "dusk", t, ws(9, 15), 640, 96, t1=z)
 
 # ---- scenes ----
 def fare(c, t):
-    t0, h = CUT(1, 8), at(1, 14); background(c, "clay", t); disc(c, "clay", t, t0 - .15, y=1220, r=430); s = out(t, t0 - .05, .55); j = 5 * math.sin(t * 34) * (t < h + .2); g = into(t, h + .55, .8); ground(c, 540, 1560, 1000, .4); c.save(); shake(c, t, h, 14); obj(c, "bus", 540 - 1100 * (1 - s) + 0 * g, 1240 + j, 1080, sh=.35); u = out(t, t0 + .25, .5); v = clamp((t - h) / .6); bill(c, 190 + 40 * u - 60 * v, 1560 + 500 * (1 - u) - 260 * math.sin(v * math.pi * .5) * (v > 0) + 330 * v * v, 470, t, rot=-10 - 46 * v); c.restore(); mark(c, 640, 1240, "KAM HAI!", t, h + .02, -11, 150)
-    z = CUT(1, 11); small(c, "clay", t, ws(1, 8, 11), 480, 110, t1=z); line(c, "clay", t, ws(1, 11, 13), 380, size=220, t1=1e9); small(c, "clay", t, ws(1, 13, 14), 490, 92); line(c, "clay", t, ws(1, 14, 16), 670, size=200, lit=True)
+    t0, h = CUT(1, 11), at(1, 14); background(c, "clay", t); disc(c, "clay", t, t0 - .15, y=1220, r=430); s = out(t, t0 - .05, .55); j = 5 * math.sin(t * 34) * (t < h + .2); g = into(t, h + .55, .8); ground(c, 540, 1560, 1000, .4); c.save(); shake(c, t, h, 14); obj(c, "bus", 540 - 1100 * (1 - s) + 0 * g, 1240 + j, 1080, sh=.35); u = out(t, t0 + .25, .5); v = clamp((t - h) / .6); bill(c, 190 + 40 * u - 60 * v, 1560 + 500 * (1 - u) - 260 * math.sin(v * math.pi * .5) * (v > 0) + 330 * v * v, 470, t, rot=-10 - 46 * v); c.restore(); mark(c, 640, 1240, "KAM HAI!", t, h + .02, -11, 150)
+    line(c, "clay", t, ws(1, 11, 13), 380, size=220, t1=1e9); small(c, "clay", t, ws(1, 13, 14), 490, 92); line(c, "clay", t, ws(1, 14, 16), 670, size=200, lit=True)
 def desh(c, t):
     t0, k = CUT(2), at(2, 1); background(c, "leaf", t); disc(c, "leaf", t, t0 - .15, y=1180, r=440); s = spring(t, t0 - .02, 1.8, .5); pushin(c, t, t0, .03); obj(c, "zim", 540, 1185, 1010 * s, rot=-5 * (1 - clamp(s)), sh=.4, tint=("#0a2a1c", .92 * (1 - out(t, k - .06, .3)))); z = CUT(2, 1); line(c, "leaf", t, ws(2, 0, 1), 470, size=260, t1=z); line(c, "leaf", t, ws(2, 1, 2), 470, size=230, lit=True)
 def broke(c, t):
@@ -59,7 +59,7 @@ def printing(c, t):
     while e < t:
         u = t - e; R = random.Random(k); v = .9 + .22 * sum(e >= q for q in h); x = 720 + 620 * v * u; y = 1140 + 380 * u * u - (230 + 160 * R.random()) * u; bill(c, x, y, 330, t, rot=12 + (90 + 80 * R.random()) * u * (1 if k % 2 else -.4), k=k, sh=.25) if u < 1.0 else None; e += (.26, .15, .09, .045)[sum(e >= q for q in h)]; k += 1
     e = h[2]; k = 0
-    while e < t: u = t - e; R = random.Random(900 + k); bill(c, R.uniform(60, 1020), -260 + 2300 * u, R.uniform(300, 520), t, rot=R.uniform(-50, 50) + 60 * u, k=k, sh=.2, blur=2); e += .06; k += 1
+    while e < t: u = t - e; R = random.Random(900 + k); bill(c, R.uniform(-40, 130) if k % 2 else R.uniform(950, 1120), -260 + 2300 * u, R.uniform(300, 520), t, rot=R.uniform(-50, 50) + 60 * u, k=k, sh=.2, blur=2); e += .06; k += 1
     c.restore(); small(c, w, t, ws(2, 8, 10), 290, 92, t1=CUT(2, 12)); line(c, w, t, ws(2, 10, 12), 490, size=200, t1=CUT(2, 12)); line(c, w, t, ws(2, 12, 14), 480, size=220, t1=CUT(2, 14)); line(c, w, t, ws(2, 14), 480, size=240, lit=True)
 def shop(c, t):
     t0, k = CUT(3), at(3, 3); background(c, "sand", t); disc(c, "sand", t, t0 - .15, y=1200, r=430); u = clamp((t - t0 + .1) / max(.5, k - t0)); ground(c, 540, 1640, 1040, .35); s = spring(t, t0 - .05, 1.9, .5); f = out(t, k - .05, .35); obj(c, "bread", 540, 1410, 620 * s * (1 + .10 * f), sh=.35); heap(c, 160, 1590, 400, 9, u, 2); heap(c, 920, 1590, 400, 9, u, 7); z = CUT(3, 3); line(c, "sand", t, ws(3, 0, 1), 280, 5, 92, t1=z); line(c, "sand", t, ws(3, 1, 3), 480, size=230, t1=z); line(c, "sand", t, ws(3, 3, 4), 400, size=210); line(c, "sand", t, ws(3, 4, 5), 640, size=280, lit=True); bubble(c, 540, 1130, "BAS EK!", spring(t, at(3, 4), 2, .5), RUST, BUTTER, 84, -4)
@@ -68,7 +68,7 @@ def chase(c, t):
     for i in range(14): R = random.Random(i); x = 1300 - ((t * 2300 * R.uniform(.7, 1.3) + R.random() * 1700) % 1700); y = 760 + i * 68; c.drawLine(x, y, x + R.uniform(180, 420), y, P(AntiAlias=True, Color4f=C("#fff2c0", .55 * v), StrokeWidth=R.uniform(5, 12), StrokeCap=P.kRound_Cap))
     s = spring(t, t0 - .05, 1.9, .5); j = abs(math.sin(t * 13)) * v; ground(c, 560, 1520, 760 * (1 - .15 * j), .35); obj(c, "bread", 520 + 60 * v, 1310 - 90 * j, 860 * s, rot=6 * v + 4 * math.sin(t * 13) * v, sh=.35); q = int(100 * 2 ** (max(0, t - h) * 5.2)); tag(c, 400, 1060 - 90 * j, f"${q // 10 * 10:,}", t, t0 + .06, size=112, rot=-9 - 12 * v); says(c, w, t, ws(3, 5, 6), ws(3, 6, 7), 270, 250, t1=h - .02); line(c, w, t, ws(3, 7, 8), 480, size=240, lit=True); small(c, w, t, ws(3, 8), 600, 92)
 def double(c, t):
-    t0, h = CUT(4), at(4, 7); z = CUT(4, 4); w = "plum"; background(c, w, t); disc(c, w, t, t0 - .15, y=1200, r=430); c.save(); shake(c, t, h, 14); s = spring(t, t0, 1.9, .5); v = clamp((t - h) / .25); bill(c, 540, 1200, 940 * s * (1 - .06 * v), t, rot=-4); bubble(c, 540, 1735, "Nov 2008 ka andaza", spring(t, at(4, 5), 2, .6), BUTTER, "#451236", 62); u = spring(t, h - .04, 2, .42)
+    t0, h = CUT(4), at(4, 7); z = CUT(4, 4); w = "plum"; background(c, w, t); disc(c, w, t, t0 - .15, y=1200, r=430); c.save(); shake(c, t, h, 14); s = spring(t, t0, 1.9, .5); v = clamp((t - h) / .25); bill(c, 540, 1200, 940 * s * (1 - .06 * v), t, rot=-4); bubble(c, 540, 1770, "Nov 2008 ka andaza", spring(t, at(4, 5), 2, .6), BUTTER, "#451236", 62); u = spring(t, h - .04, 2, .42)
     if u > .02: c.drawCircle(790, 1450, 215 * u, P(AntiAlias=True, Color4f=C(RED))); txt(c, "×2", 790, 1450, 250, BUTTER, 1, u)
     c.restore(); line(c, w, t, ws(4, 0, 3), 470, size=320, t1=z, lit=True); small(c, w, t, ws(4, 3, 4), 590, 92, t1=z); small(c, w, t, ws(4, 4, 5), 270, 110); line(c, w, t, ws(4, 5, 7), 440, size=200); line(c, w, t, ws(4, 7, 8), 660, size=250, lit=True)
 def days(c, t):
@@ -122,5 +122,5 @@ def paper(c, t):
     sea(1290, 26, "#3a9ab4", 1.); obj(c, "boat", 540 + 22 * math.sin(t * 1.4), 1190 + 14 * math.sin(t * 2.4) + 250 * k, 860 * s, rot=5 * math.sin(t * 1.8) + 17 * k, sh=.25); sea(1420, 30, "#1f7088", 2.6, .96); sea(1580, 32, "#125068", 4.4)
     says(c, w, t, ws(9, 8, 9), ws(9, 9, 10), 270, 240, t1=1e9); line(c, w, t, ws(9, 10, 11), 670, size=230, lit=True); small(c, w, t, ws(9, 11, 12), 770, 92)
 
-SC = [(0, "cut", cinema), (CUT(1, 8), "left", fare), (CUT(2), "grow", desh), (CUT(2, 2), "up", broke), (CUT(2, 8), "zoom", printing), (CUT(3), "grow", shop), (CUT(3, 5), "left", chase), (CUT(4), "grow", double), (CUT(4, 8), "up", days), (CUT(5), "zoom", zeros), (CUT(5, 7), "grow", hero), (CUT(6), "up", surrender), (CUT(6, 8), "zoom", band), (CUT(7), "left", goback), (CUT(7, 8), "grow", cents), (CUT(8), "zoom", dealer), (CUT(9), "up", why), (CUT(9, 8), "grow", paper), (CUT(9, 12), "zoom", ending)]
+SC = [(0, "cut", cinema), (CUT(1, 11), "left", fare), (CUT(2), "grow", desh), (CUT(2, 2), "up", broke), (CUT(2, 8), "zoom", printing), (CUT(3), "grow", shop), (CUT(3, 5), "left", chase), (CUT(4), "grow", double), (CUT(4, 8), "up", days), (CUT(5), "zoom", zeros), (CUT(5, 7), "grow", hero), (CUT(6), "up", surrender), (CUT(6, 8), "zoom", band), (CUT(7), "left", goback), (CUT(7, 8), "grow", cents), (CUT(8), "zoom", dealer), (CUT(9), "up", why), (CUT(9, 8), "grow", paper), (CUT(9, 12), "zoom", ending)]
 if __name__ == "__main__": run(SC)

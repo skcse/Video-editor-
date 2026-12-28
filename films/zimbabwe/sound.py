@@ -3,7 +3,7 @@ python3 sound.py  -> audio/mix.wav"""
 import sys, pathlib
 import script; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "gold"))
 from soundkit import *
-G = 98.0; S = lambda n: G * 2 ** (n / 12); beat = 60 / 112; p3 = beat / 3; start = CUT(1, 8)
+G = 98.0; S = lambda n: G * 2 ** (n / 12); beat = 60 / 112; p3 = beat / 3; start = CUT(1, 11)
 # ---- instruments made for this film ----
 def tine(f, d=1.1, buzz=.10):
     t = tt(d); x = np.sin(pi2 * f * t) * np.exp(-t / .42) + .30 * np.sin(pi2 * f * 2.01 * t) * np.exp(-t / .16) + .22 * np.sin(pi2 * f * 5.4 * t) * np.exp(-t / .035) + .10 * np.sin(pi2 * f * 6.3 * t) * np.exp(-t / .02)
@@ -27,7 +27,7 @@ def chord(fs, d, sp=.0): o = np.zeros(int(SR * (d + .4))); [o.__iadd__(np.pad(ti
 add(wind(start + .5), 0, .10)
 for x, n in ((.04, 24), (.04 + 2 * p3, 28), (.04 + 3 * p3, 31), (.04 + 5 * p3, 28)):
     if x < W(1, 5): put(mus, tine(S(n)), x, .26, .2)
-h = W(1, 5) - .10; add(flutter(.7), h + .22, .10); add(thud(), W(1, 8) - .18, .16)
+h = W(1, 5) - .10; add(flutter(.7), h + .22, .10); add(flap(), W(1, 11) - .42, .16)
 # ---- the tune: four chords, 12 pulses each, two hands ----
 low = [(0, 7, 12), (-1, 7, 14), (0, 9, 16), (2, 9, 17)]; high = [(24, 28, 31, 28), (23, 26, 31, 26), (24, 28, 33, 28), (26, 29, 33, 29)]; n = 0
 calm = [(CUT(3, 3), CUT(3, 5)), (CUT(6, 8), CUT(7)), (CUT(8), CUT(8, 2)), (CUT(9, 8), D)]; soft = lambda t: any(a <= t < z for a, z in calm); hot = lambda t: CUT(2, 12) <= t < CUT(3) or CUT(4, 8) <= t < CUT(6)
@@ -45,9 +45,9 @@ while (t := start + n * p3) < D - .35:
 holes(mus, ((W(2, 1) - .10, W(2, 1) + .35, .2), (W(3, 4) - .10, W(3, 4) + .35, .10), (W(4, 7) - .08, W(4, 7) + .35, .15), (W(5, 11) - .16, W(5, 11) + .30, .08), (W(6, 11) - .10, W(6, 11) + .40, .08), (W(7, 8), W(7, 10) - .04, .15), (W(9, 7), W(9, 8) - .02, .3), (W(9, 14) - .08, W(9, 14) + .35, .25)))
 
 # ---- effects (soft noise never sits on the first letter of a word) ----
-for l, j in ((1, 8), (3, 5), (7, 0)): add(whoosh(.34), CUT(l, j) - .38, .18, rng.uniform(-.3, .3))
+for l, j in ((1, 11), (3, 5), (7, 0)): add(whoosh(.34), CUT(l, j) - .38, .18, rng.uniform(-.3, .3))
 for l, j in ((2, 0), (2, 2), (3, 0), (4, 0), (4, 8), (6, 0), (7, 8), (9, 0), (9, 8)): add(swell(.34), CUT(l, j) - .33, .17); add(pop(300), CUT(l, j) + .07, .10)
-add(engine(1.5), CUT(1, 8) + .05, .09); add(horn2(), CUT(1, 11) - .36, .05); h = W(1, 14) + .22; add(thud(), h, .40)
+add(engine(1.4), CUT(1, 11) + .05, .09); add(horn2(.22), W(1, 13) - .06, .04); h = W(1, 14) + .22; add(thud(), h, .40)
 add(tine(S(36)), W(2, 1) + .28, .14); [add(coin(2000 + 170 * i), CUT(2, 2) + .42 + i * .17, .045, (-1) ** i * .4) for i in range(5)]
 hh = [W(2, 11), W(2, 13), W(2, 15)]; e = CUT(2, 8) + .06                       # the printing machine: each "chhaape" runs faster
 while e < CUT(3) - .12:
