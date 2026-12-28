@@ -4,8 +4,8 @@ A vertical Short for "Aisa Kyun?" (playlist: Paisa Kyun?). Same premium-object l
 
 ## Make it again
 Shared tools: `films/voice` (voice and word check), `films/gold` (`motion.py`, `models.py`, `soundkit.py`, `settle.py`), `films/plassey/align.py`. Full steps: `films/HOW_TO_MAKE.md`.
-1. Voice parts A-3, B-5, C-5, D-3 (part and seed), then `align.py` and `settle.py`, give `audio/voice.flac` and `audio/words.json`
-2. `blender-python things.py objects` and `blender-python opening.py cinema`; copy `register/` (ninety-nine) into `objects/`
+1. Voice parts A-7, B-5, C-5, D-3 (part and seed), then `align.py` and `settle.py`, give `audio/voice.flac` and `audio/words.json`
+2. `blender-python things.py objects` and `blender-python opening.py cinema`
 3. `python3 sound.py`, then `python3 film.py OUT.mp4 --audio audio/mix.wav`
 
 ## What the video says, and where it comes from
