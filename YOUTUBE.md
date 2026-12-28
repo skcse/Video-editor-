@@ -72,7 +72,7 @@ Dhyan dein: Taj Mahal bechne ki baat ek mashhoor kissa hai. Iska koi police ya c
 Video mein unki asli tasveer nahi hai. Cheezein aur jagah humari kalpana se banayi gayi hain.
 Awaaz aur animation: AI aur code ki madad se.
 
-#natwarlal #tajmahal #conman #truestory #aisakyun #hinglish
+#natwarlal #tajmahal #conman #kissa #aisakyun #hinglish
 
 **Pinned comment:** Sach ya kahani? Aapko kya lagta hai? 👇
 
