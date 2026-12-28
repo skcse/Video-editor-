@@ -1,28 +1,8 @@
 """The gold film, scene by scene. Every move hangs on a spoken word: at(line, word) is when that word starts.
 python3 film.py OUT.mp4 [--audio audio/mix.wav] [--from s] [--to s] [--jobs 4] [--still 1.2,3.4]"""
-import argparse, math, os, pathlib, random, subprocess, sys
+import math, random
 import cv2, numpy as np, skia
 from motion import *
-CUT = lambda l, j=0: at(l, j) - .06
-P = skia.Paint
-def seq(name, n, u): q = clamp(u) * (n - 1); i = int(q); return f"{name}/{i:03d}", f"{name}/{min(n - 1, i + 1):03d}", q - i
-def glow_spot(c, x, y, r, col="#ffb54a", a=.35): c.drawCircle(x, y, r, P(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((x, y), r, [C(col, a).toColor(), C(col, 0).toColor()])))
-def beam(c, t, a=.5, x=540):
-    p = skia.Path(); p.moveTo(x - 70, -60); p.lineTo(x + 70, -60); p.lineTo(x + 470, 1560); p.lineTo(x - 470, 1560); p.close(); c.drawPath(p, P(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 1560)], [C("#ffd89a", a).toColor(), C("#ffd89a", 0).toColor()]), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 40)))
-def pushin(c, t, t0, k=.012, x=540, y=1130): z = 1 + k * (t - t0); c.translate(x, y); c.scale(z, z); c.translate(-x, -y)
-def shake(c, t, t0, a=16): e = math.exp(-max(0, t - t0) * 9) * (t >= t0); c.translate(a * e * math.sin(t * 90), a * e * math.cos(t * 77))
-def bubble(c, x, y, s, u, bg="#fff6e2", ink="#7a1630", size=74, rot=0.):
-    if u <= 0: return
-    b, w = blob(s, 8, size); c.save(); c.translate(x, y); c.rotate(rot); c.scale(u, u); r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w/2 - 40, -size * .72, w + 80, size * 1.5), size * .5, size * .5); c.drawRRect(r.makeOffset(0, 12), P(AntiAlias=True, Color4f=skia.Color4f(0, 0, 0, .35), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14))); c.drawRRect(r, P(AntiAlias=True, Color4f=C(bg))); c.drawTextBlob(b, -w/2, size * .38, P(AntiAlias=True, Color4f=C(ink))); c.restore()
-def mark(c, x, y, s, t, t0, rot=-11, size=150, col="#d3202f"):
-    """the wet print a stamp leaves"""
-    if t < t0: return
-    k = 1 + .35 * math.exp(-(t - t0) * 16); b, w = blob(s, 8, size); c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w/2 - 42, -size * .66, w + 84, size * 1.36), 26, 26); c.drawRRect(r, P(AntiAlias=True, Color4f=C("#fff6e2", .92))); c.drawRRect(r, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=13, Color4f=C(col))); c.drawTextBlob(b, -w/2, size * .37, P(AntiAlias=True, Color4f=C(col))); c.restore()
-def stamp(c, x, y, t, hit, w=560):
-    """swings in, thumps at `hit`, leaves"""
-    if t < hit - .42 or t > hit + .55: return
-    d = into(t, hit - .20, .20) if t < hit else 1 - inout(t, hit + .10, .38); lift = mix(-620, 0, d) if t >= hit - .20 else mix(-1500, -620, out(t, hit - .42, .22)); obj(c, "stamp", x + (1 - d) * 130, y - w * .33 + lift, w, rot=(1 - d) * 14 - 6, sh=.3)
-
 # ---- scenes ----
 CINE = HERE / "cinema"; NC = int(CUT(2) * 30) + 8
 def cinema(c, t):
@@ -165,23 +145,4 @@ def finale(c, t):
     s = spring(t, e + .08, 1.9, .5); bubble(c, 540, 330, "AGLA VIDEO", s, "#1a0f12", "#ffc648", 62, -2); bubble(c, 540, 470, "₹99 kyun, ₹100 nahi?", s, "#c21f3a", "#fff6e2", 92, -2)
 
 SC = [(0, "cut", cinema), (CUT(2), "chalk", london), (CUT(2, 5), "up", desks), (CUT(2, 7), "zoom", phone), (CUT(2, 12), "grow", jhanda), (CUT(3), "left", flags), (CUT(3, 7), "zoom", pakka), (CUT(4), "grow", duniya), (CUT(5), "down", gone), (CUT(5, 5), "grow", computer), (CUT(5, 11), "up", clocks), (CUT(6), "grow", dollar), (CUT(6, 6), "left", flight), (CUT(7), "grow", flipcoin), (CUT(7, 5), "grow", tarazu), (CUT(8), "grow", tax), (CUT(9), "up", total), (CUT(10), "chalk", mumbai), (CUT(10, 6), "grow", dealers), (CUT(11), "grow", sunaar), (CUT(12), "grow", jawab), (CUT(12, 7), "zoom", four), (CUT(13), "up", bill), (CUT(14), "down", finale)]
-VIG = P(Shader=skia.GradientShader.MakeRadial((540, 940), 1250, [0, 0, skia.Color4f(0, 0, 0, .30).toColor()], [0, .62, 1]))
-def frame(t):
-    s = surf(); c = s.getCanvas(); c.drawImage(compose(SC, t), 0, 0); c.drawRect(skia.Rect.MakeWH(W, H), VIG); grain(c, t); return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
-ENC = ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
-def part(a, b, path):
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *ENC, path], stdin=subprocess.PIPE)
-    for n in range(a, b): p.stdin.write(np.ascontiguousarray(frame(n / FPS)).tobytes())
-    p.stdin.close(); return p.wait()
-
-if __name__ == "__main__":
-    q = argparse.ArgumentParser(); q.add_argument("out"); q.add_argument("--audio"); q.add_argument("--from", dest="a", type=float, default=0); q.add_argument("--to", dest="b", type=float, default=DUR); q.add_argument("--jobs", type=int, default=4); q.add_argument("--still"); q.add_argument("--part", nargs=2, type=int); q.add_argument("--w", type=int, default=270); o = q.parse_args()
-    if o.still:
-        from PIL import Image
-        ts = [float(x) for x in o.still.split(",")]; col = min(10, len(ts)); h = o.w * 16 // 9; sh = Image.new("RGB", (o.w * col, h * -(-len(ts) // col))); [sh.paste(Image.fromarray(frame(t)).resize((o.w, h), Image.LANCZOS), (i % col * o.w, i // col * h)) for i, t in enumerate(ts)]; sh.save(o.out); sys.exit()
-    if o.part: sys.exit(part(*o.part, o.out))
-    a, b = int(o.a * FPS), int(o.b * FPS); k = o.jobs * 2; ed = [a + (b - a) * i // k for i in range(k + 1)]; tmp = [f"{o.out}.{i}.mkv" for i in range(k)]; run = []; todo = list(range(k))
-    while todo or run:
-        while todo and len(run) < o.jobs: i = todo.pop(0); run.append(subprocess.Popen([sys.executable, __file__, tmp[i], "--part", str(ed[i]), str(ed[i + 1])]))
-        r = run.pop(0); assert r.wait() == 0
-    lst = f"{o.out}.txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in tmp)); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, *(["-ss", str(o.a), "-i", o.audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"] if o.audio else []), "-c:v", "copy", "-movflags", "+faststart", o.out], check=True); [os.remove(x) for x in (*tmp, lst)]
+if __name__ == "__main__": run(SC)

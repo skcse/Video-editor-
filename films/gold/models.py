@@ -238,15 +238,17 @@ JOBS = dict(
     stamp=J((-2.5, -8, 3.5), (0, 0, .8), 2.6, still(stamp), res=800), gateway=J((-2.4, -8, 2.7), (0, 0, 1.25), 5.4, still(gateway), res=1200), jewels=J((0, -8, 4.6), (0, 0, .72), 3.9, still(jewels), res=1100),
     monitor=J((0, -9, 1.55), (0, 0, 1.28), 3.7, still(monitor), res=1000), clock=J((0, -9, 0), (0, 0, 0), 2.6, still(clockface), res=700), plane=J((1.4, -8, 1.6), (-.2, 0, .1), 4.6, still(plane), res=1000))
 
-if __name__ == "__main__":
+def main(JOBS, bright=(), loops=()):
     P = argparse.ArgumentParser(); P.add_argument("out"); P.add_argument("--only"); P.add_argument("--quick", action="store_true"); P.add_argument("--ev", type=float, default=-.45); P.add_argument("--threads", type=int, default=0); a = P.parse_args(); out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     for name, j in JOBS.items():
         if a.only and name not in a.only.split(","): continue
         n = j["n"]; fr = [0, n // 2, n - 1] if a.quick and n > 1 else range(n); fs = [(i, out / (f"{name}.png" if n == 1 else f"{name}/{i:03d}.png")) for i in fr]; fs = [x for x in fs if not x[1].exists()]
         if not fs: continue
-        T.reset(); t0 = time.time(); r, mv = j["build"](); studio(j["cam"], j["at"], j["span"]); sc = bpy.context.scene; R = sc.render; R.engine = "CYCLES"; R.resolution_x = R.resolution_y = 380 if a.quick else j["res"]; R.film_transparent = True; R.use_persistent_data = True; R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGBA"; c = sc.cycles; c.samples = 12 if a.quick else (14 if n > 1 else 30); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.caustics_reflective = c.caustics_refractive = False; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast" if 0 else "None"; sc.view_settings.exposure = a.ev + (.4 if name in ("ingot", "coin", "globe", "balance", "clock") else 0)
+        T.reset(); t0 = time.time(); r, mv = j["build"](); studio(j["cam"], j["at"], j["span"]); sc = bpy.context.scene; R = sc.render; R.engine = "CYCLES"; R.resolution_x = R.resolution_y = 380 if a.quick else j["res"]; R.film_transparent = True; R.use_persistent_data = True; R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGBA"; c = sc.cycles; c.samples = 12 if a.quick else (14 if n > 1 else 30); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.caustics_reflective = c.caustics_refractive = False; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast" if 0 else "None"; sc.view_settings.exposure = a.ev + (.4 if name in bright else 0)
         if a.threads: R.threads_mode = "FIXED"; R.threads = a.threads
         for i, p in fs:
-            if mv: mv(i / (n if name == "flag" else n - 1))
+            if mv: mv(i / (n if name in loops else n - 1))
             R.filepath = str(p); bpy.ops.render.render(write_still=True)
         print("DONE", name, len(fs), round(time.time() - t0, 1), "s", flush=True)
+
+if __name__ == "__main__": main(JOBS, ("ingot", "coin", "globe", "balance", "clock"), ("flag",))

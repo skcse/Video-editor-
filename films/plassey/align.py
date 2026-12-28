@@ -3,7 +3,7 @@ python3 align.py TAKES_DIR A.wav B-3.wav C-3.wav D-3.wav   (each needs a .json o
 import difflib, json, pathlib, re, subprocess, sys, numpy as np
 sys.path.insert(0, ".")          # run it from the folder of the film it is for
 import script
-SR = 48000; d = pathlib.Path(sys.argv[1]); LEAD, GAPS, TAIL = .22, {"A": .42, "B": .45, "C": .5}, 1.1
+SR = 48000; d = pathlib.Path(sys.argv[1]); LEAD, GAPS, TAIL = .22, getattr(script, "GAPS", {"A": .42, "B": .45, "C": .5}), 1.1
 norm = lambda w: re.sub(r"[^\u0900-\u097F0-9]", "", w).replace("़", "").replace("ँ", "ं").replace("यूं", "यों")
 digits = lambda w: re.sub(r"[^0-9]", "", w).rstrip("0")
 sim = lambda a, b, cap="": 1. if digits(cap) and digits(cap) == digits(b) else difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
