@@ -27,7 +27,7 @@ def scratch(): return chalk(.07)
 # ---- the opening: a quiet evening, then the board ----
 h = W(1, 7) + .06
 for f, g in ((S(-12), .5), (S(0), .5), (S(7), .35), (S(12), .22), (S(15), .16)): put(mus, strings(f, start + .7, 640), 0, g * .8)
-[put(mus, vibes(S(n)), x, .16, p) for x, n, p in ((.05, 24, -.3), (.05 + b, 27, .2), (.05 + 2 * b, 31, -.1), (.05 + 3 * b, 34, .3)) if x < h - .1]; add(whoosh(.40, 300, 2600), W(1, 7) - .50, .17); add(boom(1.1), h, .42); add(clunk(), h + .12, .22); add(splash(), W(1, 7) + .19, .50)      # the splash waits for the gap after "bech"; add(drops(), h + .15, .16)
+[put(mus, vibes(S(n)), x, .16, p) for x, n, p in ((.05, 24, -.3), (.05 + b, 27, .2), (.05 + 2 * b, 31, -.1), (.05 + 3 * b, 34, .3)) if x < h - .1]; add(whoosh(.40, 300, 2600), W(1, 7) - .50, .17); add(boom(1.1), h, .42); add(clunk(), h + .12, .22); add(splash(), W(1, 7) + .15, .34)      # the splash waits for the gap after "bech"; add(drops(), h + .15, .16)
 # ---- the tune: swing, D minor ----
 walk = [0, 3, 5, 6, 7, 5, 3, -2, 0, 7, 6, 5, 3, 2, 1, -1]; lick = {0: 24, 3: 27, 4: 26, 6: 24, 9: 21, 10: 22, 12: 18, 16: 24, 19: 29, 20: 30, 22: 29, 25: 27, 26: 24}; sw = lambda k: (k // 2) * b + (k % 2) * b * .64; n = 0
 calm = [(CUT(5), CUT(5, 3)), (CUT(6), CUT(6, 10)), (CUT(7), CUT(7, 3)), (CUT(8, 7), D)]; low = lambda t: any(x <= t < y for x, y in calm)
@@ -42,7 +42,7 @@ while (t := start + sw(n)) < D - .3:
         if e in lick: put(mus, pizz(S(lick[e])), t, .26, -.2); put(mus, pizz(S(lick[e] - 12)), t, .12, .2)
     if n % 16 == 0: [put(mus, vibes(S(x), 2.4), t, .075, p) for x, p in (((15, -.3), (19, .1), (22, .3)) if (n // 16) % 2 == 0 else ((14, -.3), (17, .1), (21, .3)))]
     n += 1
-holes(mus, ((W(2, 1) - .12, W(2, 1) + .35, .15), (W(3, 8) - .30, W(3, 8) + .55, .05), (W(4, 9), W(4, 10) - .04, .15), (W(6, 13), W(6, 16) + .55, .06), (W(7, 4) - .05, W(7, 4) + .35, .15), (W(9, 4), W(9, 5), .3), (W(9, 8) - .10, W(9, 8) + .45, .10)))
+holes(mus, ((W(4, 8) - .06, W(4, 8) + .22, .35), (W(4, 13) - .06, W(4, 13) + .26, .35), (W(2, 1) - .12, W(2, 1) + .35, .15), (W(3, 8) - .30, W(3, 8) + .55, .05), (W(4, 9), W(4, 10) - .04, .15), (W(6, 13), W(6, 16) + .55, .06), (W(7, 4) - .05, W(7, 4) + .35, .15), (W(9, 4), W(9, 5), .3), (W(9, 8) - .10, W(9, 8) + .45, .10)))
 
 # ---- effects (soft noise never sits on the first letter of a word) ----
 for l, j in ((2, 2), (3, 4), (4, 5), (6, 8)): add(whoosh(.34), CUT(l, j) - .38, .20, rng.uniform(-.3, .3))
@@ -54,8 +54,8 @@ a = CUT(2, 9); [add(pop(360 + 60 * (i % 3)), x + .16, .26) for i, x in enumerate
 add(thud(), CUT(3) + .06, .34); add(whoosh(.45, 200, 2400), CUT(3, 4) - .50, .22); add(paper(.4), CUT(3, 4) - .06, .16); h = W(3, 5) + .12; add(thud(), h, .7); add(flap(), h, .25)
 h = W(3, 8); add(poof(), h - .05, .34); add(vibes(S(36)), h + .45, .12)
 add(siren(max(.8, CUT(4, 5) - CUT(4) - .1)), CUT(4), .055); [add(pop(260 + 18 * i), CUT(4) - .05 + .07 * i, .16, (i % 4 - 1.5) * .3) for i in range(8)]
-v = max(.5, W(4, 8) - CUT(4, 5) + .25); [add(flap(), CUT(4, 5) - .02 + v * (i + 1) / 11, .15, (-1) ** i * .15) for i in range(11)]; add(thud(), CUT(4, 5) + v, .4)
-a, z = W(4, 10) - .10, max(.6, W(4, 13) - W(4, 10) + .30); [add(scratch(), a + z * (1 - (1 - i / 23) ** (1 / 1.4)), .10, rng.uniform(-.4, .4)) for i in range(23)]; add(boom(1.2), W(4, 13) + .30, .4)
+v = max(.5, W(4, 8) - CUT(4, 5) + .25); [add(flap(), CUT(4, 5) - .02 + v * (i + 1) / 11, .13, (-1) ** i * .15) for i in range(11) if CUT(4, 5) + v * (i + 1) / 11 < W(4, 8) - .10]; add(thud(), W(4, 8) + .24, .3)
+a, z = W(4, 10) - .10, max(.6, W(4, 13) - W(4, 10) + .30); [add(scratch(), a + z * (1 - (1 - i / 23) ** (1 / 1.4)), .08, rng.uniform(-.4, .4)) for i in range(23) if a + z * (1 - (1 - i / 23) ** (1 / 1.4)) < W(4, 13) - .12]; add(boom(1.2), W(4, 13) + .30, .4)
 o = W(5, 3) - .05; add(iron(), CUT(5) + .05, .22); add(creak(.6), o - .02, .15); add(iron(1.4), o + .55, .24); st = CUT(5, 6) - .15; [add(tock(520 if i % 2 else 470), st + i / 15, .24 * (1 - i / 40), -.6 + 1.2 * ((i % 8) / 8)) for i in range(19) if st + i / 15 < CUT(6)]
 add(boom(1.1), W(6, 0), .28); add(horn(1.5), CUT(6, 8) - .10, .07); [add(tock(240), CUT(6, 8) + .3 + i * .17, .10) for i in range(6)]; h = W(6, 16); add(poof(), h - .05, .34); add(vibes(S(36)), h + .40, .12)
 add(bell(392), CUT(7) + .12, .14); h = W(7, 3); add(bell(392), h, .16); add(bell(330), W(7, 4), .16); add(thud(), W(7, 4), .35); add(tock(700), W(7, 7), .22); add(tock(860), W(7, 13), .22)
