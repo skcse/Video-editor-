@@ -70,7 +70,7 @@ def cups(c, t):
         obj(c, "cup", x, y - (lift if i == 1 else 0), 370 * z * s, sh=.32, rot=-9 * lift / 330 if i == 1 else 0)
     z = CUT(2, 3); line(c, "teal", t, ws(2, 2, 3), 470, size=250, t1=z); says(c, "teal", t, ws(2, 3, 5), ws(2, 5, 6), 300, 270, lit=True)
 def roles(c, t):
-    t0, a = CUT(2, 6), CUT(2, 9); background(c, "saffron", t); disc(c, "saffron", t, t0 - .15, y=1190, r=430); L = [("officercap", t0), ("hat", a), ("tophat", a + .42), ("officercap", a + .84), ("hat", a + 1.26), ("tophat", a + 1.68)]; i = max(j for j, x in enumerate(L) if x[1] <= t or j == 0); hat, h = L[i]; u = out(t, h, .20); person(c, 540, 1230, 760, hat, lift=230 * (1 - u) if i or t > t0 else 0, rot=2.5 * math.sin(t * 2.4)); z = a; says(c, "saffron", t, ws(2, 6, 7), ws(2, 7, 9), 280, 190, t1=z, after=None); says(c, "saffron", t, ws(2, 9, 10), ws(2, 10, 12), 280, 270, lit=True); bubble(c, 540, 1690, "Nakli pehchaan", spring(t, at(2, 8) - .1, 2, .55) * (t < z - .02), "#6e1430", BUTTER, 74, -3)
+    t0, a = CUT(2, 6), CUT(2, 9); background(c, "saffron", t); disc(c, "saffron", t, t0 - .15, y=1190, r=430); L = [("officercap", t0), ("hat", a), ("tophat", a + .42), ("officercap", a + .84), ("hat", a + 1.26), ("tophat", a + 1.68)]; i = max(j for j, x in enumerate(L) if x[1] <= t or j == 0); hat, h = L[i]; u = out(t, h, .20); person(c, 540, 1230, 760, hat, lift=230 * (1 - u) if i or t > t0 else 0, rot=2.5 * math.sin(t * 2.4)); z = a; says(c, "saffron", t, ws(2, 6, 7), ws(2, 7, 9), 280, 190, t1=z, after=None); says(c, "saffron", t, ws(2, 9, 10), ws(2, 10, 12), 280, 270, lit=True); bubble(c, 540, 1735, "Nakli pehchaan", spring(t, at(2, 8) - .1, 2, .55) * (t < z - .02), "#6e1430", BUTTER, 74, -3)
 def shop(c, t):
     t0, g = CUT(3), at(3, 2); background(c, "paper", t); disc(c, "paper", t, t0 - .15, y=1150, r=440); s = spring(t, t0 - .04, 1.8, .55); u = into(t, CUT(3, 4) - .40, .5); ground(c, 540, 1480, 860 * (1 - u), .35); obj(c, "goods", 540 + 1200 * u, 1150 - 40 * math.sin(u * math.pi), 1010 * s, rot=8 * u, sh=.35, blur=10 * u); says(c, "paper", t, ws(3, 0, 2), ws(3, 2, 4), 290, 250)
 def draft(c, x, y, w, rot=0.):
@@ -111,11 +111,11 @@ def ran(c, t):
         for i in range(8):
             u = clamp(v - k * 5.5 - i)
             if u > 0: x = 540 + d * (-560 + i * 160); s = 1 if i % 2 else -1; shoe(c, x, y0 + sl * (i - 3.5) * 150 + s * 46, (ang if d > 0 else -ang), s, .92 * u)
-    small(c, "paper", t, ws(5, 6, 7), 270, 92); line(c, "paper", t, ws(5, 7, 8), 450, size=230); line(c, "paper", t, ws(5, 8, 9), 640, size=210, lit=True)
+    small(c, "paper", t, ws(5, 6, 7), 245, 92); line(c, "paper", t, ws(5, 7, 8), 460, size=230); line(c, "paper", t, ws(5, 8, 9), 655, size=210, lit=True)
 def year(c, t):
     t0, m, h = CUT(6), CUT(6, 3), at(6, 6); background(c, "teal", t); disc(c, "teal", t, t0 - .15, y=1180, r=440); s = out(t, t0 - .05, .6); u = inout(t, h - .1, .35); ground(c, 540, 1600, 760, .4); obj(c, "wheelchair", 540 + 700 * (1 - s), 1200, 1010, sh=.35, tint=("#0a3a3e", .02 + .93 * (1 - u)), rot=.8 * math.sin(t * 2)); z = CUT(6, 6); line(c, "teal", t, ws(6, 0, 3), 470, size=330, t1=m, lit=True); says(c, "teal", t, ws(6, 3, 4), ws(6, 4, 6), 270, 290, t1=z); line(c, "teal", t, ws(6, 6, 7), 450, size=200); small(c, "teal", t, ws(6, 7, 8), 565, 92)
 def platform(c, t):
-    t0, p, h = CUT(6, 8), at(6, 10), at(6, 16); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 11); glow_spot(c, 540, 900, 800, "#ffd98a", .16); s = out(t, t0 - .08, .5); obj(c, "station", 540, 960 + 160 * (1 - s), 1180, sh=.3); ground(c, 540, 1730, 900, .45); k = clamp((t - h) / .16); q = max(0, t - h); obj(c, "wheelchair", 540 + 46 * out(t, h, .9), 1470, 640, sh=.35, rot=2.2 * math.exp(-q * 3) * math.sin(q * 16)); person(c, 522, 1185, 310, a=1 - k, rot=2 * math.sin(t * 3))
+    t0, p, h = CUT(6, 8), at(6, 10), at(6, 16); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 11); glow_spot(c, 540, 900, 800, "#ffd98a", .16); s = out(t, t0 - .08, .5); obj(c, "station", 540, 1005 + 160 * (1 - s), 1180, sh=.3); ground(c, 540, 1730, 900, .45); k = clamp((t - h) / .16); q = max(0, t - h); obj(c, "wheelchair", 540 + 46 * out(t, h, .9), 1470, 640, sh=.35, rot=2.2 * math.exp(-q * 3) * math.sin(q * 16)); person(c, 522, 1185, 310, a=1 - k, rot=2 * math.sin(t * 3))
     for x, d in ((170, 0), (910, .12)): u = spring(t, p - .08 + d, 2, .55); j = abs(math.sin(q * 9)) * 60 * math.exp(-q * 2.2); obj(c, "policecap", x, 1330 - j, 330 * u, rot=(8 if x < 540 else -8) * math.exp(-q * 1.5) * math.sin(q * 14), sh=.4)
     puff(c, t, h - .06, 530, 1200, 330, seed=8); ask(c, 540, 1190, spring(t, h + .35, 2, .5), 250); z, y = CUT(6, 10), CUT(6, 13); line(c, "khaki", t, ws(6, 8, 10), 440, size=200, t1=z); line(c, "khaki", t, ws(6, 10, 11), 400, size=230, t1=y); small(c, "khaki", t, ws(6, 11, 13), 520, 96, t1=y); says(c, "khaki", t, ws(6, 13, 16), ws(6, 16), 280, 270, lit=True)
 def twice(c, t):
@@ -128,7 +128,7 @@ def deaths(c, t):
     t0, m = CUT(7, 5), CUT(7, 11); background(c, "wine", t); glow_spot(c, mix(285, 795, inout(t, m - .1, .4)), 1200, 620, "#ffb06a", .42)
     for i, (x, yr, who, a) in enumerate(((285, "1996", "BHAI", at(7, 7)), (795, "2009", "VAKEEL", at(7, 13)))):
         on = (t < m) if i == 0 else (t >= m); c.save(); c.translate(x, 860); c.rotate(1.2 * math.sin(t * 2 + i)); k = 1.05 if on else .97; obj(c, "garland", 0, 340, 610 * k, sh=.4, tint=("#1a0410", .02 if on else .38 if t > a or i else .02)); u = spring(t, a - .05, 2, .5)
-        if u > .02: b, w = blob(yr, 8, 112); c.save(); c.translate(0, 480); c.scale(u, u); c.drawTextBlob(b, -w/2, 40, P(AntiAlias=True, Color4f=C("#7a1630"))); c.restore()
+        if u > .02: b, w = blob(yr, 8, 112); c.save(); c.translate(0, 500); c.scale(u, u); c.drawTextBlob(b, -w/2, 40, P(AntiAlias=True, Color4f=C("#7a1630"))); c.restore()
         c.restore(); bubble(c, x, 1600, who, spring(t, (t0 if i == 0 else m) + .02, 2, .55), BUTTER, "#7a1630", 70)
     says(c, "wine", t, ws(7, 5, 7), ws(7, 7, 10), 280, 290, t1=CUT(7, 11)); small(c, "wine", t, ws(7, 10, 11), 640, 92, t1=CUT(7, 11)); says(c, "wine", t, ws(7, 11, 13), ws(7, 13, 16), 280, 290, lit=True); small(c, "wine", t, ws(7, 16), 640, 92)
 def who(c, t):
