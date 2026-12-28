@@ -6,7 +6,10 @@ Facts below come from search summaries. Check them again before writing each scr
 - Real name Mithilesh Kumar Srivastava, from Bihar. Known for cheating by posing as an official and for escaping from custody.
 - The Taj Mahal "sale" (three times, by popular accounts) is legend: Wikipedia says "supposedly", and no police or court record was found. The video must say so; it makes a good twist.
 - Last arrested in 1996. He slipped away from police while being taken to hospital, in a wheelchair, aged about 84 (one report says 86).
-- Not settled: birthplace, death (2009, or 1996 by his family), the 113-year sentence (one headline only). Leave out or label as "kehte hain".
+- Over 100 cases in 8 states, and a total sentence of 113 years: given by several outlets (Zee News, Wikipedia). Last seen at New Delhi railway station on 24 June 1996 on the way from Kanpur jail to AIIMS (one outlet says 4 June).
+- Two versions of his death: his brother says he cremated him in Ranchi in 1996, his lawyer says he died on 25 July 2009.
+- The number of escapes differs (8, 9 or 10), so the script says "baar-baar". Birthplace differs too, so it is left out.
+- The source pages could not be opened from the cloud computer; this is from search summaries.
 - https://en.wikipedia.org/wiki/Natwarlal
 - https://zeenews.india.com/news/india/natwarlal-10-things-about-conman-who-sold-taj-mahal-parliament-several-times_1833677.html
 
