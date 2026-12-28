@@ -137,7 +137,7 @@ def mantra(c, t):
     for i in range(6):                           # the sound of a chant, spreading out
         u = (t - m) * .75 - i * .22
         if 0 < u < 1: c.drawCircle(540, 1000, 160 + 620 * u, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=9 * (1 - u) + 2, Color4f=C("#ffd98a", .75 * (1 - u))))
-    pushin(c, t, t0, .03); obj(c, "oillamp", 540, 1170, 1030, sh=.3); [glow_spot(c, 540 + dx, 985, 110 * f, "#ffcf70", .55) for dx in (-176, -118, 0, 118, 176)]; small(c, "night", t, ws(6, 6, 9), 280, 88); line(c, "night", t, ws(6, 9, 10), 480, size=250, lit=True); small(c, "night", t, ws(6, 10, 12), 600, 88)
+    pushin(c, t, t0, .03); obj(c, "oillamp", 540, 1170, 1030, sh=.3); [glow_spot(c, 540 + dx, 985, 110 * f, "#ffcf70", .55) for dx in (-176, -118, 0, 118, 176)]; small(c, "night", t, ws(6, 6, 9), 255, 88); line(c, "night", t, ws(6, 9, 10), 490, size=250, lit=True); small(c, "night", t, ws(6, 10, 12), 600, 88)
 def noproof(c, t):
     t0, n = CUT(6, 12), at(6, 13); background(c, "sand", t); u = inout(t, n - .05, .45); c.drawCircle(540, 1150, 440, P(AntiAlias=True, Color4f=C("#ffffff", .5))); obj(c, "cobra", 540, 1160, 820, a=1 - .86 * u, sh=.3 * (1 - u), tint=("#7a5a3a", .02 + .7 * u)); k = clamp((t - t0) / max(.4, n - t0 + .3)); x, y = 540 + 210 * math.sin(k * 6.6), mix(900, 1340, k); c.drawCircle(x, y, 150, P(AntiAlias=True, Color4f=C("#ffffff", .30))); obj(c, "lens", x + .15 * 720, y + .17 * 720, 720, sh=.35); line(c, "sand", t, ws(6, 12, 13), 460, size=250, t1=CUT(6, 13)); line(c, "sand", t, ws(6, 13), 460, size=230)
 def burst(c, t, col, x=540, y=1130, n=18, a=.16):
