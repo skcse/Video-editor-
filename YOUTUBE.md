@@ -76,6 +76,21 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Sach ya kahani? Aapko kya lagta hai? 👇
 
+### 6. zimbabwe-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** 100 trillion ka note, par bus kiraya bhi nahi! 💸 #shorts
+
+**Description:**
+Zimbabwe ka 100 trillion dollar ka note: 14 zero, phir bhi hafte bhar ka bus kiraya nahi nikalta tha. Zyada note chhaapne se paisa bekaar kaise ho gaya, 44 second mein.
+Dhyan dein: "Har din double" November 2008 ka andaza hai (Hanke aur Kwok, 2009), sarkari aankda nahi. 100, 200, 400 sirf samjhane ke liye hai.
+Aaj ka daam kuch dealers ka maanga hua daam hai. Alag jagah kaafi kam bhi milta hai. Ye kharidne ki salah nahi hai.
+Note humne khud banaya hai, asli note ki copy nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#zimbabwe #100trillion #inflation #money #aisakyun #hinglish
+
+**Pinned comment:** Agar aapke paas ye note hota, toh aap bechte ya rakhte? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
