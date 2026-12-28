@@ -27,7 +27,7 @@ Ye video company ne nahi banayi hai. Sources: Business Standard (2009), Outlook 
 
 **Description:**
 1919 mein London ke ek band kamre mein paanch log sone ka rate tay karte the, ek chhote se jhande se! Aaj ye kaam computer karta hai, par rate abhi bhi London mein, dollar mein banta hai. Phir India aate-aate judta hai rupaya, import tax aur GST.
-₹100 ka sona = lagbhag ₹118 (import tax 15% + GST 3%, making charge alag). Ye tax December 2026 ke hisaab se hai, sarkar ise badal sakti hai.
+₹100 ka sona = lagbhag ₹118 (import tax 15% + GST 3%, making charge alag). 15% import tax May 2026 mein lagu hua tha; sarkar ise badal sakti hai.
 Video mein dikhaye gaye screen ke numbers sirf dikhane ke liye hain. Ye nivesh ki salaah nahi hai.
 Awaaz aur animation: AI aur code ki madad se.
 
