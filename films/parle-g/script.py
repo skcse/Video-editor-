@@ -14,7 +14,7 @@ RAW = {
     11: "अब|Ab हिसाब|*hisaab लगाओ।|lagao / पहले|Pehle एक|1 किलो|kilo पड़ता|padta था,|tha / चालीस|*₹40 रुपये|~ का।|ka / और|Aur अब?|ab? / नब्बे|*₹90 के|ke भी|bhi पार!|*paar!",
     12: "और|Aur मज़े|maze की|ki बात?|baat? / वज़न|*Wazan तो|toh पैकेट|packet पर|par / साफ़|saaf लिखा|likha होता|hota है।|hai / बस,|Bas, पढ़ता|*padhta कौन|*kaun है?|hai?",
     13: "तो|Toh अगली|agli बार,|baar / पैकेट|packet पलट|*palat के|ke देखना।|dekhna",
-    14: "क्योंकि|Kyunki हम|hum पकड़ते|*pakadte क्या|kya हैं?|hain? / सिर्फ़,|Sirf पचास|*50 पैसे।|*paise",
+    14: "क्योंकि|Kyunki हम|hum / पकड़ते|*pakadte क्या|kya हैं?|hain? / सिर्फ़,|Sirf पचास|*50 पैसे।|*paise",
 }
 TAKES = {"A": [1, 2, 3, 4], "B": [5, 6, 7, 8], "C": [9, 10, 11], "D": [12, 13, 14]}
 
