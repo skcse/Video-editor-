@@ -34,6 +34,8 @@ def cinema(c, t):
     if f.exists(): c.drawImageRect(skia.Image.open(str(f)), skia.Rect.MakeWH(W, H), SAMP)
     else: background(c, "night", t)
     a, b = CUT(1, 5), CUT(1, 12); c.drawRect(skia.Rect.MakeWH(W, H), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 760)], [skia.Color4f(0, 0, 0, .55).toColor(), 0])))
+    k = out(t, at(1, 2) - .1, .25) * (1 - clamp((t - a + .2) / .16))
+    if 0 < k: c.drawOval(skia.Rect.MakeLTRB(120, 150, 960, 640), P(AntiAlias=True, Color4f=C("#071512", .93 * k), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60)))      # calms the string behind the words
     line(c, "night", t, ws(1, 2, 3), 440, size=290, lit=True, t1=a - .04); small(c, "night", t, ws(1, 3, 5), 555, 100, t1=a - .04)
     small(c, "night", t, ws(1, 5, 9), 320, 88, t1=b - .04); line(c, "night", t, ws(1, 9, 12), 500, size=180, t1=b - .04)
     small(c, "night", t, ws(1, 12, 13), 320, 88); line(c, "night", t, ws(1, 13), 510, size=220, lit=True)
