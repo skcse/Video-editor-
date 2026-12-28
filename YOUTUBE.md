@@ -62,6 +62,20 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aap hote toh Vault B kholte? Haan ya na? 👇
 
+### 5. natwarlal-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Isne Taj Mahal kaise bech diya? 🕌 #shorts
+
+**Description:**
+Natwarlal, asli naam Mithilesh Kumar Srivastava. 8 rajyon ki police peeche, 100 se zyada case, 113 saal ki saza, aur 84 ki umar mein bhi police ke haath se gaayab.
+Dhyan dein: Taj Mahal bechne ki baat ek mashhoor kissa hai. Iska koi police ya court record humein nahi mila. Baaki aankde akhbaaron ki report se hain, aur unmein thoda fark milta hai.
+Video mein unki asli tasveer nahi hai. Cheezein aur jagah humari kalpana se banayi gayi hain.
+Awaaz aur animation: AI aur code ki madad se.
+
+#natwarlal #tajmahal #conman #truestory #aisakyun #hinglish
+
+**Pinned comment:** Sach ya kahani? Aapko kya lagta hai? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
