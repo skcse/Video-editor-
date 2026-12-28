@@ -65,7 +65,7 @@ def obj(c, name, x, y, w, rot=0., a=1., sx=1., sy=1., blur=0., sh=.42, dy=.05, t
     if sh: q = w * 1.5; c.drawImageRect(shade(name), skia.Rect.MakeXYWH(-q/2, -q/2 + w * dy, q, q), SAMP, skia.Paint(Color4f=skia.Color4f(0, 0, 0, sh * a)))
     p = skia.Paint(AntiAlias=True, Alphaf=a)
     if blur > .3: p.setImageFilter(skia.ImageFilters.Blur(blur, blur))
-    if tint: p.setColorFilter(skia.ColorFilters.Blend(C(tint[0], tint[1]).toColor(), skia.BlendMode.kSrcATop))
+    if tint and tint[1] > .004: p.setColorFilter(skia.ColorFilters.Blend(C(tint[0], tint[1]).toColor(), skia.BlendMode.kSrcATop))
     r = skia.Rect.MakeXYWH(-w/2, -w/2, w, w); c.drawImageRect(image(name), r, SAMP, p)
     if nxt and f > .03: p.setAlphaf(a * f); c.drawImageRect(image(nxt), r, SAMP, p)      # melt into the next photo, so slow turns stay smooth
     c.restore()
