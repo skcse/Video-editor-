@@ -52,7 +52,7 @@ add(tine(S(36)), W(2, 1) + .28, .14); [add(coin(2000 + 170 * i), CUT(2, 2) + .42
 hh = [W(2, 11), W(2, 13), W(2, 15)]; e = CUT(2, 8) + .06                       # the printing machine: each "chhaape" runs faster
 while e < CUT(3) - .12:
     k = sum(e >= q for q in hh); near = any(-.03 < e - q < .16 for q in hh); add(clank(), e, .11 if near else .19, -.1); add(flap(), e + .05, .05 if near else .10, .3); e += (.27, .21, .14, .085)[k]
-z = max(.5, W(3, 3) - CUT(3)); [add(flap(), CUT(3) + z * (i + .5) / 9, .13, (-1) ** i * .4) for i in range(9)]; add(pop(420), W(3, 4) + .30, .22)
+z = max(.5, W(3, 3) - CUT(3) - .22); [add(flap(), CUT(3) + z * (i + .5) / 9, .13, (-1) ** i * .4) for i in range(9)]; add(pop(420), W(3, 4) + .30, .22)
 h = W(3, 7); [add(tock(420 + 26 * i), h + .30 + i * .075, .10) for i in range(9) if h + .30 + i * .075 < CUT(4) - .1]
 add(ngoma(70, .6), W(4, 7), .5); add(bell(660), W(4, 7) + .28, .10)
 for j, f in ((9, 392), (11, 494), (14, 659)): add(thud(), W(4, j) - .02, .34); add(tine(f * 2), W(4, j) + .30, .12)
@@ -62,7 +62,7 @@ add(flutter(.8), W(6, 6) - .55, .06); add(boom(1.0), W(6, 6) + .02, .24)
 h = W(6, 11); add(lock(), h - .09, .30); add(boom(1.1), h + .02, .45); [add(coin(900 + 60 * i), CUT(6, 8) + .10 + i * .05, .03, -.5 + i * .12) for i in range(8)]
 [add(flutter(.22), CUT(7) + .22 + i * .15, .05, (-1) ** i * .4) for i in range(8)]
 [add(coin(2100 + 120 * i), W(7, 10) + .02 + i * .10, .13, -.5 + i * .33) for i in range(4)]
-add(shimmer(1.0), CUT(8) + .1, .05); add(bell(784), W(8, 5) + .32, .10); add(tock(700), W(8, 8), .12)
+add(shimmer(1.0), CUT(8) + .1, .05); add(bell(784), W(8, 5) + .32, .10); add(tock(700), W(8, 9) + .22, .10)
 z = max(.6, W(9, 4) - CUT(9)); [add(flap(), CUT(9) + z * (i + .5) / 7, .10, (-1) ** i * .4) for i in range(7)]; add(pop(360), W(9, 7) + .24, .20)
 add(water(CUT(9, 12) - CUT(9, 8)), CUT(9, 8), .10); h = W(9, 14); add(chord((S(0), S(12), S(16), S(19)), 1.8, .5), h, .12); add(flutter(.7), h + .45, .07); add(tine(S(36)), h + .5, .12); add(swell(.45), D - .5, .12)
 finish(mus, fx)
