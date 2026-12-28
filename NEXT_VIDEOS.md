@@ -1,0 +1,30 @@
+# Next three videos (in this order, after the temple vault)
+
+Facts below come from search summaries. Check them again before writing each script.
+
+## 1. Natwarlal: "Isne Taj Mahal kaise bech diya?"
+- Real name Mithilesh Kumar Srivastava, from Bihar. Known for cheating by posing as an official and for escaping from custody.
+- The Taj Mahal "sale" (three times, by popular accounts) is legend: Wikipedia says "supposedly", and no police or court record was found. The video must say so; it makes a good twist.
+- Last arrested in 1996. He slipped away from police while being taken to hospital, in a wheelchair, aged about 84 (one report says 86).
+- Not settled: birthplace, death (2009, or 1996 by his family), the 113-year sentence (one headline only). Leave out or label as "kehte hain".
+- https://en.wikipedia.org/wiki/Natwarlal
+- https://zeenews.india.com/news/india/natwarlal-10-things-about-conman-who-sold-taj-mahal-parliament-several-times_1833677.html
+
+## 2. Zimbabwe's 100 trillion dollar note
+- Issued 16 January 2009; currency suspended 12 April 2009; old notes withdrawn in 2015.
+- Reported as not enough for a week of bus rides. In 2015 the bank gave about 40 US cents for one (250 trillion to 1 US dollar).
+- Worth about US$30 when it first appeared (one source). Collectors now pay far more than the 40 cents.
+- The inflation percentage is not confirmed yet.
+- https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note
+- https://www.nbcnews.com/business/economy/175-quadrillion-zimbabwean-dollars-now-equals-5-n374171
+
+## 3. The 10,000 Bitcoin pizza
+- Laszlo Hanyecz offered 10,000 BTC on 18 May 2010 and got two Papa John's pizzas on 22 May 2010, through Jeremy Sturdivant, then 19.
+- The coins were worth about US$41 then. "Over US$1 billion" was true at record prices, so check the price on the day of making.
+- Twist: he kept buying pizza that summer; one source (Bitcoin Magazine) says over 79,000 BTC in all.
+- Tell it as a story, never as advice to buy.
+- https://fortune.com/article/pizza-bitcoin-day-story-laszlo-hanyecz-papa-johns-pizzas-value/
+- https://www.nasdaq.com/articles/bitcoin-pizza-day-15-years-10000-btc-bought-two-pizzas-and-changed-everything
+
+## To save making time
+Reuse objects (coins, notes, gavel, padlock, ledger, lens, lamp) and keep the film-like opening to one or two short shots.
