@@ -128,7 +128,7 @@ def deaths(c, t):
     t0, m = CUT(7, 5), CUT(7, 11); background(c, "wine", t); glow_spot(c, mix(285, 795, inout(t, m - .1, .4)), 1200, 620, "#ffb06a", .42)
     for i, (x, yr, who, a) in enumerate(((285, "1996", "BHAI", at(7, 7)), (795, "2009", "VAKEEL", at(7, 13)))):
         on = (t < m) if i == 0 else (t >= m); c.save(); c.translate(x, 860); c.rotate(1.2 * math.sin(t * 2 + i)); k = 1.05 if on else .97; obj(c, "garland", 0, 340, 610 * k, sh=.4, tint=("#1a0410", .02 if on else .38 if t > a or i else .02)); u = spring(t, a - .05, 2, .5)
-        if u > .02: b, w = blob(yr, 8, 112); c.save(); c.translate(0, 500); c.scale(u, u); c.drawTextBlob(b, -w/2, 40, P(AntiAlias=True, Color4f=C("#7a1630"))); c.restore()
+        if u > .02: b, w = blob(yr, 8, 112); c.save(); c.translate(0, 484); c.scale(u, u); c.drawTextBlob(b, -w/2, 40, P(AntiAlias=True, Color4f=C("#7a1630"))); c.restore()
         c.restore(); bubble(c, x, 1600, who, spring(t, (t0 if i == 0 else m) + .02, 2, .55), BUTTER, "#7a1630", 70)
     says(c, "wine", t, ws(7, 5, 7), ws(7, 7, 10), 280, 290, t1=CUT(7, 11)); small(c, "wine", t, ws(7, 10, 11), 640, 92, t1=CUT(7, 11)); says(c, "wine", t, ws(7, 11, 13), ws(7, 13, 16), 280, 290, lit=True); small(c, "wine", t, ws(7, 16), 640, 92)
 def who(c, t):
