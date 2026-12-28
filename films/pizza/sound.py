@@ -53,6 +53,6 @@ h = W(6, 2); add(swell(.5), h - .55, .18); add(boom(1.5), h + .04, .60); add(tin
 z = max(.8, W(6, 12) + .3 - CUT(6, 4)); [add(tock(300 + 8 * i), CUT(6, 4) + z * ((i + 1) / 24) ** (1 / 1.15), .13, ((i % 3) - 1) * .4) for i in range(23) if CUT(6, 4) + z * ((i + 1) / 24) ** (1 / 1.15) > W(6, 5) - .05]
 h = W(7, 6); add(boom(1.0), W(7, 3) + .10, .13); [add(coin(rng.uniform(1900, 3300)), h + .04 + i * .045, .05, rng.uniform(-.7, .7)) for i in range(26)]; add(swell(.7), h + .5, .10)
 add(ting(880, .9), W(8, 0) + .55, .08); add(ting(1108, 1.1), W(8, 0) + .68, .08)
-h = W(8, 6); [add(clack(1250 * .80 ** i), h - .10 + 1.15 * i / 9.2 * 1.05, .10 + .035 * i, -.6 + .16 * i) for i in range(8)]; add(boom(1.4), h + 1.04, .45)
+h = W(8, 3) + .06; [add(clack(1250 * .80 ** i), h + .02 + 1.05 * i / 9.2, .10 + .035 * i, -.6 + .16 * i) for i in range(8)]; add(boom(1.4), h + 1.01, .45)
 h = W(9, 8); [add(coin(3200 - 60 * i), h + .10 + i * .035, .045, rng.uniform(-.6, .6)) for i in range(18)]; add(bell(880), h + .55, .10); add(swell(.45), D - .5, .12); add(sizzle(D - CUT(9)), CUT(9), .05)
 finish(mus, fx)
