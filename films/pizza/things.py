@@ -98,7 +98,7 @@ def sprout(p=None):
     c = btc(r); c.location = (0, 0, 2.36); c.scale = (.46,) * 3; c.rotation_euler = (0, 0, rad(-12)); return r
 def coinheap(p=None):
     """a hill of them"""
-    r = empty(p); base = btc(None); src = [o for o in base.children_recursive if o.data]; R = random.Random(5); n = 235
+    r = empty(p); base = btc(None); bpy.context.view_layer.update(); src = [o for o in base.children_recursive if o.data]; R = random.Random(5); n = 235
     for i in range(n):
         q = max(0, (i - 95) / (n - 95)); rr = R.uniform(1.25, 2.15) if i < 95 else 2.0 * R.random() ** .5 * (1 - .85 * q); a = R.uniform(0, 6.28); h = 1.75 * max(0, 1 - (rr / 2.15) ** 1.15) * R.uniform(.80, 1.0); e = empty(r, (rr * math.cos(a), rr * math.sin(a) * .85, max(.06, h))); e.scale = (.46,) * 3; e.rotation_euler = (pi/2 + R.uniform(-.65, .65), R.uniform(-.6, .6), R.uniform(0, 6.28))
         for s in src: c = s.copy(); bpy.context.collection.objects.link(c); c.parent = e; c.matrix_local = base.matrix_world.inverted() @ s.matrix_world
@@ -116,4 +116,4 @@ def spin(): top = empty(None); top.rotation_euler = (rad(-13), 0, 0); r = btc(to
 if __name__ == "__main__":
     main(dict(
         btc=J((0, -9, .5), (0, 0, 0), 2.35, spin, 24, res=720), pizza=J((0, -7, 6.4), (0, 0, .1), 3.6, still(pizza), res=1200), smile=J((0, -5.2, 8), (0, 0, .1), 3.5, still(lambda: pizza(None, 4, False, True)), res=1100), boxopen=J((-1.6, -8, 5.0), (0, .75, 1.35), 6.6, still(boxopen), res=1300), box=J((-2.6, -8, 3.6), (0, 0, .2), 4.9, still(boxshut), res=1000),
-        laptop=J((0, -9, 1.7), (0, 0, 1.15), 4.0, still(laptop), res=1200), scooter=J((3.6, -8, 1.8), (-.18, 0, 1.18), 4.2, still(scooter), res=1200), sprout=J((-.8, -9, 2.0), (0, 0, 1.42), 3.4, still(sprout), res=1000), coinheap=J((0, -9, 3.0), (0, 0, 1.18), 5.0, still(coinheap), res=1300), dominoes=J((-3.4, -9, 2.6), (.35, 0, 1.15), 6.1, dominoes, 22, res=1100)), ("sprout",), ("btc",))
+        laptop=J((0, -9, 1.7), (0, 0, 1.15), 4.0, still(laptop), res=1200), scooter=J((3.6, -8, 1.8), (-.18, 0, 1.18), 4.2, still(scooter), res=1200), sprout=J((-.8, -9, 2.0), (0, 0, 1.42), 3.4, still(sprout), res=1000), coinheap=J((0, -9, 3.0), (0, 0, 1.18), 5.0, still(coinheap), res=1300), dominoes=J((-3.4, -9, 2.6), (.95, 0, 1.15), 7.2, dominoes, 22, res=1100)), ("sprout",), ("btc",))

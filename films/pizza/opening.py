@@ -4,6 +4,7 @@ import sys, pathlib, json, argparse, time, math
 import script
 import things as O
 from things import *
+from models import _new
 HERE = pathlib.Path(script.__file__).resolve().parent
 _w = HERE / "audio/words.json"; WT = json.load(open(_w))["words"] if _w.exists() else None; at = lambda l, j=0: WT[str(l)][j][0]; FPS = 30
 RAIN, END = (at(1, 2) + .12, at(1, 6) - .04) if WT else (1.0, 2.6)
@@ -19,8 +20,8 @@ def shot():
         ball(None, (x, y, z), s, T._m[k])
     gl = lathe(None, [(0, 0), (.42, 0), (.50, 1.35), (.46, 1.35), (.39, .08), (0, .08)], mat("#dff0f0", .03, 1.), (-1.95, 2.5, 0), 48); lathe(None, [(0, .09), (.385, .09), (.455, 1.05), (0, 1.05)], gloss("#5a1a08", .05), (-1.95, 2.5, 0), 48)
     for x, y, a in ((-1.75, -1.25, .5), (1.72, -.95, 2.2), (-1.95, .5, 1.4)): O.basil(None, x, y, .06, .42, a)
-    lamp((-4.5, 3.5, 6.5), (0, 0, .2), 900, (1, .66, .34), 2.2, 2.2); lamp((4.5, 2.0, 4.0), (0, 0, .3), 330, (1, .48, .22), 1.4, 3); lamp((0, -7, 5.5), (0, 0, .3), 190, (.80, .86, 1), 5, 3); lamp((0, 7, 3.6), (0, 9.6, 3.5), 260, (1, .40, .24), 5, 3)
-    src0 = O.btc(None); src = [o for o in src0.children_recursive if o.data]; C = []; n = 64
+    lamp((-4.8, 6.9, 6.2), (0, 0, .2), 950, (1, .66, .34), 2.2, 2.2); lamp((5.2, -2.6, 3.8), (0, 0, .3), 330, (1, .48, .22), 1.4, 3); lamp((0, -7, 5.5), (0, 0, .3), 190, (.80, .86, 1), 5, 3); lamp((-.5, 8.5, 3.6), (0, 9.6, 3.5), 260, (1, .40, .24), 5, 3)
+    src0 = O.btc(None); bpy.context.view_layer.update(); src = [o for o in src0.children_recursive if o.data]; C = []; n = 64
     for i in range(n):                           # each coin has a place to land; later ones land higher
         q = i / n; r_ = 1.30 * R.random() ** .6 * (1 - .25 * q); a = R.uniform(0, 6.28); e = empty(None); e.scale = (.265,) * 3
         for s in src: c = s.copy(); bpy.context.collection.objects.link(c); c.parent = e; c.matrix_local = src0.matrix_world.inverted() @ s.matrix_world
