@@ -1,7 +1,7 @@
 """Speech checkers often start a word inside the pause before it. Move such starts to where the sound really begins.
 python3 settle.py    (run once, after ../plassey/align.py)"""
 import json, pathlib, subprocess, numpy as np
-H = pathlib.Path(__file__).resolve().parent / "audio"; d = json.load(open(H / "words.json")); SR = 16000
+H = pathlib.Path("audio"); d = json.load(open(H / "words.json")); SR = 16000
 x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", H / "voice.flac", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32)
 h = SR // 100; e = np.array([np.sqrt((x[i:i+h] ** 2).mean()) for i in range(0, len(x) - h, h)]); quiet = e < .06 * np.percentile(e, 95); W = [w for l in sorted(d["words"], key=int) for w in d["words"][l]]
 for k, w in enumerate(W):
