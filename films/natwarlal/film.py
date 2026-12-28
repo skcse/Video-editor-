@@ -12,6 +12,7 @@ WORLD.update(
     steel=dict(bg=("#4a5a70", "#263344", "#0d141e"), disc="#f1dba4", small="#d8e2ee", big=("#fff4d8", "#ffd98a"), glow="#ffb14a", ring="#f3c878"),
     khaki=dict(bg=("#3a6b9a", "#1a3c64", "#081a30"), disc="#f8e6bf", small="#d8e6f4", big=("#fff4d8", "#ffd98a"), glow="#ffb14a", ring="#f3c878"))
 INK, RED, BUTTER = "#2a1216", "#d3202f", "#fff6e2"
+smooth = lambda u: u * u * (3 - 2 * u)
 def says(c, w, t, small_, big, y=335, size=230, t1=1e9, lit=False, after=None): d = max(190, size * .74 + 48); small(c, w, t, small_, y, 84, t1=t1); line(c, w, t, big, y + d, size=size, t1=t1, lit=lit); small(c, w, t, after, y + d + 112, 84, t1=t1) if after else None
 def pool(c, x, y, w, a=.6, col="#b5742a"): c.save(); c.translate(x, y); c.scale(1, .24); c.drawCircle(0, 0, w, P(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((0, 0), w, [C(col, a).toColor(), C(col, 0).toColor()]))); c.restore()
 def burst(c, t, col, x=540, y=1130, n=18, a=.16):
@@ -40,11 +41,11 @@ def film(c, f):
     if B is not None and f - i > .03: c.drawImageRect(B, r, SAMP, P(Alphaf=f - i))
 def topshade(c, a=.5): c.drawRect(skia.Rect.MakeWH(W, 860), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 860)], [skia.Color4f(.05, .0, .08, a).toColor(), skia.Color4f(.05, 0, .08, a * .6).toColor(), 0], [0, .6, 1])))
 def cinema(c, t):
-    film(c, t * 30); topshade(c); small(c, "night", t, ws(1, 0, 2), 230, 88); small(c, "night", t, ws(1, 2, 5), 335, 88); line(c, "night", t, ws(1, 5, 7), 520, size=230); line(c, "night", t, ws(1, 7, 9), 690, size=190, lit=True)
+    film(c, t * 30); topshade(c); small(c, "night", t, ws(1, 0, 2), 215, 88); small(c, "night", t, ws(1, 2, 5), 315, 88); line(c, "night", t, ws(1, 5, 7), 540, size=230); line(c, "night", t, ws(1, 7, 9), 715, size=190, lit=True)
 def ending(c, t):
     b = CUT(9, 5); m = LAST - 4; film(c, m - 6 + 6 * clamp((t - CUT(9)) / (b - CUT(9))) if t < b else m * (1 - inout(t, at(9, 8) - .10, DUR - at(9, 8) - .1))); topshade(c, .56); z = DUR - .2
-    small(c, "night", t, ws(9, 0, 2), 260, 92, t1=b - .02); line(c, "night", t, ws(9, 2, 4), 440, size=230, t1=b - .02); line(c, "night", t, ws(9, 4, 5), 640, size=230, lit=True, t1=b - .02)
-    small(c, "night", t, ws(9, 5, 6), 260, 92, t1=z); line(c, "night", t, ws(9, 6, 7), 430, size=220, t1=z); small(c, "night", t, ws(9, 7, 8), 545, 92, t1=z); line(c, "night", t, ws(9, 8, 9), 760, size=280, lit=True, t1=z)
+    small(c, "night", t, ws(9, 0, 2), 260, 92, t1=b - .02); line(c, "night", t, ws(9, 2, 4), 460, size=230, t1=b - .02); line(c, "night", t, ws(9, 4, 5), 660, size=230, lit=True, t1=b - .02)
+    small(c, "night", t, ws(9, 5, 6), 260, 92, t1=z); line(c, "night", t, ws(9, 6, 7), 430, size=220, t1=z); small(c, "night", t, ws(9, 7, 8), 550, 92, t1=z); line(c, "night", t, ws(9, 8, 9), 800, size=280, lit=True, t1=z)
 
 # ---- scenes ----
 def three(c, t):
@@ -69,7 +70,7 @@ def cups(c, t):
         obj(c, "cup", x, y - (lift if i == 1 else 0), 370 * z * s, sh=.32, rot=-9 * lift / 330 if i == 1 else 0)
     z = CUT(2, 3); line(c, "teal", t, ws(2, 2, 3), 470, size=250, t1=z); says(c, "teal", t, ws(2, 3, 5), ws(2, 5, 6), 300, 270, lit=True)
 def roles(c, t):
-    t0, a = CUT(2, 6), CUT(2, 9); background(c, "saffron", t); disc(c, "saffron", t, t0 - .15, y=1190, r=430); L = [("officercap", t0), ("hat", a), ("tophat", a + .42), ("officercap", a + .84), ("hat", a + 1.26), ("tophat", a + 1.68)]; i = max(j for j, x in enumerate(L) if x[1] <= t or j == 0); hat, h = L[i]; u = out(t, h, .20); person(c, 540, 1230, 760, hat, lift=360 * (1 - u) if i or t > t0 else 0, rot=2.5 * math.sin(t * 2.4)); z = a; says(c, "saffron", t, ws(2, 6, 7), ws(2, 7, 9), 280, 190, t1=z, after=None); says(c, "saffron", t, ws(2, 9, 10), ws(2, 10, 12), 280, 270, lit=True); bubble(c, 540, 1690, "SARKARI AFSAR", spring(t, at(2, 8) - .1, 2, .55) * (t < z - .02), "#6e1430", BUTTER, 74, -3)
+    t0, a = CUT(2, 6), CUT(2, 9); background(c, "saffron", t); disc(c, "saffron", t, t0 - .15, y=1190, r=430); L = [("officercap", t0), ("hat", a), ("tophat", a + .42), ("officercap", a + .84), ("hat", a + 1.26), ("tophat", a + 1.68)]; i = max(j for j, x in enumerate(L) if x[1] <= t or j == 0); hat, h = L[i]; u = out(t, h, .20); person(c, 540, 1230, 760, hat, lift=230 * (1 - u) if i or t > t0 else 0, rot=2.5 * math.sin(t * 2.4)); z = a; says(c, "saffron", t, ws(2, 6, 7), ws(2, 7, 9), 280, 190, t1=z, after=None); says(c, "saffron", t, ws(2, 9, 10), ws(2, 10, 12), 280, 270, lit=True); bubble(c, 540, 1690, "Nakli pehchaan", spring(t, at(2, 8) - .1, 2, .55) * (t < z - .02), "#6e1430", BUTTER, 74, -3)
 def shop(c, t):
     t0, g = CUT(3), at(3, 2); background(c, "paper", t); disc(c, "paper", t, t0 - .15, y=1150, r=440); s = spring(t, t0 - .04, 1.8, .55); u = into(t, CUT(3, 4) - .40, .5); ground(c, 540, 1480, 860 * (1 - u), .35); obj(c, "goods", 540 + 1200 * u, 1150 - 40 * math.sin(u * math.pi), 1010 * s, rot=8 * u, sh=.35, blur=10 * u); says(c, "paper", t, ws(3, 0, 2), ws(3, 2, 4), 290, 250)
 def draft(c, x, y, w, rot=0.):
@@ -82,14 +83,14 @@ def fake(c, t):
 def gone(c, t):
     t0, h = CUT(3, 7), at(3, 8); background(c, "wine", t); disc(c, "wine", t, t0 - .15, y=1190, r=430); k = clamp((t - h) / .16); person(c, 540, 1210, 760 * (1 - .35 * k), a=1 - k, rot=2 * math.sin(t * 6)); puff(c, t, h - .06, 540, 1190, 470); z = CUT(3, 8); small(c, "wine", t, ws(3, 7, 8), 440, 130, t1=z); line(c, "wine", t, ws(3, 8, 9), 480, size=290, lit=True); ask(c, 540, 1190, spring(t, h + .42, 2, .5), 420, "#7a1630")
 def police(c, t):
-    t0 = CUT(4); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 13); glow_spot(c, 60, 900, 900, "#ff2a2a", .34 * f); glow_spot(c, 1020, 900, 900, "#3a7bff", .50 * (1 - f)); X = [150, 410, 670, 930]
-    for i in range(8): s = spring(t, t0 - .10 + .07 * i, 2.2, .5); x, y = X[i % 4], (1010, 1330)[i // 4]; obj(c, "policecap", x, y + 26 * math.sin(t * 5 + i) * .4, 330 * s, rot=3 * math.sin(t * 4 + i * 1.3), sh=.4)
+    t0 = CUT(4); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 13); glow_spot(c, 60, 900, 900, "#ff2a2a", .34 * f); glow_spot(c, 1020, 900, 900, "#3a7bff", .50 * (1 - f)); X = [(200, 880), (540, 850), (880, 880), (350, 1180), (730, 1180), (200, 1480), (540, 1510), (880, 1480)]
+    for i in range(8): s = spring(t, t0 - .10 + .07 * i, 2.2, .5); x, y = X[i]; obj(c, "policecap", x, y + 10 * math.sin(t * 5 + i), 400 * s, rot=3 * math.sin(t * 4 + i * 1.3), sh=.4)
     line(c, "khaki", t, ws(4, 0, 2), 460, size=230); small(c, "khaki", t, ws(4, 2, 5), 590, 96)
 def cases(c, t):
     t0, z = CUT(4, 5), at(4, 8); background(c, "paper", t); disc(c, "paper", t, t0 - .15, y=1190, r=440); ground(c, 540, 1690, 820, .4); n = 11; R = random.Random(9); v = clamp((t - t0 + .08) / max(.5, z - t0 + .25))
     for i in range(n):                           # the pile grows
         u = clamp(v * n - i)
-        if u > 0: obj(c, "casefile", 540 + R.uniform(-34, 34), 1600 - i * 82 - 420 * (1 - u) ** 2, 640, rot=R.uniform(-3.5, 3.5), a=min(1, u * 3), sh=.22, tint=("#7a3a1a", .06 * (i % 3)))
+        if u > 0: obj(c, "casefile", 540 + R.uniform(-34, 34), 1600 - i * 82 - 420 * (1 - u) ** 2, 640, rot=R.uniform(-3.5, 3.5), a=min(1, u * 3), sh=.22, tint=("#7a3a1a", .02 + .06 * (i % 3)))
         else: R.uniform(0, 1); R.uniform(0, 1)
     line(c, "paper", t, ws(4, 5, 8), 440, size=300); small(c, "paper", t, ws(4, 8, 9), 555, 110)
 def tally(c, t):
@@ -114,7 +115,7 @@ def ran(c, t):
 def year(c, t):
     t0, m, h = CUT(6), CUT(6, 3), at(6, 6); background(c, "teal", t); disc(c, "teal", t, t0 - .15, y=1180, r=440); s = out(t, t0 - .05, .6); u = inout(t, h - .1, .35); ground(c, 540, 1600, 760, .4); obj(c, "wheelchair", 540 + 700 * (1 - s), 1200, 1010, sh=.35, tint=("#0a3a3e", .02 + .93 * (1 - u)), rot=.8 * math.sin(t * 2)); z = CUT(6, 6); line(c, "teal", t, ws(6, 0, 3), 470, size=330, t1=m, lit=True); says(c, "teal", t, ws(6, 3, 4), ws(6, 4, 6), 270, 290, t1=z); line(c, "teal", t, ws(6, 6, 7), 450, size=200); small(c, "teal", t, ws(6, 7, 8), 565, 92)
 def platform(c, t):
-    t0, p, h = CUT(6, 8), at(6, 10), at(6, 16); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 11); glow_spot(c, 540, 900, 800, "#ffd98a", .16); s = out(t, t0 - .08, .5); obj(c, "station", 540, 960 + 160 * (1 - s), 1180, sh=.3); ground(c, 540, 1730, 900, .45); k = clamp((t - h) / .16); q = max(0, t - h); obj(c, "wheelchair", 540 + 46 * out(t, h, .9), 1470, 640, sh=.35, rot=2.2 * math.exp(-q * 3) * math.sin(q * 16)); person(c, 520, 1150, 300, a=1 - k, rot=2 * math.sin(t * 3))
+    t0, p, h = CUT(6, 8), at(6, 10), at(6, 16); background(c, "khaki", t); f = .5 + .5 * math.sin(t * 11); glow_spot(c, 540, 900, 800, "#ffd98a", .16); s = out(t, t0 - .08, .5); obj(c, "station", 540, 960 + 160 * (1 - s), 1180, sh=.3); ground(c, 540, 1730, 900, .45); k = clamp((t - h) / .16); q = max(0, t - h); obj(c, "wheelchair", 540 + 46 * out(t, h, .9), 1470, 640, sh=.35, rot=2.2 * math.exp(-q * 3) * math.sin(q * 16)); person(c, 522, 1185, 310, a=1 - k, rot=2 * math.sin(t * 3))
     for x, d in ((170, 0), (910, .12)): u = spring(t, p - .08 + d, 2, .55); j = abs(math.sin(q * 9)) * 60 * math.exp(-q * 2.2); obj(c, "policecap", x, 1330 - j, 330 * u, rot=(8 if x < 540 else -8) * math.exp(-q * 1.5) * math.sin(q * 14), sh=.4)
     puff(c, t, h - .06, 530, 1200, 330, seed=8); ask(c, 540, 1190, spring(t, h + .35, 2, .5), 250); z, y = CUT(6, 10), CUT(6, 13); line(c, "khaki", t, ws(6, 8, 10), 440, size=200, t1=z); line(c, "khaki", t, ws(6, 10, 11), 400, size=230, t1=y); small(c, "khaki", t, ws(6, 11, 13), 520, 96, t1=y); says(c, "khaki", t, ws(6, 13, 16), ws(6, 16), 280, 270, lit=True)
 def twice(c, t):
@@ -135,7 +136,7 @@ def who(c, t):
 def noproof(c, t):
     t0, n = CUT(8, 7), at(8, 10); background(c, "teal", t); s = out(t, t0 - .05, .5); c.save(); c.translate(540, 1200 + 420 * (1 - s)); c.rotate(-3); obj(c, "ledger", 0, 0, 1090, sh=.4); ink = lambda q: P(AntiAlias=True, Color4f=C("#3a1a12", q))
     def put(s_, x, y, z, a=1.): q, w = blob(s_, 8, z); c.drawTextBlob(q, x - w/2, y, ink(a))
-    put("TAJ MAHAL", -228, -130, 66); [(put(q, -228, y, 50, .85), c.drawLine(66, y + 6, 390, y + 6, P(AntiAlias=True, Color4f=C("#3a1a12", .30), StrokeWidth=3))) for q, y in (("Kisne kharida", -30), ("Kab", 60), ("Kitne mein", 150))]; u = spring(t, n - .05, 2, .5)
+    put("TAJ MAHAL", -228, -130, 66); [(put(q, -228, y, 50, .85), c.drawLine(66, y + 6, 390, y + 6, P(AntiAlias=True, Color4f=C("#3a1a12", .30), StrokeWidth=3))) for q, y in (("Kisne khareeda", -30), ("Kab", 60), ("Kitne mein", 150))]; u = spring(t, n - .05, 2, .5)
     [(lambda b, w: (c.save(), c.translate(228, y), c.scale(u, u), c.drawTextBlob(b, -w/2, 0, P(AntiAlias=True, Color4f=C("#b01020"))), c.restore()))(*blob("?", 8, 92)) for y in (-4, 86, 176)] if u > .02 else None
     c.restore(); k = clamp((t - t0) / max(.5, n - t0 + .4)); x, y = 760 + 60 * math.sin(k * 6), mix(1080, 1360, k); c.drawCircle(x, y, 118, P(AntiAlias=True, Color4f=C("#ffffff", .22))); obj(c, "lens", x + .15 * 570, y + .17 * 570, 570, sh=.35); z = CUT(8, 9); says(c, "teal", t, ws(8, 7, 8), ws(8, 8, 9), 280, 260, t1=z); says(c, "teal", t, ws(8, 9, 10), ws(8, 10, 12), 280, 230)
 
