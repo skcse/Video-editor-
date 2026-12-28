@@ -91,6 +91,21 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Agar aapke paas ye note hota, toh aap bechte ya rakhte? 👇
 
+### 7. pizza-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** 2 pizza ka daam? 10,000 Bitcoin! 🍕 #shorts
+
+**Description:**
+May 2010 mein Laszlo Hanyecz ne 2 pizza ke liye 10,000 Bitcoin diye. Tab unka daam lagbhag 41 dollar tha. Aaj? Lagbhag ₹4,500 crore.
+Dhyan dein: ₹4,500 crore 28 December 2026 ke daam par hai, aur ye daam roz badalta hai. Us saal pizza par kul kitne Bitcoin gaye, is par andaaze alag hain: 79,000 se 1 lakh.
+Ye ek kahani hai, Bitcoin kharidne ki salah nahi.
+Laptop par dikhaya message asli post ka matlab hai, uski copy nahi. Kisi ki asli tasveer nahi hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#bitcoin #bitcoinpizza #money #truestory #aisakyun #hinglish
+
+**Pinned comment:** Aap 2010 mein hote, toh 10,000 Bitcoin dete ya rakhte? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
