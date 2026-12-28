@@ -35,6 +35,19 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aapke sheher mein sunaar kitna making charge leta hai? 👇
 
+### 3. ninety-nine-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** ₹99 kyun, ₹100 kyun nahi? #shorts
+
+**Description:**
+Ek hi dress, teen daam: $34, $39, $44. Sabse zyada kaun si biki? Sabse sasti nahi, $39 wali! Dimaag daam ko left se padhta hai, isliye ₹299 "do sau" lagta hai aur ₹300 "teen sau". Par ₹359 aur ₹360 mein ye trick nahi chalti.
+Research: Anderson & Simester (2003), Thomas & Morwitz (2005). Rupaye wale daam sirf samjhane ke liye hain. Galle wali kahani ek purani kahawat hai, iska pakka saboot nahi milta.
+Awaaz aur animation: AI aur code ki madad se.
+
+#99rupees #pricing #psychology #aisakyun #hinglish
+
+**Pinned comment:** Aakhri baar ₹99 ya ₹999 dekhkar kya khareeda tha? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts

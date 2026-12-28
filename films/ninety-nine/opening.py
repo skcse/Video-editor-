@@ -5,6 +5,7 @@ HERE = pathlib.Path(__file__).resolve().parent; import script
 sys.path.insert(1, str(HERE.parent / "gold"))
 import things as O
 from things import *
+HERE = pathlib.Path(script.__file__).resolve().parent      # the imports above bring their own
 WT = json.load(open(HERE / "audio/words.json"))["words"]; at = lambda l, j=0: WT[str(l)][j][0]; FPS = 30; A1, A2, END = at(1, 5) - .06, at(1, 12) - .06, at(2) - .06
 def world(v): w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True; b = w.node_tree.nodes["Background"]; b.inputs[0].default_value = (.5, .75, .8, 1); b.inputs[1].default_value = v
 def lamp(loc, at_, e, c, size=.5, size2=None): l = bpy.data.lights.new("l", "AREA"); l.energy = e; l.color = c; l.shape = "RECTANGLE"; l.size = size; l.size_y = size2 or size; o = link(bpy.data.objects.new("l", l)); o.location = loc; aim(o, at_); return o
@@ -19,7 +20,7 @@ def back(col, y=6): box(None, (0, y, 3), (40, .1, 30), gloss(col, .7, 0), .002)
 def shot1():
     """the tag swings in the dark while a light slides across ₹99"""
     world(.05); back("#0a2621"); g = empty(None, (0, 0, 3.55)); t_ = O.pricetag(g, "₹99", "₹99"); t_.location = (0, 0, -3.55); key = lamp((-3, -3, 2), (0, 0, 0), 300, WARM, .8, 3); rim = lamp((3.4, 2.4, 1.6), (0, 0, 0), 420, COOL, .6, 3); lamp((-3.2, 2.6, .5), (0, 0, 0), 200, COOL, .6, 3); lamp((0, 4.5, 3), (0, 6, .6), 160, (.2, .8, .65), 2, 2); lamp((0, -5, 3.5), (0, 0, -.2), 130, WARM, 3, 1.4); put = cam(58, 1.8)
-    def mv(t): u = t / A1; e = 1 - (1 - u) ** 2; s = math.exp(-t * .55); g.rotation_euler = (rad(3 * s * math.sin(t * 3.1)), rad(9 * s * math.cos(t * 2.5)), rad(20 * s * math.cos(t * 1.9 + .6))); key.location = (mix(-3.6, 3.0, e), -3.2, 1.8); aim(key, (0, 0, -.1)); put((mix(-.7, .2, e), mix(-5.3, -7.2, e), mix(-.5, .1, e)), (0, 0, mix(.15, .75, e)), (0, -.08, -.18), rad(mix(-5, 0, e)))
+    def mv(t): u = t / A1; e = 1 - (1 - u) ** 2; s = math.exp(-t * .55); g.rotation_euler = (rad(3 * s * math.sin(t * 3.1)), rad(9 * s * math.cos(t * 2.5)), rad(20 * s * math.cos(t * 1.9 + .6))); key.location = (mix(-3.6, 3.0, e), -3.2, 1.8); aim(key, (0, 0, -.1)); put((mix(-.7, .2, e), mix(-5.3, -7.2, e), mix(-.5, .1, e)), (mix(-.42, 0, e), 0, mix(.15, .75, e)), (0, -.08, -.18), rad(mix(-5, 0, e)))
     return mv
 def shot2():
     """₹1 spins on dark glass, slows, and falls flat"""
