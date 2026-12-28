@@ -33,7 +33,7 @@ Facts below come from search summaries. Check them again before writing each scr
 - https://www.nasdaq.com/articles/bitcoin-pizza-day-15-years-10000-btc-bought-two-pizzas-and-changed-everything
 
 ## Idea list (28 December 2026; facts not checked yet)
-Already made or being made: Natwarlal, Zimbabwe note, Bitcoin pizza. The rest, with suggested first lines:
+Already made (28 December 2026): Natwarlal, Zimbabwe note, Bitcoin pizza. The rest, with suggested first lines:
 
 **Andar kya hota hai? (machines)**
 - ATM: "ATM ne paise kaat liye, par note nahi aaya! Ab?"
