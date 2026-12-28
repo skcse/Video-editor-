@@ -52,19 +52,19 @@ for l, j in ((2, 0), (3, 9), (5, 0), (7, 0), (8, 7), (9, 10)): add(swell(.34), C
 for l, j in ((2, 10), (4, 0), (9, 0)): add(whoosh(.34), CUT(l, j) - .38, .16, rng.uniform(-.3, .3))
 [add(tock(520 + 40 * i), W(2, 5) + .05 + i * .06, .10, -.5 + i * .14) for i in range(8)]; add(hum(1.2), W(2, 14), .06); add(groan(.6), W(2, 12) + .2, .06)
 h = W(3, 4); [add(twang(150 + 28 * i, .6), h + .02 + i * .025, .13, -.6 + i * .17) for i in range(8)]; add(boom(1.3), h + .02, .40)
-add(rush(max(.6, CUT(3, 9) - W(3, 7) - .18)), W(3, 7) + .18, .13)
+add(rush(max(.5, CUT(3, 9) - W(3, 8) - .16)), W(3, 8) + .16, .12)
 h = W(3, 14); z = max(.4, h - CUT(3, 9)); q = 0.
 while q < 1: add(tick(1500 + 700 * q), CUT(3, 9) + z * q, .09); q += .14 - .09 * q
 add(clap(), h + .10, .22); add(slam(), h + .10, .22)
-add(pop(520), W(4, 5) + .20, .18); h = W(4, 8); add(screech(.8), h + .24, .10); add(thud(), h + .20, .28)
-h = W(4, 11) + .03; add(slam(), h, .62); add(boom(1.6), h, .40); add(ting(1320, 1.2), h + .45, .06)
+add(pop(520), W(4, 5) + .20, .18); h = W(4, 8); add(screech(.30), h + .05, .05); add(screech(.34), W(4, 10) + .12, .08); add(thud(), h + .20, .28)
+h = W(4, 11) + .03; add(slam(), h, .52); add(boom(1.1), h, .30); add(ting(1320, 1.2), h + .45, .06)
 add(creak(.7), W(5, 11) + .15, .09); h = W(5, 18) + .20; add(whoosh(.22), h - .24, .13); add(tock(260), h, .5); add(twang(170, .6), h + .02, .20); add(tock(190), h + .19, .42); add(thud(), h + .19, .30)
-add(tock(210), W(6, 2) + .22, .30); add(thud(), W(6, 2) + .22, .20); add(ting(1568, 1.2), W(6, 7) + .30, .08); [add(clap(), W(6, 7) + .32 + i * .07 + rng.uniform(0, .03), .035, rng.uniform(-.7, .7)) for i in range(int(max(0, (CUT(7) - W(6, 7) - .34) / .07)))]
+add(tock(210), W(6, 2) + .14, .13); add(ting(1568, 1.2), W(6, 7) + .30, .08); [add(clap(), W(6, 7) + .32 + i * .07 + rng.uniform(0, .03), .035, rng.uniform(-.7, .7)) for i in range(int(max(0, (CUT(7) - W(6, 7) - .34) / .07)))]
 add(slam(), W(7, 6) + .02, .30); add(prop(max(1., W(7, 16) - W(7, 12) + .3)), W(7, 12) - .2, .10); add(boom(1.8), W(7, 16) + .20, .34)
 h = W(7, 18); [add(twang(170 + 45 * i, .6), h + .02 + i * .03, .15, -.4 + .27 * i) for i in range(4)]
 h = W(8, 4); e = W(8, 6) + .45; add(rush(max(.8, e - h - .2)), h + .20, .11); q = 0.
 while h + .12 + (e - h - .12) * q < e - .03: add(tick(1700), h + .12 + (e - h - .12) * q, .07); q += .09 - .05 * q
 [add(heart(), CUT(8, 7) + .10 + i * .46, .40) for i in range(int(max(1, (CUT(9) - CUT(8, 7)) / .46)))]
-add(slam(), W(9, 2) + .02, .20); h = W(9, 8); add(thud(), h + .02, .30)
+add(slam(), W(9, 2) + .02, .20); h = W(9, 8); add(thud(), h + .02, .16)
 h = W(9, 11); add(tock(300), h - .02, .24); add(bellr(1.1), h + .24, .11); add(hum(max(.6, D - h - .7)), h + .65, .08); add(twang(260, .5), D - .42, .06)
 finish(mus, fx)
