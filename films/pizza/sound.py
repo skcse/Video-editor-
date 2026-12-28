@@ -36,13 +36,13 @@ while (t := start + n * b / 2) < D - .35:
     if not q: put(mus, tamb(), t, .10 if n % 2 else .05, -.2)
     if n % 4 == 0 and not q: put(mus, kick(), t, .22)
     n += 1
-holes(mus, ((W(1, 11) - .06, W(1, 11) + .30, .25), (W(2, 12) - .08, W(2, 12) + .30, .15), (W(5, 5), W(5, 6) - .03, .15), (W(6, 2) - .08, W(6, 3) + .40, .06), (W(7, 8) - .08, W(7, 9) + .30, .25), (W(8, 0) - .08, W(8, 0) + .50, .08), (W(9, 8) - .08, W(9, 8) + .45, .15)))
+holes(mus, ((W(1, 11) - .06, W(1, 11) + .30, .25), (W(2, 12) - .08, W(2, 12) + .30, .15), (W(5, 5), W(5, 6) - .03, .15), (W(6, 2) - .08, W(6, 3) + .40, .06), (W(7, 8) - .08, W(7, 9) + .30, .25), (W(6, 4) - .05, W(6, 5), .4), (W(7, 3) - .05, W(7, 5), .5), (W(8, 0) - .30, W(8, 0) + .50, .08), (W(9, 8) - .08, W(9, 8) + .45, .15)))
 
 # ---- effects (soft noise never sits on the first letter of a word) ----
 for l, j in ((2, 8), (4, 0), (4, 6)): add(whoosh(.34), CUT(l, j) - .38, .18, rng.uniform(-.3, .3))
-for l, j in ((1, 6), (2, 0), (3, 0), (5, 0), (6, 4), (7, 0), (8, 1), (9, 0)): add(swell(.34), CUT(l, j) - .33, .17); add(pop(300), CUT(l, j) + .07, .10)
+for l, j in ((1, 6), (2, 0), (3, 0), (5, 0), (6, 4), (7, 0), (8, 1), (9, 0)): add(swell(.34), CUT(l, j) - .33, .12 if l in (6, 8) else .17); add(pop(300), CUT(l, j) + .07, .10)
 [add(coin(1500 + 60 * i), W(1, 8) + .02 + i * .085, .05, (-1) ** i * .3) for i in range(int(max(3, (W(1, 11) - W(1, 8)) / .085)))]; add(boom(1.1), W(1, 11) + .06, .32)
-add(pop(520), W(2, 6) + .26, .20); h = W(2, 12); add(coin(1500), h + .02, .12); add(thud(), h + .24, .34)
+add(pop(520), W(2, 6) + .26, .20); h = W(2, 12); add(coin(1500), h + .02, .12); add(thud(), h + .10, .24)
 for a, z, m in ((W(3, 6), W(3, 9) + .2, 14), (W(3, 10), W(3, 13) + .2, 20)): [add(key(), a + (z - a) * i / m + rng.uniform(-.012, .012), .07 * rng.uniform(.6, 1), .15) for i in range(m)]
 add(ting(1760), W(3, 13) + .45, .07)
 for q in (.30, .60, .90): add(paper(.28), CUT(4) + (W(4, 5) - CUT(4)) * q + .02, .09)
@@ -50,8 +50,8 @@ for q in (.30, .60, .90): add(paper(.28), CUT(4) + (W(4, 5) - CUT(4)) * q + .02,
 h = W(4, 12); add(putt(CUT(5) - CUT(4, 6) - .05), CUT(4, 6), .13); [add(toot(), h - .34 + i * .16, .05) for i in range(2)]
 h = W(5, 6); [add(flap(), h - .06 + i * .11, .18, (-1) ** i * .2) for i in range(3)]
 h = W(6, 2); add(swell(.5), h - .55, .18); add(boom(1.5), h + .04, .60); add(ting(1200, 1.6), h + .10, .10)
-z = max(.8, W(6, 12) + .3 - CUT(6, 4)); [add(tock(300 + 8 * i), CUT(6, 4) + z * ((i + 1) / 24) ** (1 / 1.15), .13, ((i % 3) - 1) * .4) for i in range(23)]
-h = W(7, 6); add(boom(1.0), W(7, 3), .26); [add(coin(rng.uniform(1900, 3300)), h + .04 + i * .045, .05, rng.uniform(-.7, .7)) for i in range(26)]; add(swell(.7), h + .5, .10)
+z = max(.8, W(6, 12) + .3 - CUT(6, 4)); [add(tock(300 + 8 * i), CUT(6, 4) + z * ((i + 1) / 24) ** (1 / 1.15), .13, ((i % 3) - 1) * .4) for i in range(23) if CUT(6, 4) + z * ((i + 1) / 24) ** (1 / 1.15) > W(6, 5) - .05]
+h = W(7, 6); add(boom(1.0), W(7, 3) + .10, .13); [add(coin(rng.uniform(1900, 3300)), h + .04 + i * .045, .05, rng.uniform(-.7, .7)) for i in range(26)]; add(swell(.7), h + .5, .10)
 add(ting(880, .9), W(8, 0) + .55, .08); add(ting(1108, 1.1), W(8, 0) + .68, .08)
 h = W(8, 6); [add(clack(1250 * .80 ** i), h - .10 + 1.15 * i / 9.2 * 1.05, .10 + .035 * i, -.6 + .16 * i) for i in range(8)]; add(boom(1.4), h + 1.04, .45)
 h = W(9, 8); [add(coin(3200 - 60 * i), h + .10 + i * .035, .045, rng.uniform(-.6, .6)) for i in range(18)]; add(bell(880), h + .55, .10); add(swell(.45), D - .5, .12); add(sizzle(D - CUT(9)), CUT(9), .05)
