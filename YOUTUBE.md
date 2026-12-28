@@ -48,6 +48,20 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aakhri baar ₹99 ya ₹999 dekhkar kya khareeda tha? 👇
 
+### 4. vault-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Is darwaze ke peeche kya hai? 🚪 #shorts
+
+**Description:**
+Kerala ka Padmanabhaswamy mandir. 2011 mein Supreme Court ke hukm par tehkhane khule, par ek tehkhana, Vault B, aaj bhi band hai. Kahani, asli record, aur dono taraf ki baat.
+Dhyan dein: ₹1 lakh crore sirf andaza hai, sarkari ginti nahi. Nakli aur asli mein fark: naag aur mantra ki baat ek kahani hai, iska saboot nahi mila. Vault B pehle khula tha ya nahi, is par auditor aur rajparivar ki baat alag hai.
+Darwaza, mandir aur gehne humari kalpana se banaye gaye hain, asli tasveer nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#padmanabhaswamy #vaultb #kerala #mystery #aisakyun #hinglish
+
+**Pinned comment:** Aap hote toh Vault B kholte? Haan ya na? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts

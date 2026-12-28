@@ -87,13 +87,14 @@ def jewels(c, t):
         q = (t - t0) * 1.6 - i * .16; x, y = 540 + (R.random() - .5) * 640, 900 + R.random() * 640
         if 0 < q < .5: k = math.sin(q * 2 * math.pi) * 46; [c.drawLine(x - dx * k, y - dy * k, x + dx * k, y + dy * k, P(AntiAlias=True, Color4f=C("#fff6dc", .95), StrokeWidth=5, StrokeCap=P.kRound_Cap)) for dx, dy in ((1, 0), (0, 1))]
     line(c, "wine", t, ws(3, 4, 5), 440, size=230, lit=True)
-LINK = 400.                                      # height of the piece of chain that repeats, on screen
+LINK = 410.                                      # height of the piece of chain that repeats, on screen
 def longchain(c, t):
     t0, h, z = CUT(3, 5), at(3, 6), at(3, 11); background(c, "leaf", t); u = inout(t, t0 - .1, max(1.2, z - t0 + .25)); ft = 18 * u; run_ = 205.; y0 = 1180 - ft * run_; c.saveLayer(skia.Rect.MakeWH(W, H)); c.clipRect(skia.Rect.MakeLTRB(0, 700, W, H)); im = image("chain/000"); w = im.width(); q = LINK; src = skia.Rect.MakeXYWH(w * .25, w / 3, w * .5, w / 3)
     for i in range(int((680 - y0) // q) - 1, int((H - y0) // q) + 2):
         y = y0 + i * q
         if i < 0 or i * q > 18 * run_ - 1: continue
         r = skia.Rect.MakeXYWH(330 - q * .75, y, q * 1.5, q + 1); c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, y0 + 18 * run_)); c.drawImageRect(im, src, r, SAMP, P(AntiAlias=True)); c.restore()
+    obj(c, "oldcoin/000", 330, y0 + 18 * run_ + 40, 250, rot=5 * math.sin(t * 5), sh=0) if y0 + 18 * run_ < H + 200 else None
     x = 640; c.drawLine(x, max(700, y0), x, min(H, y0 + 18 * run_), P(AntiAlias=True, Color4f=C("#ffd98a"), StrokeWidth=7))
     for i in range(0, 37):
         y = y0 + i * run_ / 2; big = i % 2 == 0
@@ -103,16 +104,16 @@ def longchain(c, t):
     c.drawRect(skia.Rect.MakeLTRB(0, 700, W, H), P(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeLinear([(0, 700), (0, 900)], [0, 0xFFFFFFFF]))); c.restore()
     small(c, "leaf", t, ws(3, 5, 6), 225, 84, t1=CUT(3, 9)); line(c, "leaf", t, ws(3, 6, 8), 465, size=240, t1=CUT(3, 9)); small(c, "leaf", t, ws(3, 8, 9), 575, 84, t1=CUT(3, 9)); says(c, "leaf", t, ws(3, 9, 11), ws(3, 11), 280, 280, lit=True)
 def lakh(c, t):
-    t0, a, z = CUT(4), at(4, 1), at(4, 3); background(c, "marigold", t); s = spring(t, t0 - .02, 1.8, .55); disc(c, "marigold", t, t0 - .15, y=1090, r=400, col="#ffe6ae"); obj(c, seq("oldcoin", 24, .5 - .5 * math.cos((t - t0) * 2.4)), 540, 1090, 700 * s, sh=.35); n = int(clamp((t - a + .05) / max(.35, z - a + .1)) * 12); d = "1" + "0" * n; g = [d[-3:]]; r = d[:-3]
+    t0, a, z = CUT(4), at(4, 1), at(4, 3); background(c, "marigold", t); s = spring(t, t0 - .02, 1.8, .55); disc(c, "marigold", t, t0 - .15, y=1130, r=390, col="#ffe6ae"); obj(c, seq("oldcoin", 24, .5 - .5 * math.cos((t - t0) * 2.4)), 540, 1130, 680 * s, sh=.35); n = int(clamp((t - a + .05) / max(.35, z - a + .1)) * 12); d = "1" + "0" * n; g = [d[-3:]]; r = d[:-3]
     while r: g.insert(0, r[-2:]); r = r[:-2]
     if t > a - .05: b, w = blob("₹" + ",".join(g), 8, 116); k = 1 + .10 * math.exp(-max(0, t - z - .1) * 7) * (t > z + .1); c.save(); c.translate(540, 1610); c.scale(k * min(1, 980 / w), k * min(1, 980 / w)); c.drawTextBlob(b, -w/2, 40, P(AntiAlias=True, Color4f=C("#7a1524"))); c.restore()
-    line(c, "marigold", t, ws(4, 0, 1), 470, size=250, t1=CUT(4, 1)); line(c, "marigold", t, ws(4, 1, 4), 470, size=230); bubble(c, 540, 1770, "Andaza hai, sarkari ginti nahi", spring(t, z + .25, 2, .6), "#7a1524", BUTTER, 50)
+    line(c, "marigold", t, ws(4, 0, 1), 455, size=250, t1=CUT(4, 1)); line(c, "marigold", t, ws(4, 1, 4), 455, size=230); bubble(c, 540, 625, "Sirf andaza, sarkari ginti nahi", spring(t, t0 + .45, 2, .6), "#7a1524", BUTTER, 56)
 def share(c, t):
     t0, a, h = CUT(4, 4), at(4, 7), at(4, 9); background(c, "sand", t); R = random.Random(1); g = into(t, h - .25, .3)
     if g < 1:                                    # one coin becomes a field of little ones, a share for everybody
         u = out(t, a - .1, .6); S0 = [(x, y) for y in range(9) for x in range(7)]
-        for i, (x, y) in enumerate(S0): X, Y = 120 + x * 140, 700 + y * 128; e = clamp(u * 1.5 - .5 * R.random()); obj(c, "oldcoin/000", mix(540, X, e), mix(1130, Y, e) + 900 * g * (.4 + R.random()), mix(560 if i == 31 else 90, 112, e), sh=.25 if e > .5 or i == 31 else 0, a=1 if i == 31 else clamp(e * 5))
-    for i, (v, cols, x, y, r) in enumerate((("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 385, 1400, -15), ("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 700, 1440, 12), ("₹500", ("#c9c2b2", "#a49b86", "#3b3426"), 540, 1040, -4))): s = spring(t, h - .12 + i * .10, 1.8, .5); note(c, mix(540, x, s), mix(2100, y, s), 720, v, cols, r + 20 * (1 - s) + 1.2 * math.sin(t * 2 + i))
+        for i, (x, y) in enumerate(S0): X, Y = 120 + x * 140, 765 + y * 124; e = clamp(u * 1.5 - .5 * R.random()); obj(c, "oldcoin/000", mix(540, X, e), mix(1130, Y, e) + 900 * g * (.4 + R.random()), mix(560 if i == 31 else 90, 112, e), sh=.25 if e > .5 or i == 31 else 0, a=1 if i == 31 else clamp(e * 5))
+    for i, (v, cols, x, y, r) in enumerate((("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 330, 1390, -12), ("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 750, 1420, 9), ("₹500", ("#c9c2b2", "#a49b86", "#3b3426"), 540, 1040, -4))): s = spring(t, h - .12 + i * .10, 1.8, .5); note(c, mix(540, x, s), mix(2100, y, s), 720 if i == 2 else 600, v, cols, r + 20 * (1 - s) + 1.2 * math.sin(t * 2 + i))
     z = CUT(4, 8); says(c, "sand", t, ws(4, 4, 5), ws(4, 5, 6), 290, 260, t1=z, after=ws(4, 6, 8)); small(c, "sand", t, ws(4, 8, 9), 225, 88); line(c, "sand", t, ws(4, 9, 11), 540, size=330, lit=True); small(c, "sand", t, ws(4, 11), 665, 92)
 def sixdoors(c, t):
     t0, b = CUT(5), at(5, 5) - .06; background(c, "night", t); u = inout(t, b, .5); X, Y = (205, 540, 875), (960, 1430); fx, fy = X[1], Y[0]; z = mix(1, 2.75, u); c.save(); c.translate(540, 1150); c.scale(z, z); c.translate(-mix(540, fx, u), -mix(1150, fy, u))
