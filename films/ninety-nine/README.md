@@ -1,6 +1,6 @@
 # ₹99 kyun, ₹100 kyun nahi?
 
-A 57-second vertical Short for "Aisa Kyun?" (playlist: Paisa Kyun?). Same premium-object look as `films/gold`, with its own colours, objects, story and music.
+A 56-second vertical Short for "Aisa Kyun?" (playlist: Paisa Kyun?). Same premium-object look as `films/gold`, with its own colours, objects, story and music.
 
 ## Make it again
 The animation tools (`motion.py`), Blender materials (`models.py`) and instruments (`soundkit.py`) are shared from `films/gold`.
