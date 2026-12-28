@@ -1,7 +1,7 @@
 """Script for "Duniya ka sabse mehnga pizza". Each word is `spoken|caption`.
 `*` marks the key word (highlighted), `/` ends an on-screen caption chunk, `~` shares the caption before it."""
 RAW = {
-    1: "ये|Ye दो|*2 पिज़्ज़ा...|*pizza... / आज|aaj साढ़े|*₹4,500 चार|~ हज़ार|~ करोड़|*crore के|ke हैं!|hain!",
+    1: "दो|*2 पिज़्ज़ा।|*pizza / दाम?|*Daam? / दस|*10,000 हज़ार|~ बिटकॉइन!|*Bitcoin! / आज|Aaj वो|wo साढ़े|*₹4,500 चार|~ हज़ार|~ करोड़|*crore के|ke हैं!|hain!",
     2: "साल|Saal दो|*2010 हज़ार|~ दस।|~ / बिटकॉइन|*Bitcoin बिलकुल|bilkul नया|*naya था।|tha / उससे|Usse कुछ|*kuch ख़रीद|*khareed ही|hi नहीं|*nahi सकते|sakte थे।|the",
     3: "लास्लो|*Laszlo नाम|naam के|ke आदमी|aadmi ने|ne लिखा,|*likha / दो|*2 पिज़्ज़ा|*pizza ला|la दो,|do / दस|*10,000 हज़ार|~ बिटकॉइन|*Bitcoin दूँगा!|doonga!",
     4: "चार|*4 दिन,|*din / किसी|kisi ने|ne नहीं|*nahi सुना।|suna / फिर|Phir उन्नीस|*19 साल|saal के|ke जेरेमी|*Jeremy ने|ne / पिज़्ज़ा|*pizza भिजवा|*bhijwa दिए।|diye",

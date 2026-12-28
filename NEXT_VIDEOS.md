@@ -32,5 +32,26 @@ Facts below come from search summaries. Check them again before writing each scr
 - https://fortune.com/article/pizza-bitcoin-day-story-laszlo-hanyecz-papa-johns-pizzas-value/
 - https://www.nasdaq.com/articles/bitcoin-pizza-day-15-years-10000-btc-bought-two-pizzas-and-changed-everything
 
+## Idea list (28 December 2026; facts not checked yet)
+Already made or being made: Natwarlal, Zimbabwe note, Bitcoin pizza. The rest, with suggested first lines:
+
+**Andar kya hota hai? (machines)**
+- ATM: "ATM ne paise kaat liye, par note nahi aaya! Ab?"
+- Lift: "Lift ki rassi toot gayi... toh kya aap girenge?"
+- Pressure cooker: "Aapke kitchen mein ek chhota bomb rakha hai!"
+- Petrol pump: "Tanki full hote hi pump ko kaise pata chalta hai?"
+- Washing machine: "Kapde ghoomte hain, par paani bahar kyun nahi aata?"
+- Train toilet: "Train ka toilet flush kiya... woh gaya kahan?"
+- EVM: "Button dabaya, beep hua. Vote gaya kahan?" (only how the machine works, no politics)
+
+**Paisa Kyun? (money)**
+- Printing money: "Sarkar ke paas machine hai, phir gareebi kyun?" (the Zimbabwe film ends on this, so leave a gap)
+- Fake note: "Ye 500 ka note nakli hai. Pakad sakte ho?" (only the security features the RBI publishes)
+- UPI: "UPI free hai... toh kamaata kaun hai?"
+
+**Kahani (stories)**
+- Roopkund lake: "Is jheel mein sainkdon kankaal hain. Kiske?"
+- Black box: "Plane jal gaya, par ye dabba bach gaya. Kaise?"
+
 ## To save making time
 Reuse objects (coins, notes, gavel, padlock, ledger, lens, lamp) and keep the film-like opening to one or two short shots.
