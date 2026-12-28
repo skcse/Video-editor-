@@ -7,7 +7,7 @@ RAW = {
     4: "क्यों?|*Kyun? / क्योंकि|Kyunki दिमाग़|dimaag दाम|daam को|ko / बाएँ|*left से|se पढ़ता|padhta है।|hai",
     5: "दो|*₹299 सौ|~ निन्यानवे|~ देखा,|dekha / तो|toh दिमाग़|dimaag ने|ne पकड़ा...|pakda / दो!|*2! / तीन|*₹300 सौ|~ देखा,|dekha / तो|toh तीन!|*3!",
     6: "फ़र्क़|Fark सिर्फ़|sirf एक|*₹1 रुपये|~ का,|ka / पर|par लगता|lagta है|hai बहुत|*bahut बड़ा!|*bada!",
-    7: "पर|Par ये|ye ट्रिक|*trick / हर|har जगह|jagah नहीं|*nahi चलती।|*chalti / तीन|*₹360 सौ|~ साठ|~ को|ko / तीन|*₹359 सौ|~ उनसठ|~ कर|kar दो?|do? / असर|Asar लगभग|lagbhag ज़ीरो!|*zero! / क्योंकि|Kyunki पहला|pehla नंबर|number / वही|*wahi रहा।|raha",
+    7: "पर|Par ये|ye ट्रिक|*trick / हर|har जगह|jagah नहीं|*nahi चलती।|*chalti / थ्री|*₹360 सिक्स्टी|~ वाले|wale को|ko / थ्री|*₹359 फ़िफ़्टी|~ नाइन|~ कर|kar दो?|do? / असर|Asar लगभग|lagbhag ज़ीरो!|*zero! / क्योंकि|Kyunki पहला|pehla नंबर|number / वही|*wahi रहा।|raha",
     8: "और|Aur कई|kai महँगे|mehenge ब्रांड?|*brand? / वो|Wo सीधा|seedha लिखते|likhte हैं,|hain / पचास|*₹50,000 हज़ार!|~ / क्योंकि|Kyunki उन्हें|unhe सस्ता|*sasta दिखना|dikhna ही|hi नहीं।|*nahi",
     9: "एक|Ek पुरानी|purani कहानी|*kahani भी|bhi है।|hai / दाम|Daam निन्यानवे|*99 रखो,|rakho / तो|toh छुट्टा|*chhutta देने|dene को|ko / गल्ला|*galla खोलना|kholna पड़ेगा,|padega / और|aur नौकर|naukar चोरी|*chori नहीं|nahi कर|kar पाएगा!|payega!",
     10: "पर|Par कितनी|kitni सच?|*sach? / पक्का|Pakka सबूत|*saboot नहीं|*nahi मिलता।|*milta",
