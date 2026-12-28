@@ -60,7 +60,7 @@ def ending(c, t):
 
 # ---- scenes ----
 def temple(c, t):
-    t0 = CUT(2); background(c, "marigold", t); pushin(c, t, t0, .022); disc(c, "marigold", t, t0 - .2, y=1180, r=440, col="#ffe6ae"); s = out(t, t0 - .1, .7); ground(c, 540, 1620, 760, .3); obj(c, "tower", 540, 1205 + 260 * (1 - s), 1130, sh=.3)
+    t0 = CUT(2); background(c, "marigold", t); pushin(c, t, t0, .022); disc(c, "marigold", t, t0 - .2, y=1180, r=440, col="#7a1524"); s = out(t, t0 - .1, .7); ground(c, 540, 1620, 760, .3); obj(c, "tower", 540, 1205 + 260 * (1 - s), 1130, sh=.3)
     small(c, "marigold", t, ws(2, 0, 2), 290, 92); line(c, "marigold", t, ws(2, 2, 3), 440, size=170); small(c, "marigold", t, ws(2, 3, 4), 545, 88)
 def court(c, t):
     t0, h = CUT(2, 4), at(2, 9); background(c, "wine", t); c.save(); shake(c, t, h, 20); disc(c, "wine", t, t0 - .15, y=1160, r=400); pool(c, 540, 1530, 520, .5, "#000000"); obj(c, "block", 440, 1400, 640 * spring(t, t0 - .05, 2, .6), sh=.35); lift = 1 - into(t, h - .20, .20) if t < h else .22 * math.exp(-(t - h) * 9) * abs(math.sin((t - h) * 22)); s = out(t, t0, .4); c.save(); c.translate(960, 1290); c.rotate(mix(4, 52, lift * s)); obj(c, "gavel", -300, -10, 860, sh=.3); c.restore()
@@ -68,9 +68,9 @@ def court(c, t):
     if 0 < k < 1: [c.drawLine(420 + 300 * math.cos(q), 1290 + 110 * math.sin(q), 420 + (300 + 190 * k) * math.cos(q), 1290 + (110 + 130 * k) * math.sin(q), P(AntiAlias=True, Color4f=C("#ffd98a", 1 - k), StrokeWidth=12, StrokeCap=P.kRound_Cap)) for q in [math.pi + i * math.pi / 8 for i in range(9)]]
     c.restore(); z = CUT(2, 8); line(c, "wine", t, ws(2, 4, 7), 480, size=330, lit=True, t1=z); small(c, "wine", t, ws(2, 7, 8), 600, 92, t1=z); line(c, "wine", t, ws(2, 8, 10), 420, size=190); small(c, "wine", t, ws(2, 10, 13), 540, 92)
 def opens(c, t):
-    t0, o = CUT(2, 13), at(2, 14) - .06; background(c, "night", t); u = inout(t, o, .55); glow_spot(c, 540, 1230, 820, "#ffb54a", .10 + .40 * u); pushin(c, t, t0, .05); pool(c, 540, 1640, 700, .3 + .5 * u, "#e08a24"); obj(c, seq("door", 20, u), 540, 1150, 1230, sh=.3)
+    t0, o = CUT(2, 13), at(2, 14) - .06; background(c, "night", t); u = inout(t, o, .55); glow_spot(c, 540, 1230, 820, "#ffb54a", .10 + .40 * u); pushin(c, t, t0, .05); pool(c, 540, 1640, 700, .3 + .5 * u, "#e08a24"); obj(c, seq("door", 20, u), 540, 1235, 1090, sh=.3)
     if u > .3: R = random.Random(8); [c.drawCircle(540 + (R.random() - .5) * 760 * (t - o) ** .5, 1330 - 700 * R.random() * (t - o), 3 + 5 * R.random(), P(AntiAlias=True, Color4f=C("#ffd98a", .8 * clamp(1.4 - (t - o)) * R.random()), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 2))) for _ in range(50)]
-    says(c, "night", t, [], ws(2, 13, 14), 260, 210); line(c, "night", t, ws(2, 14), 640, size=170, lit=True)
+    line(c, "night", t, ws(2, 13, 14), 390, size=200); line(c, "night", t, ws(2, 14), 600, size=210, lit=True)
 def rain(c, t, t0, n=26, seed=2, y1=1700):
     """gold coins falling through the picture"""
     R = random.Random(seed)
@@ -89,19 +89,19 @@ def jewels(c, t):
     line(c, "wine", t, ws(3, 4, 5), 440, size=230, lit=True)
 LINK = 400.                                      # height of the piece of chain that repeats, on screen
 def longchain(c, t):
-    t0, h, z = CUT(3, 5), at(3, 6), at(3, 11); background(c, "leaf", t); u = inout(t, t0 - .1, max(1.2, z - t0 + .25)); ft = 18 * u; run_ = 205.; y0 = 1180 - ft * run_; c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 700, W, H)); im = image("chain/000"); w = im.width(); q = LINK; src = skia.Rect.MakeXYWH(w * .25, w / 3, w * .5, w / 3)
+    t0, h, z = CUT(3, 5), at(3, 6), at(3, 11); background(c, "leaf", t); u = inout(t, t0 - .1, max(1.2, z - t0 + .25)); ft = 18 * u; run_ = 205.; y0 = 1180 - ft * run_; c.saveLayer(skia.Rect.MakeWH(W, H)); c.clipRect(skia.Rect.MakeLTRB(0, 700, W, H)); im = image("chain/000"); w = im.width(); q = LINK; src = skia.Rect.MakeXYWH(w * .25, w / 3, w * .5, w / 3)
     for i in range(int((680 - y0) // q) - 1, int((H - y0) // q) + 2):
         y = y0 + i * q
         if i < 0 or i * q > 18 * run_ - 1: continue
-        r = skia.Rect.MakeXYWH(330 - q * .75, y, q * 1.5, q + 1); c.drawImageRect(im, src, r, SAMP, P(AntiAlias=True))
+        r = skia.Rect.MakeXYWH(330 - q * .75, y, q * 1.5, q + 1); c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, y0 + 18 * run_)); c.drawImageRect(im, src, r, SAMP, P(AntiAlias=True)); c.restore()
     x = 640; c.drawLine(x, max(700, y0), x, min(H, y0 + 18 * run_), P(AntiAlias=True, Color4f=C("#ffd98a"), StrokeWidth=7))
     for i in range(0, 37):
         y = y0 + i * run_ / 2; big = i % 2 == 0
         if 690 < y < H + 40:
             c.drawLine(x, y, x + (86 if big else 44), y, P(AntiAlias=True, Color4f=C("#ffd98a"), StrokeWidth=7))
             if big: b, bw = blob(f"{i // 2}", 8, 96 if i < 36 else 150); c.drawTextBlob(b, x + 112, y + 34, P(AntiAlias=True, Color4f=C(BUTTER if i < 36 else "#ffc648")))
-    c.drawRect(skia.Rect.MakeLTRB(0, 700, W, 900), P(Shader=skia.GradientShader.MakeLinear([(0, 700), (0, 900)], [C("#14523a").toColor(), C("#14523a", 0).toColor()]))); c.restore()
-    small(c, "leaf", t, ws(3, 5, 6), 250, 84, t1=CUT(3, 9)); line(c, "leaf", t, ws(3, 6, 8), 440, size=240, t1=CUT(3, 9)); small(c, "leaf", t, ws(3, 8, 9), 550, 84, t1=CUT(3, 9)); says(c, "leaf", t, ws(3, 9, 11), ws(3, 11), 280, 280, lit=True)
+    c.drawRect(skia.Rect.MakeLTRB(0, 700, W, H), P(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeLinear([(0, 700), (0, 900)], [0, 0xFFFFFFFF]))); c.restore()
+    small(c, "leaf", t, ws(3, 5, 6), 225, 84, t1=CUT(3, 9)); line(c, "leaf", t, ws(3, 6, 8), 465, size=240, t1=CUT(3, 9)); small(c, "leaf", t, ws(3, 8, 9), 575, 84, t1=CUT(3, 9)); says(c, "leaf", t, ws(3, 9, 11), ws(3, 11), 280, 280, lit=True)
 def lakh(c, t):
     t0, a, z = CUT(4), at(4, 1), at(4, 3); background(c, "marigold", t); s = spring(t, t0 - .02, 1.8, .55); disc(c, "marigold", t, t0 - .15, y=1090, r=400, col="#ffe6ae"); obj(c, seq("oldcoin", 24, .5 - .5 * math.cos((t - t0) * 2.4)), 540, 1090, 700 * s, sh=.35); n = int(clamp((t - a + .05) / max(.35, z - a + .1)) * 12); d = "1" + "0" * n; g = [d[-3:]]; r = d[:-3]
     while r: g.insert(0, r[-2:]); r = r[:-2]
@@ -112,8 +112,8 @@ def share(c, t):
     if g < 1:                                    # one coin becomes a field of little ones, a share for everybody
         u = out(t, a - .1, .6); S0 = [(x, y) for y in range(9) for x in range(7)]
         for i, (x, y) in enumerate(S0): X, Y = 120 + x * 140, 700 + y * 128; e = clamp(u * 1.5 - .5 * R.random()); obj(c, "oldcoin/000", mix(540, X, e), mix(1130, Y, e) + 900 * g * (.4 + R.random()), mix(560 if i == 31 else 90, 112, e), sh=.25 if e > .5 or i == 31 else 0, a=1 if i == 31 else clamp(e * 5))
-    for i, (v, cols, x, y, r) in enumerate((("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 400, 1300, -16), ("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 680, 1330, 13), ("₹500", ("#c9c2b2", "#a49b86", "#3b3426"), 540, 1080, -4))): s = spring(t, h - .12 + i * .10, 1.8, .5); note(c, mix(540, x, s), mix(2100, y, s), 720, v, cols, r + 20 * (1 - s) + 1.2 * math.sin(t * 2 + i))
-    z = CUT(4, 8); says(c, "sand", t, ws(4, 4, 5), ws(4, 5, 6), 290, 260, t1=z, after=ws(4, 6, 8)); small(c, "sand", t, ws(4, 8, 9), 260, 88); line(c, "sand", t, ws(4, 9, 11), 510, size=330, lit=True); small(c, "sand", t, ws(4, 11), 630, 92)
+    for i, (v, cols, x, y, r) in enumerate((("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 385, 1400, -15), ("₹100", ("#b9a3d8", "#8f74bd", "#38215e"), 700, 1440, 12), ("₹500", ("#c9c2b2", "#a49b86", "#3b3426"), 540, 1040, -4))): s = spring(t, h - .12 + i * .10, 1.8, .5); note(c, mix(540, x, s), mix(2100, y, s), 720, v, cols, r + 20 * (1 - s) + 1.2 * math.sin(t * 2 + i))
+    z = CUT(4, 8); says(c, "sand", t, ws(4, 4, 5), ws(4, 5, 6), 290, 260, t1=z, after=ws(4, 6, 8)); small(c, "sand", t, ws(4, 8, 9), 225, 88); line(c, "sand", t, ws(4, 9, 11), 540, size=330, lit=True); small(c, "sand", t, ws(4, 11), 665, 92)
 def sixdoors(c, t):
     t0, b = CUT(5), at(5, 5) - .06; background(c, "night", t); u = inout(t, b, .5); X, Y = (205, 540, 875), (960, 1430); fx, fy = X[1], Y[0]; z = mix(1, 2.75, u); c.save(); c.translate(540, 1150); c.scale(z, z); c.translate(-mix(540, fx, u), -mix(1150, fy, u))
     for i in range(6):
@@ -148,18 +148,18 @@ def record(c, t):
     def put(s_, x, y, z, u, col="#3a1a12"):
         if u > 0: q, w = blob(s_, 8, z); c.save(); c.clipRect(skia.Rect.MakeLTRB(x - w/2 - 8, y - z, x - w/2 - 8 + (w + 16) * u, y + z * .3)); c.drawTextBlob(q, x - w/2, y, P(AntiAlias=True, Color4f=C(col))); c.restore()
     put("VAULT B", -228, -130, 78, out(t, t0 + .3, .5)); put("Temple record", -228, -50, 46, out(t, t0 + .55, .5), "#7a5040"); [c.drawLine(-390, y, -66, y, P(AntiAlias=True, Color4f=C("#3a1a12", .2), StrokeWidth=3)) for y in (10, 70, 130, 190)]; [c.drawLine(66, y, 390, y, P(AntiAlias=True, Color4f=C("#3a1a12", .2), StrokeWidth=3)) for y in (-90, 60, 190)]
-    put("1990", 170, -110, 92, out(t, a, .3)); put("khula", 335, -110, 58, out(t, a + .22, .3), "#b01020"); put("2002", 170, 40, 92, out(t, b, .3)); put("khula", 335, 40, 58, out(t, b + .22, .3), "#b01020"); c.restore(); z = CUT(7, 9)
+    put("1990", 155, -110, 86, out(t, a, .3)); put("khula", 335, -110, 54, out(t, a + .22, .3), "#b01020"); put("2002", 155, 40, 86, out(t, b, .3)); put("khula", 335, 40, 54, out(t, b + .22, .3), "#b01020"); c.restore(); z = CUT(7, 9)
     says(c, "peacock", t, ws(7, 4, 6), ws(7, 6, 7), 270, 230, t1=z, after=ws(7, 7, 9)); says(c, "peacock", t, [], ws(7, 9, 11), 260, 190, t1=1e9, after=ws(7, 11, 13)); bubble(c, 540, 1690, "Vinod Rai, purane CAG", spring(t, at(7, 6) - .05, 2, .55), BUTTER, "#0a4452", 58)
 def many(c, t):
-    t0, k, z = CUT(7, 13), at(7, 14), at(7, 16); background(c, "night", t); L = max(.2, (z - t0) / 3); q = (t - t0 + .05) / L; u = inout(t, z - .08, .4) if t > z - .08 else math.sin(math.pi * (q % 1)) ** 2 * .75; glow_spot(c, 540, 1230, 860, "#ffb54a", .08 + .42 * u); pool(c, 540, 1640, 700, .25 + .5 * u, "#e08a24"); c.save(); shake(c, t, z, 16); obj(c, seq("door", 20, u), 540, 1160, 1160, sh=.3); c.restore()
-    small(c, "night", t, ws(7, 13, 14), 260, 88, t1=CUT(7, 16)); line(c, "night", t, ws(7, 14, 16), 470, size=260, t1=CUT(7, 16)); line(c, "night", t, ws(7, 16, 18), 450, size=230, lit=True); small(c, "night", t, ws(7, 18), 565, 92)
+    t0, k, z = CUT(7, 13), at(7, 14), at(7, 16); background(c, "night", t); L = max(.2, (z - t0) / 3); q = (t - t0 + .05) / L; u = inout(t, z - .08, .4) if t > z - .08 else math.sin(math.pi * (q % 1)) ** 2 * .75; glow_spot(c, 540, 1190, 860, "#ffb54a", .22); pool(c, 540, 1640, 700, .4, "#e08a24"); c.save(); shake(c, t, z, 16); obj(c, seq("doordark", 20, u), 540, 1190, 1120, sh=.3); c.restore(); q = spring(t, z + .1, 2, .5); b, bw = blob("?", 8, 300); c.save(); c.translate(540, 1240); c.scale(q, q); c.drawTextBlob(b, -bw/2, 108, P(AntiAlias=True, Color4f=C("#ffc648"))); c.restore()
+    small(c, "night", t, ws(7, 13, 14), 235, 88, t1=CUT(7, 16)); line(c, "night", t, ws(7, 14, 16), 485, size=260, t1=CUT(7, 16)); line(c, "night", t, ws(7, 16, 18), 450, size=230, lit=True); small(c, "night", t, ws(7, 18), 565, 92)
 def royal(c, t):
     t0, n = CUT(8), at(8, 2); background(c, "wine", t); disc(c, "wine", t, t0 - .15, y=1150, r=400); c.save(); shake(c, t, n, 24); q = math.exp(-max(0, t - n) * 3.5) * math.sin((t - n) * 22) * (t > n); ground(c, 540, 1530, 720, .4); obj(c, "crown", 540, 1150, 900 * spring(t, t0 - .04, 1.9, .5), rot=9 * q, sh=.35); c.restore(); z = CUT(8, 2); line(c, "wine", t, ws(8, 0, 1), 430, size=200, t1=z); small(c, "wine", t, ws(8, 1, 2), 550, 92, t1=z); line(c, "wine", t, ws(8, 2, 3), 490, size=340, lit=True)
 def tworooms(c, t):
     t0, o = CUT(8, 3), at(8, 4); background(c, "marigold", t); s = out(t, t0 - .08, .55); w = 1120; y = 1160; ground(c, 540, 1500, 1000, .4); obj(c, "rooms", 540, y + 200 * (1 - s), w, sh=.35); u = out(t, o, .4); f = 1 + .06 * math.sin(t * 15); glow_spot(c, ROOM_L[0], ROOM_L[1], 260 * f, "#ffcf70", .55 * u); k = spring(t, at(8, 6), 2, .5)
     bubble(c, ROOM_L[0], y - 380, "Khula", spring(t, o + .1, 2, .5), "#1f7a4d", BUTTER, 74, -4); bubble(c, ROOM_R[0], y - 380, "Band", k, "#b01020", BUTTER, 74, 4)
     if k > .05: b, bw = blob("?", 8, 250); c.save(); c.translate(*ROOM_R); c.scale(k, k); c.drawTextBlob(b, -bw/2, 90, P(AntiAlias=True, Color4f=C("#ffc648"))); c.restore()
-    small(c, "marigold", t, ws(8, 3, 4), 260, 88); line(c, "marigold", t, ws(8, 4, 5), 450, size=230); small(c, "marigold", t, ws(8, 5, 9), 570, 88)
+    small(c, "marigold", t, ws(8, 3, 4), 240, 88); line(c, "marigold", t, ws(8, 4, 5), 465, size=230); small(c, "marigold", t, ws(8, 5, 9), 585, 88)
 ROOM_L, ROOM_R = (330, 1190), (770, 1190)
 
 SC = [(0, "cut", cinema), (CUT(2), "grow", temple), (CUT(2, 4), "left", court), (CUT(2, 13), "zoom", opens), (CUT(3), "grow", coins), (CUT(3, 4), "up", jewels), (CUT(3, 5), "up", longchain), (CUT(4), "grow", lakh), (CUT(4, 4), "left", share), (CUT(5), "zoom", sixdoors), (CUT(5, 7), "grow", jammed), (CUT(5, 11), "left", stopped), (CUT(6), "chalk", snake), (CUT(6, 6), "zoom", mantra), (CUT(6, 12), "grow", noproof), (CUT(7), "grow", twist), (CUT(7, 4), "up", record), (CUT(7, 13), "zoom", many), (CUT(8), "grow", royal), (CUT(8, 3), "left", tworooms), (CUT(9), "zoom", ending)]
