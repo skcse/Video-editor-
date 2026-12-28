@@ -38,7 +38,7 @@ Already made (28 December 2026): Natwarlal, Zimbabwe note, Bitcoin pizza. The re
 **Andar kya hota hai? (machines)**
 - ATM: "ATM ne paise kaat liye, par note nahi aaya! Ab?"
 - Lift: "Lift ki rassi toot gayi... toh kya aap girenge?"
-  - In the making (films/lift). Held by 4 to 8 steel ropes, any one of which can carry the car (Science ABC); ropes are made about 11 to 12 times stronger than needed (same source).
+  - Made (films/lift). Held by 4 to 8 steel ropes, any one of which can carry the car (Science ABC); ropes are made about 11 to 12 times stronger than needed (same source).
   - If the car speeds up, the governor trips and wedge brakes under the car grip the guide rails.
   - Otis, 1854, New York Crystal Palace: stood on the platform and had the rope cut; it dropped a few inches (ASME, Wikipedia).
   - 28 July 1945: a B-25 hit the Empire State Building, the ropes of two lifts were cut, Betty Lou Oliver, 20, fell 75 storeys and lived (Guinness World Records). Badly hurt. Why she lived is not settled; the usual story is a cushion of air and coiled rope.
