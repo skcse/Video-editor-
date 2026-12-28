@@ -96,8 +96,8 @@ def word(c, s, x, y, face, size, col, t, a, glow, k=1., lit=False):
     c.drawTextBlob(b, x, y, p); c.restore()
 def line(c, w, t, words, y, face=8, size=150, col=None, t1=1e9, maxw=960, gap=.24, x=540, lit=False):
     """words = [(text, time)...], centred, shrunk to fit; leaves upward at t1"""
-    if not words or t < words[0][1] or t > t1 + .2: return
-    tot = lambda z: sum(blob(s, face, z)[1] for s, _ in words) + z * gap * (len(words) - 1); size = min(size, int(size * maxw / max(1, tot(size)))); o = into(t, t1, .2); seen = [q for q in words if t >= q[1]]
+    if not words or t < words[0][1] or t >= t1: return
+    tot = lambda z: sum(blob(s, face, z)[1] for s, _ in words) + z * gap * (len(words) - 1); size = min(size, int(size * maxw / max(1, tot(size)))); o = clamp((t - t1 + .16) / .16) ** 2; seen = [q for q in words if t >= q[1]]
     full = tot(size); X = x - full / 2; c.save(); c.translate(0, -60 * o)      # the line is laid out whole, so nothing jumps
     for s, a in words: word(c, s, X, y, face, size, col or (WORLD[w]["big"] if face == 8 else WORLD[w]["small"]), t, a, WORLD[w]["glow"], 1 - o, lit); X += blob(s, face, size)[1] + size * gap
     c.restore()
@@ -109,8 +109,8 @@ def inr(n):
     return "₹" + ",".join(g + [q])
 def number(c, w, t, t0, d, a, b, y, size=230, col=None, pre="₹", post="", x=540, t1=1e9):
     """a counting number"""
-    if t < t0 or t > t1 + .2: return
-    v = mix(a, b, out(t, t0, d)); s = pre + f"{int(round(v)):,}" + post; k = 1 + .07 * math.exp(-max(0, t - t0 - d * .8) * 9) * (t > t0 + d * .8); q = blob(s, 8, size)[1]; o = into(t, t1, .2); c.save(); c.translate(x, y - 60 * o); c.scale(k, k); word(c, s, -q/2, 0, 8, size, col or WORLD[w]["big"], t, t0, WORLD[w]["glow"], 1 - o, True); c.restore()
+    if t < t0 or t >= t1: return
+    v = mix(a, b, out(t, t0, d)); s = pre + f"{int(round(v)):,}" + post; k = 1 + .07 * math.exp(-max(0, t - t0 - d * .8) * 9) * (t > t0 + d * .8); q = blob(s, 8, size)[1]; o = clamp((t - t1 + .16) / .16) ** 2; c.save(); c.translate(x, y - 60 * o); c.scale(k, k); word(c, s, -q/2, 0, 8, size, col or WORLD[w]["big"], t, t0, WORLD[w]["glow"], 1 - o, True); c.restore()
 def tag(c, x, y, s, t, t0, col="#fff7e6", ink="#7a1630", size=70, rot=8, hang=(0, -110)):
     """a paper price tag swinging on a string"""
     u = spring(t, t0, 1.6, .28)
