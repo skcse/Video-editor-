@@ -11,4 +11,5 @@ for k, w in enumerate(W):
         if run >= 10 and i - run < a + 45: best = i + 1
     if best and (~quiet[best:b]).sum() > max(6, 1.5 * (~quiet[a:best]).sum()) and best / 100 > w[0] + .05:   # only if the word itself comes after the pause
         print(f"{w[0]:.2f} -> {best / 100:.2f}"); w[0] = best / 100; w[1] = max(w[1], w[0] + .08)
+d["duration"] = round(W[-1][1] + 1.9, 2)       # time to read the end card
 json.dump(d, open(H / "words.json", "w"))
