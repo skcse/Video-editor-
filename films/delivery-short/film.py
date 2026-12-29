@@ -4,7 +4,7 @@ import script, sys, pathlib
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "upi-long"))
 from tall import *
 SH = Shot(HERE / "cinema")
-def topdark(c, h=980, a=.88): c.drawRect(skia.Rect.MakeWH(W, h), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.05, .02, .05, a).toColor(), skia.Color4f(.05, .02, .05, a * .8).toColor(), 0], [0, .58, 1])))
+def topdark(c, h=980, a=.88): c.drawRect(skia.Rect.MakeXYWH(-60, -60, W + 120, h + 60), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.05, .02, .05, a).toColor(), skia.Color4f(.05, .02, .05, a * .8).toColor(), 0], [0, .58, 1])))
 def hook(c, t):
     """everything can be read in the very first picture"""
     w = "party"; SH.draw(c, t * 30, 1.02 + .015 * t, 540, 1200); topdark(c); h = A(1, "उन्यासी"); k = 1 + .09 * math.exp(-max(0, t - h) * 6) * (t > h); big(c, w, t, [("Aapne DOODH mangaya...", -2)], 540, 145, 100, maxw=960); c.save(); c.translate(540, 420); c.scale(k, k); c.translate(-540, -420); big(c, w, t, [("company ko", -2)], 540, 270, 108); big(c, w, t, [("₹79", -2)], 540, 475, 262, lit=True, col=("#ffe04a", "#ffc02a")); big(c, w, t, [("ka NUKSAAN!", -2)], 540, 690, 160, lit=True); c.restore()

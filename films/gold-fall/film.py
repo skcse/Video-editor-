@@ -10,12 +10,20 @@ def stream(c, t, t0, p, q, n=8, gap=.2, w=190, lift=240, d=.8):
     for i in range(n):
         u = (t - t0 - i * gap) / d
         if 0 < u < 1: fl(c, mix(p[0], q[0], u), mix(p[1], q[1], u) - lift * math.sin(u * math.pi), w * min(1, u * 5, (1 - u) * 5), t * 2, i * .13, sh=.3)
-def topdark(c, h=900, a=.85): c.drawRect(skia.Rect.MakeWH(W, h), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.04, .01, .04, a).toColor(), skia.Color4f(.04, .01, .04, a * .8).toColor(), 0], [0, .55, 1])))
+def topdark(c, h=900, a=.85): c.drawRect(skia.Rect.MakeXYWH(-60, -60, W + 120, h + 60), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.04, .01, .04, a).toColor(), skia.Color4f(.04, .01, .04, a * .8).toColor(), 0], [0, .55, 1])))
 def title(c, t, a, b): w = "party"; big(c, w, t, [("Jang chhid gayi...", a)], 540, 165, 122); big(c, w, t, [("SONA", b)], 540, 360, 226, lit=True); big(c, w, t, [("GIR GAYA!", b)], 540, 580, 220, lit=True, maxw=980)
 
+BLASTS = (.02, .62, 1.05, 1.40)
+def embers(c, t):
+    """dust and glowing bits that fall after every blast"""
+    R = random.Random(11)
+    for i in range(70):
+        x0, y0, v, z, q = R.uniform(-40, 1120), R.uniform(-900, 500), R.uniform(240, 620), R.uniform(3, 9), R.uniform(0, 6); y = 420 + (y0 + v * t * 1.25) % 1700; x = x0 + 26 * math.sin(t * 2.3 + q); hot = i % 3 == 0; a = (.75 if hot else .30) * clamp((y - 420) / 160) * clamp((1980 - y) / 200); c.drawCircle(x, y, z * (1.0 if hot else 1.5), P(AntiAlias=True, Color4f=C(("#ffb040" if i % 2 else "#ff7a30") if hot else "#c8a890", a)))
 def hook(c, t):
     """everything can be read in the very first picture"""
-    SH.draw(c, t * 30, 1.02 + .02 * t, 540, 1200); topdark(c); h = A(1, "गिर"); k = 1 + .09 * math.exp(-max(0, t - h) * 6) * (t > h); c.save(); c.translate(540, 420); c.scale(k, k); c.translate(-540, -420); title(c, t, -2, -2); c.restore()
+    h = A(1, "गिर") + .16; c.save()
+    for q, a in (*((q, 20) for q in BLASTS), (h, 34)): shake(c, t, q, a)
+    SH.draw(c, t * 30, 1.05 + .02 * t, 540, 1200); f = max([math.exp(-(t - q) * 7) for q in BLASTS if t >= q] or [0]); c.drawRect(skia.Rect.MakeXYWH(-60, -60, W + 120, H + 120), P(Shader=skia.GradientShader.MakeRadial((430, 1010), 900, [C("#ff8a3a", .34 * f).toColor(), 0]), BlendMode=skia.BlendMode.kPlus)); embers(c, t); topdark(c); k = 1 + .09 * math.exp(-max(0, t - h + .16) * 6) * (t > h - .16); c.save(); c.translate(540, 420); c.scale(k, k); c.translate(-540, -420); title(c, t, -2, -2); c.restore(); c.restore()
 def odd(c, t):
     w = "party"; back(c, w, t); burst(c, t, "#ffd98a", 540, 1150, a=.10); t0, h, k = CUT(2), A(2, "डर"), A(2, "लोग"); z = h - .06; g = inout(t, k - .2, .45); sh = 8 * math.sin(t * 43) * (t > h) * (1 - .6 * g); item(c, loop("globe", 32, t * .10), 540 + sh, mix(1180, 900, g), mix(860, 520, g), t, t0 - .05); stream(c, t, k, (540, 1700), (540, 950), 9, .15, 200, 0)
     if t > k - .1: item(c, "biscuits", 540, 1430, 760, t, k - .08)
