@@ -1,5 +1,18 @@
 # Next three videos (in this order, after the temple vault)
 
+## Next shorts, "Pakad sakte ho?" (added 29 December 2026)
+
+Why: on this channel the videos that make the viewer play or feel danger did best (fake note 1.1K views in a few hours, lift), and the ones that only explain did worst (no-cost EMI). So: a game or a threat in the first picture, about 30 seconds, one hidden thing for the comments.
+
+- "Ye QR code nakli hai. Pakad sakte ho?" A second sticker pasted over a shop's QR. Look: the name that shows up before you pay.
+- "Ye bijli bill ka SMS nakli hai!" "Aaj raat connection kat jaayega" messages. Look: the sender, the link, the hurry.
+- "Ye job offer nakli hai!" ₹5,000 a day for liking videos. Look: they ask you to pay first.
+- "Is 500 ke note mein ek galti hai" was made elsewhere by the channel owner; do not repeat it.
+- "ATM se paisa nikla nahi... par kat gaya!" What the bank must do, and by when. Check the RBI rule and the days first.
+- "Ye sona asli hai ya nakli?" The hallmark: what the HUID number is and how to look it up in the BIS Care app.
+
+Every one needs its facts checked at the source (RBI, NPCI, BIS, police) before it is made. No tricks that would help a cheat.
+
 Facts below come from search summaries. Check them again before writing each script.
 
 ## 1. Natwarlal: "Isne Taj Mahal kaise bech diya?"
