@@ -32,6 +32,8 @@ Run one heavy step at a time.
 ## Long videos (wide screen)
 Copy `films/upi-long`. It has the wide-screen engine (`wide.py`), word times by the word itself (`A(12, "डब्बा")`), chapters, subtitles and a thumbnail.
 - One job at a time: the voice slows to a quarter of its speed when something else renders, and the word checker and the voice model together run out of memory.
+- The voice program needs more memory with every part it records and is killed after about 13 parts. Record at most 5 parts per run, and count the files afterwards.
+- `wide.py` also holds the shared scene tools (scene, item, chapter, pushed, says, arrow, dial, Shot) and `tune.py` the shared music. `films/delivery-long` uses them, so copy that film for the next one.
 - After joining the voice, look for words that are almost silent (`patch.py` shows how to put one in again) and for words marked before a pause (`snap.py`).
 - Keep loud effects off spoken numbers. Listen to the finished mix part by part.
 - Every scene gets a very slow camera push (`push` in `film.py`), so no picture stands still. Keep words 60 pixels from the edge.
