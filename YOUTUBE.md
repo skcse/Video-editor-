@@ -146,7 +146,14 @@ Awaaz aur animation: AI aur code ki madad se.
 **Description:**
 Aap ₹800 ka UPI karte ho. Aapki fee zero, dukaandaar ki fee zero. Phir is system ka bill kaun bharta hai? Aur app ko kya milta hai? Chalo, ek payment ke peeche chalte hain.
 
-CHAPTERS
+0:00 ₹800 ka UPI, fee zero?
+0:24 5 second mein kya hota hai
+1:04 Kharcha kis cheez ka?
+1:39 Bill kaun bharta hai?
+2:19 App kamaati kahan se hai?
+3:25 2026 ka twist: UPI par fee?
+4:11 Sahi kaun?
+4:28 Toh UPI free hai ya nahi?
 
 Numbers kahan se:
 UPI payments, November 2026: NPCI data (2,472 crore). ₹800 par kareeb ₹2 ka kharcha: RBI discussion paper, August 2022 (naye andaaze isse kam hain). ₹2,000 crore aur ₹20,700 crore: Parliament ki finance committee ki report, August 2026 (industry ka andaaza). Note chhaapne ka kharcha: RBI, 2025-26. PhonePe aur Paytm: unke apne numbers, news reports se.
