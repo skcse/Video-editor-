@@ -1,6 +1,6 @@
 # How to make a new video (works on a Mac too)
 
-Look at `films/lift` first: it is the newest film and the best one to copy the structure from. Topics and facts: `NEXT_VIDEOS.md`. Titles and descriptions: `YOUTUBE.md`.
+Look at `films/emi` first: it is the newest film and the best one to copy the structure from. Topics and facts: `NEXT_VIDEOS.md`. Titles and descriptions: `YOUTUBE.md`.
 
 ## Set up once
 Needs about 15 GB free, `ffmpeg`, and Python 3.13. Three separate environments:

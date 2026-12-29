@@ -58,7 +58,7 @@ Already made (28 December 2026): Natwarlal, Zimbabwe note, Bitcoin pizza. The re
 - Roopkund lake: "Is jheel mein sainkdon kankaal hain. Kiske?"
 - Black box: "Plane jal gaya, par ye dabba bach gaya. Kaise?"
 
-**No-cost EMI (in the making, films/emi)**: "No-cost EMI... toh bank kamaata kahan se hai?"
+**No-cost EMI (made, films/emi)**: "No-cost EMI... toh bank kamaata kahan se hai?"
 - The bank still charges interest. The shop or brand covers it with an upfront discount of the same size (Razorpay's offer documents; SBI Card calls it interest subvention). So the interest is paid, just not shown as yours.
 - You still pay 18% GST on that interest, and often a processing fee plus GST (fees seen in 2026: Rs 45 to Rs 299 by card; Rs 199 is a common figure).
 - Example used: Rs 12,000 phone, 6 x Rs 2,000, 16% a year. Loan 11,459, interest 541, GST on it 97, fee 199 + GST = 235. Extra: about Rs 332, shown as "kareeb Rs 330".
