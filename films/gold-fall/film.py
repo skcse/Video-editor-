@@ -45,7 +45,7 @@ def chain(c, t):
         elif i == 1: obj(c, "barrel", x, h / 2 + 6, 400 * s, rot=2 * math.sin(t * 3), sh=.4)
         elif i == 2: obj(c, "samaan", x, h / 2, 400 * s, rot=2 * math.sin(t * 2.6), sh=.4)
         else: dial(c, x, h / 2, 185, .25 + .65 * out(t, A(3, "बढ़ा") - .25, .6), s, t)
-        left(c, s1, tx, h / 2 + (4 if s2 else 50), 170 if len(s1) < 5 else 140, ink, f=8); left(c, s2, tx + 4, h / 2 + 112, 96, ink, f=5); (arrow(c, (tx + 470 if i % 2 == 0 else 1000), h / 2 - 40, 190, out(t, q + .15, .35), ink, True, 84) if i else None); c.restore()
+        left(c, s1, tx, h / 2 + (4 if s2 else 50), 170 if len(s1) < 5 else 116, ink, f=8); left(c, s2, tx + 4, h / 2 + 112, 96, ink, f=5); (arrow(c, (tx + 470 if i % 2 == 0 else 1000), h / 2 - 40, 190, out(t, q + .15, .35), ink, True, 84) if i else None); c.restore()
 def scared(c, t):
     w = "pink"; back(c, w, t); t0, h, k, e = CUT(4), A(4, "डरता"), A(4, "क्योंकि"), A(4, "ब्याज", 2); z = k - .06; g = inout(t, k - .12, .45); tr = 9 * math.sin(t * 47) * (t > h) * (t < k); dial(c, mix(780, 540, g), mix(860, 1650, g) + 400 * g, 250, .88, spring(t, A(4, "ब्याज") - .1, 1.8, .55), t) if g < .98 else None; item(c, "biscuit", mix(400, 540, g) + tr, mix(1300, 1220, g), mix(800, 980, g), t, t0 - .05); cross(c, 540, 1220, 250, spring(t, A(4, "नहीं") - .03, 2.1, .45)); big(c, w, t, [("Sona BYAAJ se", A(4, "सोना"))], 540, 240, 150, t1=z); big(c, w, t, [("DARTA hai!", h)], 540, 420, 200, t1=z, lit=True); big(c, w, t, [("Kyunki sona...", k)], 540, 330, 150, t1=e - .06); big(c, w, t, [("BYAAJ deta", e)], 540, 240, 170); big(c, w, t, [("hi NAHI!", A(4, "नहीं") - .15)], 540, 440, 230, lit=True)
 def price(c, t):
