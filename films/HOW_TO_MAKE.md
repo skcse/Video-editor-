@@ -28,3 +28,11 @@ Run one heavy step at a time.
 - Strong question or surprise in the first two seconds.
 - No "next video" card at the end; finish on the story's last line or a question.
 - Say clearly what is legend, estimate or fact. No investment advice.
+
+## Long videos (wide screen)
+Copy `films/upi-long`. It has the wide-screen engine (`wide.py`), word times by the word itself (`A(12, "डब्बा")`), chapters, subtitles and a thumbnail.
+- One job at a time: the voice slows to a quarter of its speed when something else renders, and the word checker and the voice model together run out of memory.
+- After joining the voice, look for words that are almost silent (`patch.py` shows how to put one in again) and for words marked before a pause (`snap.py`).
+- Keep loud effects off spoken numbers. Listen to the finished mix part by part.
+- Every scene gets a very slow camera push (`push` in `film.py`), so no picture stands still. Keep words 60 pixels from the edge.
+- Times for 5 minutes: voice about 2 hours, film-like opening 30 minutes, full render 30 minutes.

@@ -5,6 +5,9 @@ import motion as M
 from motion import *
 W = M.W = 1920; H = M.H = 1080; CX, CY = 960, 540
 M.VIG = P(Shader=skia.GradientShader.MakeRadial((960, 500), 1320, [0, 0, skia.Color4f(0, 0, 0, .34).toColor()], [0, .58, 1]))
+@functools.lru_cache(200)
+def _font(face, size): f = skia.Font(M.F8 if face == 8 else M.F5, size); f.setEdging(skia.Font.Edging.kAntiAlias); f.setSubpixel(True); f.setHinting(skia.FontHinting.kNone); f.setLinearMetrics(True); f.setBaselineSnap(False); return f
+M.font = _font                                   # no hinting, so slowly moving words do not tremble
 _n = lambda s: re.sub(r"[^\u0900-\u097F]", "", s).replace("़", "")
 def A(l, w=None, n=1):
     """when a spoken word starts: A(3, "ख़र्चा") is that word in line 3; n=2 is its second time"""
@@ -84,8 +87,8 @@ def panels(c, t, items, y0=0, yy=560, z=560, lab=92):
         if u <= 0: continue
         x = i * w; dy = (1 - u) * H * (1 if i % 2 else -1); c.save(); c.clipRect(skia.Rect.MakeXYWH(x, 0, w + 1, H)); c.translate(0, dy); c.drawRect(skia.Rect.MakeXYWH(x, 0, w + 1, H), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, H)], [C(c1).toColor(), C(c2).toColor()]))); s = spring(t, t0, 1.9, .5); cx = x + w/2
         if o: ground(c, cx, yy + z * .42, z * .8, .28); (o(c, cx, yy, z * s, t) if callable(o) else obj(c, o, cx, yy, z * s, rot=1.6 * math.sin(t * 1.8 + i), sh=.38))
-        if a: line(c, "party", t, [(a, t0 + .04)], 210, size=lab, x=cx, maxw=w - 70, col=(ink, ink))
-        if b: line(c, "party", t, [(b, t0 + .22)], 300, 5, lab * .56, x=cx, maxw=w - 60, col=ink)
+        if a: line(c, "party", t, [(a, t0 + .04)], 210, size=lab, x=cx, maxw=w - 96, col=(ink, ink))
+        if b: line(c, "party", t, [(b, t0 + .22)], 300, 5, lab * .56, x=cx, maxw=w - 110, col=ink)
         c.restore()
     for i in range(1, n):
         if t > items[i][0]: c.drawLine(i * w, 0, i * w, H, P(Color4f=C("#ffffff", .22), StrokeWidth=4))
