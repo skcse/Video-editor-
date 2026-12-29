@@ -58,5 +58,14 @@ Already made (28 December 2026): Natwarlal, Zimbabwe note, Bitcoin pizza. The re
 - Roopkund lake: "Is jheel mein sainkdon kankaal hain. Kiske?"
 - Black box: "Plane jal gaya, par ye dabba bach gaya. Kaise?"
 
+**No-cost EMI (in the making, films/emi)**: "No-cost EMI... toh bank kamaata kahan se hai?"
+- The bank still charges interest. The shop or brand covers it with an upfront discount of the same size (Razorpay's offer documents; SBI Card calls it interest subvention). So the interest is paid, just not shown as yours.
+- You still pay 18% GST on that interest, and often a processing fee plus GST (fees seen in 2026: Rs 45 to Rs 299 by card; Rs 199 is a common figure).
+- Example used: Rs 12,000 phone, 6 x Rs 2,000, 16% a year. Loan 11,459, interest 541, GST on it 97, fee 199 + GST = 235. Extra: about Rs 332, shown as "kareeb Rs 330".
+- Paying in full may bring an instant discount that EMI does not; not always, so the script says "shayad".
+- RBI circular, 17 September 2013 ("pernicious practices"): "the very concept of zero percent interest is non-existent". It tells banks to stop hiding interest in the fee; it is not a ban on every no-cost EMI offer, so the script does not say "ban".
+- No bank, shop or app is named. Not financial advice.
+- https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=8461 , https://razorpay.com/docs/payments/offers/no-cost-emi/faqs
+
 ## To save making time
 Reuse objects (coins, notes, gavel, padlock, ledger, lens, lamp) and keep the film-like opening to one or two short shots.
