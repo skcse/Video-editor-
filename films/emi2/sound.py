@@ -20,7 +20,7 @@ def rollc(d): o = np.zeros(int(SR * (d + .5))); n = int(d / .045); [o.__iadd__(n
 dip = W(1, 3) - .22; J = ((.03, 24), (.03 + b / 2, 28), (.03 + b, 31), (.03 + 1.5 * b, 36), (.03 + 2 * b, 33), (.03 + 2.5 * b, 36), (.03 + 3 * b, 40))
 for x, n in J:
     if x < dip - .1: put(mus, bright(S(n)), x, .5, .2); put(mus, bright(S(n - 12)), x, .22, -.2)
-[put(mus, chick([S(12), S(16), S(19)]), .03 + b * (i + .5), .22, -.3) for i in range(int(dip / b))]; add(shimmer(.8), .05, .05); add(swell(.5), dip - .1, .14); add(rollc(max(.8, start - dip - .4)), dip + .38, .14); put(mus, pad([S(-12), S(-5), S(0)], start - dip + .3), dip, .30); add(boom(1.0), dip + .45, .20); add(kaching(), W(1, 8) + .34, .12)
+[put(mus, chick([S(12), S(16), S(19)]), .03 + b * (i + .5), .22, -.3) for i in range(int(dip / b))]; add(shimmer(.8), .05, .05); add(swell(.5), dip - .1, .14); add(rollc(max(.8, start - dip - .4)), dip + .38, .10); put(mus, pad([S(-12), S(-5), S(0)], start - dip + .3), dip, .30); add(boom(1.0), dip + .45, .20); add(kaching(), W(1, 8) + .34, .12)
 # ---- the tune: F major, four on the floor ----
 prog = [(0, (0, 4, 7)), (-3, (0, 3, 7)), (5, (0, 4, 7)), (-5, (0, 4, 10))]; hook = {0: 24, 3: 28, 6: 31, 8: 33, 11: 31, 14: 28, 16: 24, 19: 28, 22: 33, 24: 36, 28: 31}; n = 0
 odd = [(CUT(2, 16), CUT(3)), (CUT(3, 7), CUT(4)), (CUT(5), CUT(5, 4)), (CUT(6), CUT(6, 7)), (CUT(8, 4), CUT(8, 5))]; off = lambda t: any(x <= t < y for x, y in odd); warm = lambda t: CUT(7) <= t < CUT(8)
@@ -44,13 +44,13 @@ holes(mus, ((W(3, 12) - .16, W(3, 13) + .25, .04), (W(4, 7) - .06, W(4, 9) + .2,
 for l, j in ((2, 0), (3, 0), (4, 0), (5, 0), (6, 7), (8, 0), (9, 0)): add(swell(.32), CUT(l, j) - .36, .11); add(pop(300), W(l, j) + .24, .07)
 for l, j in ((2, 6), (2, 16), (3, 7), (4, 10), (6, 0), (7, 0), (9, 8)): add(whoosh(.32), CUT(l, j) - .38, .14, rng.uniform(-.3, .3))
 add(kaching(), W(2, 3) + .32, .10); [add(pop(360 + 30 * i), CUT(2, 6) + .04 + i * .075, .11, ((i % 3) - 1) * .4) for i in range(6)]; [add(beep(1180 + 60 * i, .05), W(2, 10) + .16 + i * .05, .035) for i in range(6)]
-z = max(.25, W(2, 14) - W(2, 12) - .34); [add(tock(620 + 50 * i), W(2, 12) + .28 + z * i / 6, .09) for i in range(6)]; add(ting(1976, .8), W(2, 14) + .34, .08); add(paper(.35), CUT(2, 16) + .02, .08)
-d = W(3, 3); add(thud(), d + .14, .26); add(flap(), d + .20, .10); add(pop(620), d + .46, .10); add(whoosh(.5, 300, 3000), W(3, 6) + .10, .10); add(pop(480), W(3, 9) + .30, .14)
+z = max(.25, W(2, 14) - W(2, 12) - .34); [add(tock(620 + 50 * i), W(2, 12) + .28 + z * i / 6, .09) for i in range(6)]; add(ting(1976, .8), W(2, 14) + .56, .07); add(paper(.35), CUT(2, 16) + .02, .08)
+d = W(3, 3); add(thud(), d + .14, .26); add(flap(), d + .20, .10); add(pop(620), W(3, 6) + .26, .09); add(whoosh(.45, 300, 3000), W(3, 6) + .20, .09); add(pop(480), W(3, 9) + .30, .14)
 h = CUT(3, 12) + .16; add(thud(), h, .40); add(boom(1.2), h, .42)
 add(chalk(.22), W(4, 4) + .22, .05); [add(coin(1900 + 90 * (i % 5)), W(4, 5) + .62 + i * .13, .045, .4 - i * .08) for i in range(4)]; add(thud(), W(4, 7) + .14, .22); [add(coin(2100 + 110 * (i % 4)), W(4, 11) + .70 + i * .13, .04, -.4 + i * .1) for i in range(5)]; add(thud(), W(4, 14) + .14, .24)
 add(pop(520), W(5, 2) + .32, .16); add(whoosh(.3), W(5, 4) + .10, .07); add(ting(1760, .9), W(5, 8) + .40, .08)
 add(pop(420), W(6, 1) + .34, .14); h = W(6, 10) + .06; add(thud(), h + .02, .42); add(tock(230), h, .30); add(kaching(), W(6, 11) + .30, .10)
-add(printer(.40), W(7, 2) + .16, .05); add(beep(990), W(7, 8) + .40, .05); add(printer(.36), W(7, 8) + .42, .05); add(beep(990), W(7, 13) - .10, .05); add(printer(.36), W(7, 15) + .50, .05)
+add(printer(.40), W(7, 2) + .16, .05); add(beep(990), W(7, 9) + .34, .05); add(printer(.36), W(7, 9) + .40, .05); add(beep(990), W(7, 13) - .10, .05); add(printer(.36), W(7, 15) + .50, .05)
 h = W(8, 4) - .05; add(creak(.35), h - .30, .05); add(boom(1.0), h + .42, .36); add(thud(), h + .42, .30); add(ring(.18), h + .30, .03); h = W(8, 5); add(thud(), h + .06, .30); add(kaching(), h + .46, .11)
 add(pop(560), W(9, 3) + .30, .14); add(chalk(.20), W(9, 10) - .20, .04); add(ting(2350, 1.), W(9, 10) + .36, .07); h = W(9, 11); [put(mus, bright(S(n)), h + .62 + i * b / 2, .26, .2) for i, n in enumerate((24, 28, 31, 36))]
 finish(mus, fx)

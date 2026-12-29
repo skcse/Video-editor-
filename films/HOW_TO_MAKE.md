@@ -17,7 +17,7 @@ The voice model is heavy. With 8 GB of memory, close other apps and record one p
 3. Inside `films/NAME`: `python ../plassey/align.py takes A-3.wav B-5.wav C-5.wav D-3.wav`, then `python ../gold/settle.py`. Look over the word times.
 4. `things.py` (3D objects) and `opening.py` (one or two short film-like shots). Use `--quick` first.
 5. `film.py OUT.jpg --still 1,2,3` for previews; fix overlaps before the full render.
-6. `sound.py` for music and effects, then `film.py ../../out/NAME-short.mp4 --audio audio/mix.wav`.
+6. `sound.py` for music and effects (`python3 ../voice/cover.py` lists word starts hidden by an effect), then `film.py ../../out/NAME-short.mp4 --audio audio/mix.wav`.
 7. Check: every word right, no black or frozen parts, text readable on a phone, loudness near -14.5 LUFS.
 8. Add a `README.md` with sources and a section in `YOUTUBE.md`.
 
