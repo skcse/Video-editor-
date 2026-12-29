@@ -171,6 +171,21 @@ Awaaz aur animation: AI aur code ki madad se.
 
 (On upload day: look at the 24K price once more. If it is far from ₹1.25 lakh, the video needs a new number.)
 
+### 12. delivery-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Aapne doodh mangaya... company ko ₹79 ka nuksaan?! 😳 #shorts
+
+**Description:**
+Ghar par doodh aaya, aap khush. Par company ko? Har order par ausatan ₹79 ka ghaata! Phir bhi wo khush kyun hai?
+Hisaab: ye Zepto ke 2025-26 ke ausat number hain, uske IPO kaagzaat ke mutabik. Ausat order kareeb ₹390, saamaan khareedne ke baad kareeb ₹72 bache, poora kharcha kareeb ₹151. Ads se kamaai: ₹1,636 crore.
+Dhyan dein: ye ausat hai, aapke order ka hisaab alag ho sakta hai. Company ka ghaata pichhle saal ₹136 tha, yaani kam ho raha hai.
+Video ka app, dukaan aur saamaan humne khud banaye hain.
+Awaaz aur animation: AI aur code ki madad se.
+
+#quickcommerce #zepto #delivery #paisa #aisakyun #hinglish
+
+**Pinned comment:** Har delivery par ₹50 lage, tab bhi mangaoge? Ya neeche kirana tak jaoge? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
