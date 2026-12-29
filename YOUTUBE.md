@@ -120,14 +120,16 @@ Machine aur jagah humne khud banayi hain, asli lift ki naap nahi. Awaaz aur anim
 
 **Pinned comment:** Aap kabhi lift mein phase ho? Kya kiya tha? 👇
 
-### 9. emi-short.mp4 (playlist: Paisa Kyun?)
+### 9. emi2-short.mp4 (playlist: Paisa Kyun?)
+
+Use this one. `emi-short.mp4` was the first version, with another script; upload only one of the two.
 
 **Title:** No-cost EMI ka sach! Bank kamaata kahan se hai? 💳 #shorts
 
 **Description:**
-₹12,000 ka phone, 6 mahine, ₹2,000 har mahina. Byaaj zero? Dekho paisa asal mein kahan jaata hai.
-Hisaab (sirf misaal): 16% saalana byaaj aur ₹199 processing fee. Byaaj lagbhag ₹541, jo dukaan ya company ki chhoot se barabar ho jaata hai. Aap dete ho: byaaj par GST ₹97, fee ₹199 aur us par GST ₹36. Kul lagbhag ₹332.
-Dhyan dein: har bank, card aur offer mein byaaj, fee aur chhoot alag hoti hai. Kuch offer mein fee nahi bhi lagti. Khareedne se pehle total zaroor dekhein.
+₹12,000 ka phone, 6 mahine, har mahine ₹2,000. Total wahi ₹12,000! Toh bank ka interest kahan gaya?
+Hisaab (sirf misaal): bank dukaandaar ko kareeb ₹11,500 deta hai aur aapse ₹12,000 leta hai. Beech ke ₹500 bank ka interest hai (kareeb 15% saalana). Aap dete ho: interest par 18% GST ₹90, aur processing fee GST ke saath ₹235. Kul ₹325.
+Dhyan dein: har bank, card aur offer alag hota hai. Kabhi chhoot dukaan deti hai, kabhi phone ki company. Kuch offer mein fee nahi lagti, aur cash par discount har jagah nahi milta. Khareedne se pehle total zaroor dekhein.
 Kisi asli bank, dukaan ya app ka naam nahi hai. Ye jaankari ke liye hai, paise ki salah nahi.
 Awaaz aur animation: AI aur code ki madad se.
 
