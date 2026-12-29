@@ -4,7 +4,7 @@ A vertical Short for "Aisa Kyun?" (playlist: Paisa Kyun?). Same premium-object l
 
 ## Make it again
 Shared tools: `films/voice` (voice and word check), `films/gold` (`motion.py`, `models.py`, `soundkit.py`, `settle.py`), `films/plassey/align.py`. Full steps: `films/HOW_TO_MAKE.md`.
-1. Voice parts (part and seed) A-12, B-5, C-5, D-7, then `align.py` and `settle.py`, give `audio/voice.flac` and `audio/words.json`
+1. Voice parts (part and seed) A-12, B-5, C-5, D-7, then `align.py`, `settle.py`, `fixtimes.py` and `hold.py` (a half-second pause on the pile of coins), give `audio/voice.flac` and `audio/words.json`
 2. `python3 screen.py`, then `blender-python things.py objects` and `blender-python opening.py cinema`; copy `bank.png` (zimbabwe) and `lens.png` (vault) into `objects/`
 3. `python3 sound.py`, then `python3 film.py OUT.mp4 --audio audio/mix.wav`
 

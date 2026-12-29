@@ -20,7 +20,7 @@ def rollc(d): o = np.zeros(int(SR * (d + .5))); n = int(d / .045); [o.__iadd__(n
 dip = W(1, 5) - .22; J = ((.03, 24), (.03 + b / 2, 28), (.03 + b, 31), (.03 + 1.5 * b, 36), (.03 + 2 * b, 33), (.03 + 2.5 * b, 36), (.03 + 3 * b, 40))
 for x, n in J:
     if x < dip - .1: put(mus, bright(S(n)), x, .5, .2); put(mus, bright(S(n - 12)), x, .22, -.2)
-[put(mus, chick([S(12), S(16), S(19)]), .03 + b * (i + .5), .22, -.3) for i in range(int(dip / b))]; add(shimmer(.8), .05, .05); add(swell(.5), dip - .1, .14); add(rollc(max(.8, start - dip - .4)), dip + .38, .14); put(mus, pad([S(-12), S(-5), S(0)], start - dip + .3), dip, .30); add(boom(1.0), dip + .45, .20)
+[put(mus, chick([S(12), S(16), S(19)]), .03 + b * (i + .5), .22, -.3) for i in range(int(dip / b))]; add(shimmer(.8), .05, .05); add(swell(.5), dip - .1, .14); add(rollc(max(.8, start - dip - .4)), dip + .38, .14); put(mus, pad([S(-12), S(-5), S(0)], start - dip + .3), dip, .30); add(boom(1.0), dip + .45, .20); add(kaching(), W(1, 10) + .34, .12)
 # ---- the tune: F major, four on the floor ----
 prog = [(0, (0, 4, 7)), (-3, (0, 3, 7)), (5, (0, 4, 7)), (-5, (0, 4, 10))]; hook = {0: 24, 3: 28, 6: 31, 8: 33, 11: 31, 14: 28, 16: 24, 19: 28, 22: 33, 24: 36, 28: 31}; n = 0
 odd = [(CUT(3), CUT(3, 5)), (CUT(4), CUT(4, 5)), (CUT(5), CUT(5, 2)), (CUT(6), CUT(6, 2)), (CUT(7), CUT(7, 4))]; off = lambda t: any(x <= t < y for x, y in odd); warm = lambda t: CUT(8) <= t < CUT(9)
@@ -41,7 +41,7 @@ while (t := start + n * b / 4) < D - .3:
 holes(mus, ((CUT(3) - .10, W(3, 0) + .42, .04), (W(3, 9) - .06, W(3, 11) + .15, .35), (W(5, 1) - .14, W(5, 1) + .40, .03), (W(6, 3) - .06, W(6, 5) + .2, .3), (W(6, 12) - .10, W(6, 13) + .35, .06), (W(8, 12) - .08, W(8, 14) + .3, .3), (W(9, 9) - .05, W(9, 10) + .3, .35)))
 
 # ---- effects (soft noise never sits on the first letter of a word) ----
-for l, j in ((2, 0), (4, 14), (6, 8), (8, 0), (9, 0)): add(swell(.32), CUT(l, j) - .31, .14); add(pop(300), CUT(l, j) + .07, .10)
+for l, j in ((2, 0), (4, 14), (6, 8), (8, 0), (9, 0)): add(swell(.32), CUT(l, j) - .36, .10); add(pop(300), W(l, j) + .24, .08)
 for l, j in ((2, 6), (3, 5), (4, 5), (7, 4), (9, 4)): add(whoosh(.32), CUT(l, j) - .36, .15, rng.uniform(-.3, .3))
 add(kaching(), W(2, 3) + .30, .10); [add(pop(360 + 30 * i), CUT(2, 6) + .04 + i * .075, .13, ((i % 3) - 1) * .4) for i in range(6)]; [add(beep(1180 + 60 * i, .05), W(2, 8) + .12 + i * .05, .035) for i in range(6)]
 add(thud(), CUT(2, 10) + .28, .26); add(ting(1976, .8), W(2, 14) + .22, .08)
@@ -52,6 +52,6 @@ h = W(5, 1); add(thud(), h + .02, .34); add(printer(.42), W(5, 2) - .06, .07); a
 h = W(6, 3); add(paper(.35), CUT(6) + .02, .10); add(kaching(), h + .42, .10); add(thud(), h + .10, .30)
 h = W(6, 12) - .05; add(creak(.35), h - .38, .06); add(tock(230), h, .30); add(boom(1.0), h + .42, .42); add(thud(), h + .42, .34); add(ring(.18), h + .10, .03)
 add(ting(880, 1.2), W(7, 2) + .34, .06); add(pop(560), W(7, 11) + .34, .18); add(whoosh(.5, 300, 3000), W(7, 12) + .32, .11)
-add(paper(.45), CUT(8) + .02, .10); z = max(.6, W(8, 14) - W(8, 9)); [add(chalk(.24), W(8, 9) + z * (i + .55) / 3, .035) for i in range(3)]
+add(paper(.45), CUT(8) + .02, .10); [add(chalk(.22), x, .035) for x in (W(8, 11) + .16, W(8, 12) - .26)]
 add(ting(1760, .9), W(9, 2) + .52, .08); h = W(9, 9); add(ting(2350, 1.), h + .34, .07); [put(mus, bright(S(n)), h + .85 + i * b / 2, .26, .2) for i, n in enumerate((24, 28, 31, 36))]
 finish(mus, fx)
