@@ -46,7 +46,7 @@ RAW = {
     43: "अब आप बताओ: अगर हर डिलीवरी पर पचास|50 रुपये लगें, तब भी मँगाओगे? या नीचे किराना तक जाओगे?",
 }
 TAKES = {"A": [1, 2], "B": [3], "C": [4, 5], "D": [6, 7], "E": [8, 9], "F": [10], "G": [11], "H": [12, 13], "I": [14, 15], "J": [16, 17], "K": [18, 19], "L": [20, 21], "M": [22, 23], "N": [24, 25], "O": [26, 27], "P": [28, 29], "Q": [30], "R": [31, 32], "S": [33], "T": [34], "U": [35], "V": [36, 37], "W": [38], "X": [39, 40], "Y": [41], "Z": [42, 43]}
-GAPS = {**{k: .38 for k in TAKES}, "C": 1.7, "H": 1.7, "K": 1.7, "Q": 1.7, "V": 1.7, "X": .9, "Y": .45}      # the long ones hold a chapter card
+GAPS = {**{k: .38 for k in TAKES}, "C": 1.7, "H": 1.7, "K": .6, "Q": .6, "V": 1.7, "X": .9, "Y": .45}      # the long ones hold a chapter card
 def words(line): return [((t.split("|") + [""])[0], (t.split("|") + [""])[1], False, 0) for t in RAW[line].split(" ")]
 def spoken(line): return " ".join(w[0] for w in words(line)).replace("_", " ")
 if __name__ == "__main__": print(sum(len(words(l)) for l in RAW), "words"); [print(l, spoken(l)) for l in RAW]

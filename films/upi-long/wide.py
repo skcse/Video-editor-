@@ -102,6 +102,58 @@ def page(c, x, y, w, head, main, sub, u, col=RED, rot=0., a=1.):
     """a calendar page"""
     if u <= .02: return
     h = w * 1.04; c.save(); c.translate(x, y); c.rotate(rot); c.scale(u, u); rrect(c, -w/2, -h/2, w, h, w * .08, "#fffaf0", a, .38, "#f2e6d0"); c.save(); r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w/2, -h/2, w, h), w * .08, w * .08); c.clipRRect(r, True); c.drawRect(skia.Rect.MakeXYWH(-w/2, -h/2, w, h * .26), P(Color4f=C(col, a))); c.restore(); txt(c, head, 0, -h * .37, w * .15, BUTTER, a); txt(c, main, 0, h * .04, w * (.44 if len(main) < 3 else .30), PLUM, a); txt(c, sub, 0, h * .37, w * .105, "#7a6a7a", a, f=5); [c.drawCircle(k * w * .26, -h/2 - 2, w * .035, P(AntiAlias=True, Color4f=C("#c8ccd4", a))) for k in (-1, 1)]; c.restore()
+WORLD.update(
+    night=dict(bg=("#3a2a6a", "#1c1242", "#0a0618"), disc="#ffd9a0", small="#e6defc", big=("#ffffff", "#ffd98a"), glow="#ff7ab0", ring="#f3c878"),
+    party=dict(bg=("#5a2a7a", "#301248", "#120420"), disc="#ffd9a0", small="#f6e6ff", big=("#ffffff", "#ffd98a"), glow="#ff5a9a", ring="#f3c878"),
+    pink=dict(bg=("#f0588a", "#c0285e", "#640c30"), disc="#ffe6bd", small="#ffe9f0", big=("#fff8ea", "#ffe2a0"), glow="#fff2c0", ring="#ffe3b0"),
+    mint=dict(bg=("#d9f2e2", "#a8dcc0", "#5fa888"), disc="#1f5a4a", small="#143a30", big=("#12483a", "#082a20"), glow="#e8602a", ring="#1f5a4a"),
+    alarm=dict(bg=("#e8402c", "#b01e12", "#560a06"), disc="#ffe6bd", small="#ffe9dc", big=("#fff8ea", "#ffe2a0"), glow="#fff2c0", ring="#ffe3b0"),
+    blue=dict(bg=("#3a7ac0", "#1a4680", "#081c3a"), disc="#f8e6bf", small="#dce9f8", big=("#fff8e4", "#ffdc92"), glow="#ffb14a", ring="#f3c878"),
+    teal=dict(bg=("#2a9a96", "#12605e", "#042c2c"), disc="#fbe6bd", small="#dcf6f0", big=("#fffaf0", "#ffe08a"), glow="#ffc84a", ring="#f3c878"),
+    lemon=dict(bg=("#ffe06a", "#f8bc26", "#b47a06"), disc="#5a2a7a", small="#3a1a50", big=("#4a1a6a", "#26083a"), glow="#e02a6a", ring="#5a2a7a"),
+    cream=dict(bg=("#fdf2dc", "#f4dfb8", "#d2b078"), disc="#c0285e", small="#42201a", big=("#a81e50", "#6a0c30"), glow="#ff9a4a", ring="#c0285e"),
+    slate=dict(bg=("#3a4a5a", "#1c2834", "#0a1018"), disc="#f8e6bf", small="#dce6ee", big=("#ffffff", "#ffdc92"), glow="#ffb14a", ring="#f3c878"))
+# ---- building blocks shared by the long films (upi-long has its own copies) ----
+cr = lambda n: f"₹{int(round(n)):,} crore"
+def scene(c, w, t, x=960, y=600, rays=None):
+    back(c, w, t, x, y)
+    if rays: burst(c, t, rays, x, y, a=.13)
+def item(c, name, x, y, z, t, t0, rot=0., sway=1.5, sh=.4, f=1.8, zt=.52, g=True, sx=1., tint=None):
+    """an object that arrives with a small bounce and never stands quite still"""
+    s = spring(t, t0, f, zt)
+    if s <= .01: return
+    if g: ground(c, x, y + z * .44, z * .85 * min(1, s), .30)
+    obj(c, name, x, y, z * s, rot=rot + sway * math.sin(t * 1.9 + x * .01), sh=sh, sx=sx, tint=tint)
+class Shot:
+    """the film-like pictures in a folder: 30 a second, melted together"""
+    def __init__(self, d): self.d = d; self.last = len([f for f in d.glob("0*.png")]) - 1
+    @functools.lru_cache(10)
+    def still(self, n): f = self.d / (n if isinstance(n, str) else f"{n:05d}.png"); return skia.Image.open(str(f)) if f.exists() else None
+    def draw(self, c, f, k=1., x=960, y=560, a_=1.):
+        r = skia.Rect.MakeWH(W, H); c.save(); c.translate(x, y); c.scale(k, k); c.translate(-x, -y)
+        if isinstance(f, str): a, b, u = self.still(f), None, 0
+        else: f = clamp(f, 0, max(0, self.last)); i = int(f); a, b, u = self.still(i), self.still(min(self.last, i + 1)), f - i
+        if a is None: back(c, "night", 0)
+        else:
+            c.drawImageRect(a, r, SAMP, P(Alphaf=a_))
+            if b is not None and u > .03: c.drawImageRect(b, r, SAMP, P(Alphaf=u * a_))
+        c.restore()
+def shade_(c, a=.7, h=520): c.drawRect(skia.Rect.MakeWH(W, h), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.04, .01, .05, a).toColor(), skia.Color4f(.04, .01, .05, a * .75).toColor(), 0], [0, .5, 1])))
+def chapter(n, name, w, t0, o, z=760):
+    """a title card between two parts; it fills the breath in the voice"""
+    def f(c, t):
+        scene(c, w, t, 1350, 560, "#ffffff"); u = out(t, t0, .45); b, wd = blob(str(n), 8, 900); c.drawTextBlob(b, 1920 - wd - 30 + 200 * (1 - u), 920, P(AntiAlias=True, Color4f=C("#ffffff", .10 * u))); item(c, o, 1400, 570, z, t, t0 - .02, f=2.1); chip(c, 190, 300, f"BHAAG {n}", spring(t, t0 + .02, 2.2, .55), "#fffaf0", PLUM, 48)
+        for i, s in enumerate(name): q = out(t, t0 + .08 + i * .09, .35); bb, _ = blob(s, 8, 150 if max(map(len, name)) < 13 else 124); c.drawTextBlob(bb, 100 - 60 * (1 - q), 500 + i * 160, P(AntiAlias=True, Color4f=C("#fffaf0" if w not in ("lemon", "mint", "cream") else PLUM, q)))
+    return f
+def pushed(SC, skip=()):
+    """a very slow camera move in every scene, so no picture ever stands still"""
+    def one(fn, t0, t1):
+        v = min(.0060, .022 / max(1., t1 - t0))
+        @functools.wraps(fn)
+        def g(c, t): k = 1 + v * clamp(t - t0, 0, t1 - t0 + .3); c.save(); c.translate(CX, CY); c.scale(k, k); c.translate(-CX, -CY); fn(c, t); c.restore()
+        return g
+    return [(a, k, f if f in skip else one(f, a, SC[i + 1][0] if i + 1 < len(SC) else DUR)) for i, (a, k, f) in enumerate(SC)]
+def hbar(c, x, y, w, h, u, c1, c2, r=24): rrect(c, x, y, w * u, h, r, c1, 1, .33, c2)
 def run(SC):
     """OUT.mp4 [--audio mix.wav] [--from s] [--to s] [--jobs 4], or OUT.jpg --still 1.2,3.4 [--w 480]"""
     if "--still" in sys.argv:
