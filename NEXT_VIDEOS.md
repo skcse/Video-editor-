@@ -87,3 +87,10 @@ Not started. Facts are from search summaries read on 29 December 2026; check the
 - "AI sochta kaise hai?"
 - "10 minute delivery: company kamaati kahan se hai?"
 - "Bank aapke paise ka karta kya hai?" (goes with the EMI short)
+
+**Checked further on 29 December 2026 (search summaries)**
+- UPI long video: made (films/upi-long).
+- **1991 gold:** about 47 tonnes went to the Bank of England and 20 tonnes to Union Bank of Switzerland, for roughly US$600 million. About two weeks of import money was left. A van with the gold broke down at Tardeo, Mumbai (Business Standard opinion piece; Wikipedia says a burst tyre). Sources disagree on the dates (May or July). https://www.business-standard.com/article/opinion/1991-recap-van-with-gold-on-the-way-to-boe-broke-down-at-tardeo-mumbai-121062100363_1.html , https://www.wikipedia.org/wiki/1991_Indian_economic_crisis
+- **10 minute delivery:** Zepto's loss per order (its own adjusted figure) fell from Rs 136 to Rs 79 in 2025-26; Instamart lost about Rs 85; Blinkit is near break-even. A store needs about 1,100 to 1,200 orders a day. https://inc42.com/?p=560999 , https://www.businesstoday.in/magazine/cover-story/story/why-there-are-clear-signs-of-a-reset-in-indias-quick-commerce-sector-555364-2026-09-14
+- **Digital arrest:** about Rs 4,058 crore lost from 2022 to May 2026 (government data in the news); cases fell in 2025. Teach how to spot it, never how to do it. https://www.newsbytesapp.com/news/science/india-s-digital-arrest-scam-causes-4-000cr-losses-in-3-years/story
+- **Phone prices:** the shortage may last until late 2027, so the topic stays fresh. https://techcrunch.com/2026/07/17/ai-driven-memory-crunch-jolts-indias-smartphone-market/
