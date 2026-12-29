@@ -154,6 +154,23 @@ Awaaz aur animation: AI aur code ki madad se.
 
 (The answer, for your replies: ₹2,000 in numbers, but "Two Hundred Only" in words.)
 
+### 11. gold-fall-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Jang chhid gayi... phir sona GIRA kyun? 😳 #shorts
+
+**Description:**
+Dar lagta hai toh sona chadhta hai, sabko yahi pata hai. 2026 mein ulta hua! Jang se tel mehenga, tel se mehengai, mehengai se byaaj... aur byaaj se sona gira.
+Hisaab: 10 gram 24K sona 29 January 2026 ko kareeb ₹1.8 lakh ke record par tha. December ke ant mein kareeb ₹1.25 lakh (GST ke bina). Rate roz badalta hai.
+July se September 2026: duniya ke central bankon ne andaazan 321 tonne sona khareeda (World Gold Council).
+Dhyan dein: ye jaankari ke liye hai, sona khareedne ya bechne ki salah nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#gold #sona #goldrate #paisa #aisakyun #hinglish
+
+**Pinned comment:** Ghar mein shaadi ho toh sona abhi loge ya rukoge? 👇
+
+(On upload day: look at the 24K price once more. If it is far from ₹1.25 lakh, the video needs a new number.)
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)

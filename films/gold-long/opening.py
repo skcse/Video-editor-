@@ -16,7 +16,7 @@ def shot():
     w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.010, .008, .018, 1)
     wall, col, tile_, dk, g, v = stone("#5a4250", .8), stone("#b8a08a", .6), gloss("#2a1c26", .10, 1.), gloss("#120c12", .4, .4), metal(BRASS, .16), cloth("#8a1024", 1.0, .9)
     for i in range(-6, 7): [box(None, (i * 1.9 + .95 * (j % 2), j * 1.9 - 6.0, -.05), (1.88, 1.88, .10), tile_, .012) for j in range(6)]
-    sky = glow("warsky", "#ff5a1c", 1.2); y0 = 4.4; box(None, (0, y0 + .9, 4.2), (22, .2, 9.4), wall, .01)
+    sky = glow("warsky", "#ff5a1c", 1.2); y0 = 4.4; box(None, (0, y0 + .9, 7.0), (22, .2, 15), wall, .01)
     for x in (-5.4, 0, 5.4):
         p = [(-1.15, 0), (1.15, 0), (1.15, 3.9)] + [(1.15 * math.cos(a), 3.9 + 1.15 * math.sin(a)) for a in np.linspace(0, pi, 20)[1:]]; poly(None, p, .05, sky, .001, (x, y0 + .72, 1.3), UP); poly(None, [(q[0] * 1.16, q[1] * 1.03 - .10) for q in p], .10, col, .03, (x, y0 + .80, 1.3), UP); [box(None, (x + k * .38, y0 + .62, 3.9), (.07, .07, 5.2), dk, .01) for k in (-1, 0, 1)]; [box(None, (x, y0 + .62, 1.3 + k), (2.3, .07, .07), dk, .01) for k in (1.3, 2.6, 3.9)]
         R = random.Random(int(x * 10)); [box(None, (x - 1.0 + i * .22, y0 + .66, 1.3 + h/2), (.21, .03, h), dk, .002) for i in range(10) for h in [R.uniform(.35, 1.25)]]      # a dark town outside
@@ -26,11 +26,11 @@ def shot():
     curve(None, [(-2.5, -.9, 1.62), (-3.6, -.7, 1.18), (-4.8, -.4, 1.62)], .055, v); curve(None, [(2.9, -.9, 1.62), (4.0, -.7, 1.18), (5.2, -.4, 1.62)], .055, v)
     s = .78; hb = 1.2 * s; pivot = empty(None, (0, -.08, H_ + .01)); b = O.biscuit(pivot); b.scale = (s,) * 3; b.location = (0, .08, hb); land = Vector((.75, -2.35, .10))
     R = random.Random(5); ck = gloss("#050305", .6, 0); cr = []
-    for i in range(11):
-        a = i / 11 * 2 * pi + R.uniform(-.2, .2); L = R.uniform(.9, 2.0); q = [(land.x, land.y, .004)]; [q.append((land.x + math.cos(a + R.uniform(-.25, .25)) * L * k / 4, land.y + math.sin(a + R.uniform(-.25, .25)) * L * k / 4, .004)) for k in range(1, 5)]; cr.append(curve(None, q, .012, ck))
+    for i in range(9):
+        a = i / 9 * 2 * pi + R.uniform(-.2, .2); L = R.uniform(.7, 1.5); q = [(land.x, land.y, .004)]; [q.append((land.x + math.cos(a + R.uniform(-.25, .25)) * L * k / 4, land.y + math.sin(a + R.uniform(-.25, .25)) * L * k / 4, .004)) for k in range(1, 5)]; cr.append(curve(None, q, .012, ck))
     bits = []
     for i in range(26): m = box(None, (0, 0, -5), (R.uniform(.03, .11),) * 2 + (R.uniform(.02, .06),), tile_ if i % 3 else g, .004); bits.append((m, R.uniform(0, 2 * pi), R.uniform(1.0, 3.4), R.uniform(1.6, 4.2), R.uniform(-9, 9)))
-    key = lamp((-3.4, -5.2, 7.6), (0, 0, 2.8), 520, (1, .86, .62), 1.2, 1.2); lamp((5.5, -5.5, 4.0), (.4, -1.5, .8), 130, (.55, .62, 1), 2.4, 3.0); rim = lamp((0, 3.4, 5.2), (0, 0, 2.8), 0, (1, .34, .10), 4.4, 3.4); rim.visible_camera = False; low = lamp((.6, -4.6, 4.6), (.75, -2.3, 0), 150, (1, .82, .55), 1.6, 1.0); low.visible_camera = False; low.visible_glossy = False
+    key = lamp((-3.4, -5.2, 7.6), (0, 0, 2.8), 520, (1, .86, .62), 1.2, 1.2); lamp((5.5, -5.5, 4.0), (.4, -1.5, .8), 130, (.55, .62, 1), 2.4, 3.0); rim = lamp((0, 3.4, 5.2), (0, 0, 2.8), 0, (1, .34, .10), 4.4, 3.4); rim.visible_camera = False; front = lamp((-1.6, -13, 5.2), (0, 0, 2.6), 420, (1, .88, .66), 8., 4.6); front.visible_camera = False; low = lamp((.6, -4.6, 4.6), (.75, -2.3, 0), 150, (1, .82, .55), 1.6, 1.0); low.visible_camera = False; low.visible_glossy = False
     c = bpy.data.cameras.new("c"); c.lens = 42; c.dof.use_dof = True; c.dof.aperture_fstop = 1.8; cm = link(bpy.data.objects.new("c", c)); bpy.context.scene.camera = cm; em = T._m["warsky"].node_tree.nodes["Principled BSDF"]; t1 = HIT - FLY; t0 = t1 - TIP
     def mv(tm):
         f = flash(tm); em.inputs["Emission Strength"].default_value = .5 + 2.6 * f; rim.data.energy = 60 + 640 * f; q = max(0., 1 - abs(tm - .2) * 0); sh = .035 * min(1, tm / .15) * math.exp(-max(0, tm - HIT) * 2.5) + .12 * math.exp(-max(0, tm - HIT) * 6) * (tm > HIT)
