@@ -154,6 +154,23 @@ def pushed(SC, skip=()):
         return g
     return [(a, k, f if f in skip else one(f, a, SC[i + 1][0] if i + 1 < len(SC) else DUR)) for i, (a, k, f) in enumerate(SC)]
 def hbar(c, x, y, w, h, u, c1, c2, r=24): rrect(c, x, y, w * u, h, r, c1, 1, .33, c2)
+def cross(c, x, y, r, u, col=RED):
+    if u <= .02: return
+    c.save(); c.translate(x, y); c.scale(u, u); [c.drawLine(-r, k * -r, r, k * r, P(AntiAlias=True, Color4f=C(col), StrokeWidth=r * .42, StrokeCap=P.kRound_Cap)) for k in (-1, 1)]; c.restore()
+def says(c, x, y, w_, h_, u, col="#fffaf0", tail=-1):
+    """a speech bubble; the words go on top of it"""
+    if u <= .02: return
+    c.save(); c.translate(x, y); c.scale(u, u); p = skia.Path(); p.moveTo(tail * 40, h_ / 2 - 20); p.lineTo(tail * 150, h_ / 2 + 110); p.lineTo(tail * 170, h_ / 2 - 30); p.close(); c.drawPath(p, P(AntiAlias=True, Color4f=C(col))); rrect(c, -w_/2, -h_/2, w_, h_, 70, col, 1, .32); c.restore()
+def arrow(c, x, y, h, u, col, up=True, w=120):
+    """a fat arrow that grows"""
+    if u <= .02: return
+    k = -1 if up else 1; L_ = h * u; b = y - k * h / 2; e = b + k * L_; p = skia.Path(); hd = min(w * .95, L_ * .6); p.moveTo(x - w * .28, b); p.lineTo(x - w * .28, e - k * hd); p.lineTo(x - w * .72, e - k * hd); p.lineTo(x, e); p.lineTo(x + w * .72, e - k * hd); p.lineTo(x + w * .28, e - k * hd); p.lineTo(x + w * .28, b); p.close(); c.drawPath(p, P(AntiAlias=True, Color4f=C(col)))
+def dial(c, x, y, r, v, u, t=0., word="BYAAJ"):
+    """a round gauge for the interest rate; v from 0 to 1"""
+    if u <= .02: return
+    c.save(); c.translate(x, y); c.scale(u, u); c.drawCircle(0, 16, r, P(AntiAlias=True, Color4f=skia.Color4f(0, 0, 0, .35), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))); c.drawCircle(0, 0, r, P(AntiAlias=True, Color4f=C("#f3c878"))); c.drawCircle(0, 0, r * .93, P(AntiAlias=True, Color4f=C("#fffaf0")))
+    for i in range(30): a = 150 + i * 8; k = i / 29; col = "#1f9a5a" if k < .4 else "#ffb52a" if k < .7 else "#d3202f"; c.drawArc(skia.Rect.MakeXYWH(-r * .76, -r * .76, r * 1.52, r * 1.52), a, 7.2, False, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=r * .16, Color4f=C(col)))
+    a = math.radians(150 + 240 * clamp(v) + 1.2 * math.sin(t * 13)); c.drawLine(-r * .12 * math.cos(a), -r * .12 * math.sin(a), r * .62 * math.cos(a), r * .62 * math.sin(a), P(AntiAlias=True, Color4f=C(PLUM), StrokeWidth=r * .055, StrokeCap=P.kRound_Cap)); c.drawCircle(0, 0, r * .10, P(AntiAlias=True, Color4f=C(PLUM))); txt(c, "%", 0, r * .42, r * .42, RED); txt(c, word, 0, r * .74, r * .17, PLUM); c.restore()
 def run(SC):
     """OUT.mp4 [--audio mix.wav] [--from s] [--to s] [--jobs 4], or OUT.jpg --still 1.2,3.4 [--w 480]"""
     if "--still" in sys.argv:

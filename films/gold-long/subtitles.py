@@ -1,6 +1,6 @@
 """Subtitles for YouTube: the approved Hinglish script, timed by the spoken words. python3 subtitles.py -> ../../out/gold-long.srt"""
 import json, pathlib, re, script
-src = open("SCRIPT.md").read().split("\n---")[0]; L = [q.strip() for q in src.split("\n") if q.strip() and not q.startswith("#")][1:]
+src = open("SCRIPT.md").read().split("\n---")[0]; L = [q.strip() for q in src.split("\n") if q.strip() and not q.startswith("#")]
 sent = [s.strip() for s in re.findall(r"[^.!?]+(?:\.\.\.|[.!?])+[\"”]?", re.sub(r"(\d)\.(\d)", r"\1·\2", " ".join(L)))]; sent = [s.replace("·", ".") for s in sent]
 def spoken():
     """(line, first word, last word) of every spoken sentence"""
