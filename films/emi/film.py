@@ -6,10 +6,10 @@ from motion import *
 WORLD.update(
     party=dict(bg=("#5a2a7a", "#301248", "#120420"), disc="#ffd9a0", small="#f6e6ff", big=("#ffffff", "#ffd98a"), glow="#ff5a9a", ring="#f3c878"),
     pink=dict(bg=("#f0588a", "#c0285e", "#640c30"), disc="#ffe6bd", small="#ffe9f0", big=("#fff8ea", "#ffe2a0"), glow="#fff2c0", ring="#ffe3b0"),
-    mint=dict(bg=("#d9f2e2", "#a8dcc0", "#5fa888"), disc="#1f5a4a", small="#143a30", big=("#12483a", "#082a20"), glow="#ffffff", ring="#1f5a4a"),
+    mint=dict(bg=("#d9f2e2", "#a8dcc0", "#5fa888"), disc="#1f5a4a", small="#143a30", big=("#12483a", "#082a20"), glow="#e8602a", ring="#1f5a4a"),
     alarm=dict(bg=("#e8402c", "#b01e12", "#560a06"), disc="#ffe6bd", small="#ffe9dc", big=("#fff8ea", "#ffe2a0"), glow="#fff2c0", ring="#ffe3b0"),
     blue=dict(bg=("#3a7ac0", "#1a4680", "#081c3a"), disc="#f8e6bf", small="#dce9f8", big=("#fff8e4", "#ffdc92"), glow="#ffb14a", ring="#f3c878"),
-    lemon=dict(bg=("#ffe06a", "#f8bc26", "#b47a06"), disc="#5a2a7a", small="#3a1a50", big=("#4a1a6a", "#26083a"), glow="#fff2c0", ring="#5a2a7a"),
+    lemon=dict(bg=("#ffe06a", "#f8bc26", "#b47a06"), disc="#5a2a7a", small="#3a1a50", big=("#4a1a6a", "#26083a"), glow="#e02a6a", ring="#5a2a7a"),
     cream=dict(bg=("#fdf2dc", "#f4dfb8", "#d2b078"), disc="#c0285e", small="#42201a", big=("#a81e50", "#6a0c30"), glow="#ffd0a0", ring="#c0285e"),
     slate=dict(bg=("#3a4a5a", "#1c2834", "#0a1018"), disc="#f8e6bf", small="#dce6ee", big=("#ffffff", "#ffdc92"), glow="#ffb14a", ring="#f3c878"))
 RED, BUTTER, GREEN, PLUM = "#d3202f", "#fff6e2", "#1f8a4a", "#3a1450"
