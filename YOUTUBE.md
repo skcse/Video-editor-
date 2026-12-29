@@ -137,6 +137,29 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aapne kabhi no-cost EMI li hai? Fee kitni lagi thi? 👇
 
+## Long videos
+
+### 1. upi-long.mp4 (playlist: Paisa Kyun?)
+
+**Title:** UPI free hai... toh kamaata kaun hai? 💸 ₹800 ke payment ka poora sach
+
+**Description:**
+Aap ₹800 ka UPI karte ho. Aapki fee zero, dukaandaar ki fee zero. Phir is system ka bill kaun bharta hai? Aur app ko kya milta hai? Chalo, ek payment ke peeche chalte hain.
+
+CHAPTERS
+
+Numbers kahan se:
+UPI payments, November 2026: NPCI data (2,472 crore). ₹800 par kareeb ₹2 ka kharcha: RBI discussion paper, August 2022 (naye andaaze isse kam hain). ₹2,000 crore aur ₹20,700 crore: Parliament ki finance committee ki report, August 2026 (industry ka andaaza). Note chhaapne ka kharcha: RBI, 2025-26. PhonePe aur Paytm: unke apne numbers, news reports se.
+₹160 crore wala hisaab sirf misaal hai (maan lo kiraya ₹100). UPI fee ki khabar badal sakti hai; ye video December 2026 tak ki jaankari par hai.
+Kisi company, bank ya sarkar se koi rishta nahi. Ye jaankari ke liye hai, paise ki salah nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#upi #phonepe #paytm #money #paisa #aisakyun #hinglish #explained
+
+**Pinned comment:** Agar har UPI par ₹1 lage, toh kya aap cash par wapas jaoge? 👇 Haan ya na, aur kyun?
+
+**Thumbnail:** `out/upi-long-thumb.png`. **Subtitles:** upload `out/upi-long.srt` as Hinglish (choose Hindi (Latin) if YouTube offers it, otherwise Hindi).
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
