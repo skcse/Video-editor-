@@ -1,6 +1,6 @@
 # UPI free hai... toh kamaata kaun hai?
 
-Long video, wide screen, about 6 minutes. Draft for the channel owner to read; nothing is made yet.
+Long video, wide screen, about 5 minutes with pauses. Draft for the channel owner to read; nothing is made yet.
 
 ## 1. Shuruaat
 Aapne dukaan par ₹800 ka UPI kiya.
