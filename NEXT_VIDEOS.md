@@ -69,3 +69,21 @@ Already made (28 December 2026): Natwarlal, Zimbabwe note, Bitcoin pizza. The re
 
 ## To save making time
 Reuse objects (coins, notes, gavel, padlock, ledger, lens, lamp) and keep the film-like opening to one or two short shots.
+
+# Ideas for long videos (6 to 8 minutes, wide screen)
+
+Not started. Facts are from search summaries read on 29 December 2026; check them again before writing.
+
+**In the news**
+- **UPI: "UPI free hai... toh kamaata kaun hai?"** A 0.4% fee for shops on payments above Rs 2,000 (at most Rs 300) was planned for 15 October 2026 and put on hold; on 22 December the government gave no new date. The customer would not pay it, and person-to-person stays free. https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html , https://www.medianama.com/2026/12/223-npci-defers-upi-mdr-implementation-deferred/
+- **Phones: "Phone achanak mehnge kyun ho gaye?"** Phone prices in India rose 16.6% from October 2025 to October 2026 (market report). AI data centres are taking the memory chips. https://yourstory.com/2026/11/memory-crunch-pushes-up-phone-laptop-prices-earbuds-appliances-cheaper-report
+- **Gold: "Sona gira kyun?"** From about Rs 1.81 lakh to Rs 1.18 lakh per 10 g in 2026 (Business Today, 11 December); other sites give a slightly different peak. "Gold rate today" was Google India's top trending search of 2026. No advice on buying or selling. https://www.businesstoday.in/personal-finance/investment/story/gold-through-2026-from-rs-1-81-lakh-to-rs-1-18-lakh-the-year-gold-lost-its-shine-for-indian-investors-572582-2026-12-11
+- **Online fraud: "Fraud hua, toh kya bank paisa lautayega?"** RBI rules from 1 January 2027: 85% of the loss, at most Rs 25,000, for losses up to Rs 50,000, once in a lifetime, if reported to the bank and 1930 within 5 days. Read the RBI text first; sites disagree on shared OTPs. https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms
+- **Delimitation:** widely searched, but political. Only with great care, both sides shown.
+
+**Always interesting (facts not checked yet)**
+- "1991: India ne apna sona girvi kyun rakha?"
+- "Sarkar aur note kyun nahi chhaap deti?" (goes with the Zimbabwe short)
+- "AI sochta kaise hai?"
+- "10 minute delivery: company kamaati kahan se hai?"
+- "Bank aapke paise ka karta kya hai?" (goes with the EMI short)
