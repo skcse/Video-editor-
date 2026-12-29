@@ -1,7 +1,8 @@
 # Ye payment nakli hai. Pakad sakte ho?
 
 Ye payment nakli hai! Pakad sakte ho?
-Screen dhyan se dekho. Teen... do... ek!
+Screen dhyan se dekho.
+(3, 2, 1 ticks on the screen, without a voice)
 Tareekh dekho: 31 June! June mein 31 hota hi nahi!
 Par asli thag, ye galti nahi karta. Uske paas nakli app hota hai!
 Dukaan ka naam, sahi rakam, hara tick. Sab perfect!

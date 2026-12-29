@@ -1,7 +1,7 @@
 """Moves words that the checker marked too early (inside, or just before, a real silence) to the moment their sound begins.
 python3 snap.py    (after align_long.py, before patch.py and boxvoice.py)"""
 import json, re, subprocess, numpy as np, script
-SKIP = {(21, 0), (31, 0)}                        # said too softly by the voice; recorded again, see patch.py
+SKIP = set()
 d = json.load(open("audio/words.json")); w = d["words"]; x = np.frombuffer(subprocess.run("ffmpeg -v error -i audio/voice.flac -f f32le -ac 1 -ar 16000 -".split(), capture_output=True, check=True).stdout, np.float32)
 e = 20 * np.log10(np.sqrt((x[:len(x) // 160 * 160].reshape(-1, 160) ** 2).mean(1)) + 1e-6); q = e < -46; P = []; i = 0; n = 0
 while i < len(q):

@@ -25,8 +25,10 @@ def bigphone(c, name, t, z=1330, y=1080, rot=0., x=540): ground(c, x, y + z * .4
 def hook(c, t):
     """everything is readable from the very first picture"""
     w = "party"; shop(c, t); g = inout(t, CUT(2) - .5, .6); bigphone(c, "fake", t, 1290 + 26 * t, 1030, -2); k = 1 + .10 * math.exp(-max(0, t - A(1, "नक़ली")) * 7) * (t > A(1, "नक़ली")); c.save(); c.translate(540, 330); c.scale(k, k); c.translate(-540, -330); big(c, w, t, [("Ye payment", -2)], 540, 205, 128); big(c, w, t, [("NAKLI HAI!", -2)], 540, 400, 226, lit=True, maxw=980); c.restore(); q = 1 + .10 * math.exp(-max(0, t - A(1, "पकड़")) * 7) * (t > A(1, "पकड़")); chip(c, 540, 1500, "Pakad sakte ho?", q, "#ffe04a", "#2a0a30", 76)
+TICKS = [Z(2) + .14 + i * .80 for i in range(3)]
 def count(c, t):
-    w = "party"; shop(c, t); u = inout(t, CUT(2), .5); bigphone(c, "fake", t, mix(1360, 1500, u), 1060, 0); scan(c, t, 500, 1560); K = [A(2, "तीन"), A(2, "दो"), A(2, "एक")]; big(c, w, t, [("Dhyan se", A(2)), ("DEKHO!", A(2, "देखो"))], 440, 270, 130, lit=True, maxw=720)
+    K = TICKS
+    w = "party"; shop(c, t); u = inout(t, CUT(2), .5); bigphone(c, "fake", t, mix(1360, 1500, u), 1060, 0); scan(c, t, 500, 1560); big(c, w, t, [("Dhyan se", A(2)), ("DEKHO!", A(2, "देखो"))], 440, 270, 130, lit=True, maxw=720)
     for i, q in enumerate(K):
         e = K[i + 1] if i < 2 else CUT(3)
         if q - .05 <= t < e - .05: s = spring(t, q - .05, 2.2, .5); v = clamp((t - q) / (e - q)); c.drawCircle(930, 270, 112 * s, P(AntiAlias=True, Color4f=C("#ffe04a"))); c.drawArc(skia.Rect.MakeXYWH(930 - 126, 270 - 126, 252, 252), -90, 360 * (1 - v), False, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=16, StrokeCap=P.kRound_Cap, Color4f=C("#ff4a3a"))); txt(c, str(3 - i), 930, 270, 170, "#2a0a30", 1, s)
