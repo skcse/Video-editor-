@@ -49,7 +49,7 @@ h = W(3, 0) + .03; add(buzz(), h - .02, .12); add(boom(1.2), h, .42); add(thud()
 add(paper(.4), CUT(4) + .02, .10); add(pop(520), W(4, 7) + .32, .18); [add(coin(1900 + 90 * (i % 5)), W(4, 8) + .42 + i * .13, .055, -.4 + i * .08) for i in range(5)]
 [add(coin(2100 + 110 * (i % 4)), W(4, 18) + .42 + i * .11, .05, rng.uniform(-.4, .4)) for i in range(7)]
 h = W(5, 1); add(thud(), h + .02, .34); add(printer(.42), W(5, 2) - .06, .07); add(beep(990), W(5, 5) - .10, .05); add(printer(.40), W(5, 11) + .30, .07)
-h = W(6, 3); add(paper(.35), CUT(6) + .02, .10); add(kaching(), h + .42, .10); add(thud(), h + .10, .30)
+h = W(6, 3); add(paper(.35), CUT(6) + .02, .10); z = W(6, 1) + .42; [add(tock(620 + 34 * i), z + (h - .62 - z) * i / 9, .10) for i in range(10)]; add(kaching(), h + .42, .10); add(thud(), h + .10, .30)
 h = W(6, 12) - .05; add(creak(.35), h - .38, .06); add(tock(230), h, .30); add(boom(1.0), h + .42, .42); add(thud(), h + .42, .34); add(ring(.18), h + .10, .03)
 add(ting(880, 1.2), W(7, 2) + .34, .06); add(pop(560), W(7, 11) + .34, .18); add(whoosh(.5, 300, 3000), W(7, 12) + .32, .11)
 add(paper(.45), CUT(8) + .02, .10); [add(chalk(.22), x, .035) for x in (W(8, 11) + .16, W(8, 12) - .26)]
