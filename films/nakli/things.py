@@ -4,11 +4,7 @@ HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.ins
 def load(n, f): s = importlib.util.spec_from_file_location(n, ROOT / f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 U = load("thingsU", "upi-long/things.py"); U.HERE = HERE
 from models import *
-def thief(p=None):
-    """a hat, dark glasses and a moustache, and nobody inside"""
-    N = load("thingsN", "natwarlal/things.py"); r = empty(p); h = bowler(r, 1.0); h.location = (0, 0, .62); h.rotation_euler = (rad(8), rad(-7), 0); s = N.specs(r) if hasattr(N, "specs") else None
-    if isinstance(s, tuple): s = s[0]
-    return r
+def samaan(p=None): G = load("thingsD", "delivery-long/things.py"); w0 = G.words; G.words = lambda q, s, loc, size, m, *a, **k: w0(q, "SAAMAAN" if s == "₹390" else s, loc, size * (.62 if s == "₹390" else 1), m, *a, **k); return G.grocerybag(p)
 if __name__ == "__main__":
     ph = lambda s, x=-1.1: J((x, -9, .4), (0, 0, 0), 2.5, still(lambda: U.phone(s, None, .62)), res=1700)
-    main(dict(fake=ph("fake"), perfect=ph("perfect"), bank0=ph("bank0", 1.1), bank1=ph("bank1", 1.1)))
+    main(dict(samaan=J((-2.0, -9, 2.4), (0, 0, 1.45), 3.9, still(samaan), res=1200), fake=ph("fake"), perfect=ph("perfect"), bank0=ph("bank0", 1.1), bank1=ph("bank1", 1.1)))

@@ -137,6 +137,23 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aapne kabhi no-cost EMI li hai? Fee kitni lagi thi? 👇
 
+### 10. nakli-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Ye payment nakli hai! Pakad sakte ho? 🤔 #shorts
+
+**Description:**
+3 second mein galti pakdo! Is payment screen mein DO galtiyan hain. Ek video mein batayi hai, doosri aap comment mein batao.
+Kaam ki baat: customer ki screen par bharosa mat karo. Paisa aapke apne bank app, SMS ya sound box par aaye, tabhi saamaan do.
+Thagi ho jaaye toh turant 1930 par call karo, ya cybercrime.gov.in par likho.
+Dhyan dein: ye screen humne khud banayi hai, kisi asli app ki nahi. Delhi wala maamla police ke bayan par hai (The Tribune).
+Awaaz aur animation: AI aur code ki madad se.
+
+#upi #fakepayment #scamalert #paisa #aisakyun #hinglish
+
+**Pinned comment:** Doosri galti mili? 👀 Hint: rakam ko dhyan se padho 👇
+
+(The answer, for your replies: ₹2,000 in numbers, but "Two Hundred Only" in words.)
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
