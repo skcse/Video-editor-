@@ -72,5 +72,5 @@ def wallet(p=None):
 
 if __name__ == "__main__":
     main(dict(
-        phone=J((-1.6, -9, .6), (0, 0, 0), 2.5, still(phone), res=1100), rupee=J((0, -9, .5), (0, 0, 0), 2.35, spin, 24, res=640), safe=J((-2.6, -9, 2.6), (.62, -.35, 1.2), 5.3, still(safe), res=1200), shop=J((-2.4, -10, 2.2), (0, 0, 1.72), 5.4, still(shop), res=1200), pos=J((-1.8, -9, 1.6), (0, 0, -.05), 3.7, still(pos), res=1000),
+        phone=J((-1.6, -9, .6), (0, 0, 0), 2.5, still(phone), res=1500), rupee=J((0, -9, .5), (0, 0, 0), 2.35, spin, 24, res=640), safe=J((-2.6, -9, 2.6), (.62, -.35, 1.2), 5.3, still(safe), res=1200), shop=J((-2.4, -10, 2.2), (0, 0, 1.72), 5.4, still(shop), res=1200), pos=J((-1.8, -9, 1.6), (0, 0, -.05), 3.7, still(pos), res=1500),
         signno=J((-.8, -9, .4), (0, 0, 0), 2.9, still(sign("NO-", 2.35)), res=900), signcost=J((-.8, -9, .4), (0, 0, 0), 3.5, still(sign("COST", 3.05)), res=1000), wallet=J((-1.4, -9, 2.0), (0, 0, .28), 3.6, still(wallet), res=1000)), (), ("rupee",))

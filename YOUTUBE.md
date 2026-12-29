@@ -120,6 +120,21 @@ Machine aur jagah humne khud banayi hain, asli lift ki naap nahi. Awaaz aur anim
 
 **Pinned comment:** Aap kabhi lift mein phase ho? Kya kiya tha? 👇
 
+### 9. emi-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** No-cost EMI ka sach! Bank kamaata kahan se hai? 💳 #shorts
+
+**Description:**
+₹12,000 ka phone, 6 mahine, ₹2,000 har mahina. Byaaj zero? Dekho paisa asal mein kahan jaata hai.
+Hisaab (sirf misaal): 16% saalana byaaj aur ₹199 processing fee. Byaaj lagbhag ₹541, jo dukaan ya company ki chhoot se barabar ho jaata hai. Aap dete ho: byaaj par GST ₹97, fee ₹199 aur us par GST ₹36. Kul lagbhag ₹332.
+Dhyan dein: har bank, card aur offer mein byaaj, fee aur chhoot alag hoti hai. Kuch offer mein fee nahi bhi lagti. Khareedne se pehle total zaroor dekhein.
+Kisi asli bank, dukaan ya app ka naam nahi hai. Ye jaankari ke liye hai, paise ki salah nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#nocostemi #emi #money #paisa #aisakyun #hinglish
+
+**Pinned comment:** Aapne kabhi no-cost EMI li hai? Fee kitni lagi thi? 👇
+
 ## New look (trial): plassey-short.mp4
 
 **Title:** 50,000 vs 3,000... aur 3,000 jeet gaye! Plassey ka asli sach #shorts
