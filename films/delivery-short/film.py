@@ -3,11 +3,20 @@ python3 film.py OUT.mp4 [--audio audio/mix.wav] [--jobs 4]      python3 film.py 
 import script, sys, pathlib
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "upi-long"))
 from tall import *
-SH = Shot(HERE / "cinema")
+PLATE = (lambda f: skia.Image.open(str(f)) if f.exists() else None)(HERE / "cinema/00000.png")
+BAG = (515, 1560)                                # where the coins come out, on the picture
+def leak(c, t):
+    """coins that roll out of the bag, towards us, and fall flat"""
+    R = random.Random(5); L_ = []
+    for i in range(44): a, v, t0, sp = R.uniform(-1, 1), R.uniform(.35, 1.), i * .125 - 1.0, R.choice((-1, 1)); L_.append((a, v, t - t0, sp, i))
+    for a, v, k, sp, i in sorted(L_, key=lambda q: q[1]):
+        if k <= 0: continue
+        e = 1 - math.exp(-k * 1.35); y = BAG[1] + 40 + 420 * v * e; x = BAG[0] + a * (150 + 560 * v) * e; z = 92 + 120 * v * e; hop = abs(math.sin(k * 7)) * 46 * math.exp(-k * 2.2); flat = clamp((k - 1.25) / .35); r = math.degrees(a * 620 * v * e / max(30, z * .45)) * 1.0; c.drawOval(skia.Rect.MakeXYWH(x - z * .5, y + z * .30, z, z * .26), P(AntiAlias=True, Color4f=skia.Color4f(.10, .03, .02, .42), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9)))
+        c.save(); c.translate(x, y - hop + z * .28 * flat); c.scale(1, 1 - .62 * flat); obj(c, loop("rupee", 24, k * .9 * (1 - flat) + i * .13 if flat < 1 else 0.), 0, 0, z, rot=r * (1 - flat), sh=0); c.restore()
 def topdark(c, h=980, a=.88): c.drawRect(skia.Rect.MakeXYWH(-60, -60, W + 120, h + 60), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, h)], [skia.Color4f(.05, .02, .05, a).toColor(), skia.Color4f(.05, .02, .05, a * .8).toColor(), 0], [0, .58, 1])))
 def hook(c, t):
     """everything can be read in the very first picture"""
-    w = "party"; SH.draw(c, t * 30, 1.02 + .015 * t, 540, 1200); topdark(c); h = A(1, "सेवेंटी"); k = 1 + .09 * math.exp(-max(0, t - h) * 6) * (t > h); big(c, w, t, [("Aapne DOODH mangaya...", -2)], 540, 145, 100, maxw=960); c.save(); c.translate(540, 420); c.scale(k, k); c.translate(-540, -420); big(c, w, t, [("company ko", -2)], 540, 270, 108); big(c, w, t, [("₹79", -2)], 540, 475, 262, lit=True, col=("#ffe04a", "#ffc02a")); big(c, w, t, [("ka NUKSAAN!", -2)], 540, 690, 160, lit=True); c.restore()
+    w = "party"; c.save(); [shake(c, t, q, 9) for q in (.0, .55, 1.15, 1.8, 2.5)]; k_ = 1.02 + .012 * t; c.translate(540, 1300); c.scale(k_, k_); c.translate(-540, -1300); (c.drawImageRect(PLATE, skia.Rect.MakeWH(W, H), SAMP) if PLATE else back(c, w, t)); leak(c, t); c.restore(); topdark(c); h = A(1, "सेवेंटी"); k = 1 + .09 * math.exp(-max(0, t - h) * 6) * (t > h); big(c, w, t, [("Aapne DOODH mangaya...", -2)], 540, 145, 100, maxw=960); c.save(); c.translate(540, 420); c.scale(k, k); c.translate(-540, -420); big(c, w, t, [("company ko", -2)], 540, 270, 108); big(c, w, t, [("₹79", -2)], 540, 475, 262, lit=True, col=("#ffe04a", "#ffc02a")); big(c, w, t, [("ka NUKSAAN!", -2)], 540, 690, 160, lit=True); c.restore()
 def split(c, t):
     """drawn to scale: 390 = 318 + 72"""
     w = "blue"; back(c, w, t); t0, a, k, h = CUT(2), A(2, "तीन"), A(2, "सामान"), A(2, "बहत्तर"); T_, B = 640, 1640; q = (B - T_) / 390.; g = out(t, a - .15, .5); u = inout(t, k, .6); y1 = B - 72 * q; item(c, "order", 300, 1140, 900, t, t0 - .05, rot=-3); rrect(c, 640, y1 - 318 * q * g - 14 * u, 330, 318 * q * g, 30, "#8a94c0" if u > .5 else "#ffd98a", 1, .33, "#5a628a" if u > .5 else "#e8a83a"); rrect(c, 640, y1 + 14 * u, 330, 72 * q * g, 26, "#7dffb0" if t > h - .05 else "#ffd98a", 1, .33, "#1f9a5a" if t > h - .05 else "#e8a83a")
