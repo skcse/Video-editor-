@@ -50,20 +50,20 @@ def fuel(c, t):
         for i, (n, v) in enumerate((("Delhi", "₹5.0 lakh"), ("Bengaluru", "₹5.5 lakh"))): plate(c, 280 + i * 520, 1590, n, v, spring(t, h + .35 + i * .16, 2, .5), "#fffaf0", "#a8101e", 78, -2 + 4 * i)
         c.restore()
     if g > 0:
-        c.save(); c.clipRect(skia.Rect.MakeXYWH(W * (1 - g), 0, W, H)); back(c, "mint", t); c.restore(); c.save(); c.translate(W * (1 - g), 0); item(c, "charger", 540, 1210, 1080, t, k - .10, sway=.2); c.restore(); big(c, "mint", t, [("GHAR par charge", A(4, "घर"))], 540, 190, 120); (txt(c, f"₹{int(round(90000 * out(t, e - .05, .6) / 1000)):d},000", 540, 370, 220, "#0a6a4a") if t > e - .05 else None); big(c, "mint", t, [("BAS!", A(4, "हज़ार"))], 540, 565, 130, lit=True)
+        c.save(); c.clipRect(skia.Rect.MakeXYWH(W * (1 - g), 0, W, H)); back(c, "mint", t); c.restore(); c.save(); c.translate(W * (1 - g), 0); item(c, "charger", 540, 1210, 1080, t, k - .10, sway=.2); c.restore(); big(c, "mint", t, [("GHAR par charge", A(4, "घर"))], 540, 190, 120); (txt(c, f"₹{int(round(90000 * out(t, e - .05, .6) / 1000)):d},000", 540, 370, 220, "#0a6a4a") if t > e - .05 else None); big(c, "mint", t, [("BAS!", A(4, "हज़ार"))], 540, 590, 130, lit=True)
 def total(c, t):
     """bars start at zero and are drawn to scale"""
     t0, d, b = CUT(5), A(5, "दिल्ली"), A(5, "बेंगलुरु"); w = "night"; city = "Bengaluru" if t >= b - .12 else "Delhi"; q0 = t0 if city == "Delhi" else b - .12; back(c, w, t); B, q = 1660, 52.; p_, e_ = CITY[city]; mk = (d if city == "Delhi" else b); wd = A(5, "एक") if city == "Delhi" else A(5, "डेढ़"); sw = clamp((t - (b - .30)) / .18) if city == "Delhi" else 1 - clamp((t - (b - .12)) / .22); fade = 1 - (sw if city == "Delhi" else sw)
     cols = (("#ffd98a", "#e8a83a", "#5a3204"), ("#ff9a7a", "#d8402c", "#4a0a06"), ("#b8c4e8", "#7a88b8", "#1c2448"))
-    for x, v, nm, col in ((290, p_, "PETROL", ORANGE), (790, e_, "EV", TEAL)):
+    for x, v, nm, col in ((232, p_, "PETROL", ORANGE), (600, e_, "EV", TEAL)):
         y = B
         for i, z in enumerate(v): u = out(t, (q0 + .05 + i * .22) if city == "Delhi" else q0 + i * .08, .35); h = z * q * u; y -= h; rrect(c, x - 165, y, 330, max(0, h - 5), 16, cols[i][0], fade, .18, cols[i][1])
         a_ = fade * clamp((t - (q0 + .55 if city == "Delhi" else q0 + .25)) * 4); y0 = B - v[0] * q; txt(c, "gaadi", x, B - v[0] * q / 2 - 30, 54, cols[0][2], a_, f=5); txt(c, f"₹{v[0]:.1f} lakh", x, B - v[0] * q / 2 + 40, 64, cols[0][2], a_)
         if nm == "PETROL": txt(c, f"petrol {v[1]:.1f}", x, y0 - v[1] * q / 2 - 26, 56, cols[1][2], a_); txt(c, f"+ service {v[2]:.1f}", x, y0 - v[1] * q / 2 + 36, 46, cols[1][2], a_, f=5)
-        else: txt(c, f"charging {v[1]:.1f} + service {v[2]:.1f}", x, y0 - v[1] * q / 2 + 1, 30, cols[1][2], a_)
-        txt(c, nm, x, B + 62, 76, col, fade); s = spring(t, q0 + .75 if city == "Delhi" else q0 + .30, 2, .5); txt(c, f"₹{sum(v):.1f} lakh", x, B - sum(p_) * q - 62, 88, "#ffffff", fade, max(.02, s))
+        else: c.drawLine(x + 168, y0 - v[1] * q / 2, x + 196, y0 - v[1] * q / 2, P(AntiAlias=True, Color4f=C("#ff9a7a", a_), StrokeWidth=5)); left(c, f"charging {v[1]:.1f}", x + 206, y0 - v[1] * q / 2 + 6, 50, "#ffb09a", a_, f=8); left(c, f"+ service {v[2]:.1f}", x + 206, y0 - v[1] * q / 2 + 56, 40, "#e6defc", a_)
+        txt(c, nm, x, B + 62, 76, col, fade); s = spring(t, q0 + .75 if city == "Delhi" else q0 + .30, 2, .5); txt(c, f"₹{sum(v):.1f} lakh", x, B - sum(p_) * q - 58, 76, "#ffffff", fade, max(.02, s))
     P5, E5 = sum(p_), sum(e_); s = spring(t, wd - .08, 1.9, .5)
-    if s > .02: yy = B - P5 * q; c.drawRoundRect(skia.Rect.MakeXYWH(790 - 165, yy, 330, (P5 - E5) * q - 6), 14, 14, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=7, Color4f=C("#7dffb0", min(1, s) * fade), PathEffect=skia.DashPathEffect.Make([22, 14], t * 50))); txt(c, f"₹{P5 - E5:.1f} lakh kam", 790, yy + (P5 - E5) * q / 2 - 2, 46, "#7dffb0", min(1, s) * fade)
+    if s > .02: yy = B - P5 * q; c.drawRoundRect(skia.Rect.MakeXYWH(600 - 165, yy, 330, (P5 - E5) * q - 6), 14, 14, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=7, Color4f=C("#7dffb0", min(1, s) * fade), PathEffect=skia.DashPathEffect.Make([22, 14], t * 50))); txt(c, f"₹{P5 - E5:.1f} lakh kam", 600, yy + (P5 - E5) * q / 2 - 2, 46, "#7dffb0", min(1, s) * fade)
     big(c, w, t, [("Servicing bhi JODO", A(5))], 540, 180, 116, t1=d - .06, maxw=980); big(c, w, t, [("5 saal ka TOTAL", A(5, "जोड़ो") + .1)], 540, 340, 100, t1=d - .06)
     for nm, a_, wd_, s_, t1 in (("DELHI", d, A(5, "एक"), "₹1.4 LAKH", b - .10), ("BENGALURU", b, A(5, "डेढ़"), "₹1.5 LAKH", 1e9)): big(c, w, t, [(nm, a_)], 540, 135, 104, t1=t1); big(c, w, t, [(s_, wd_)], 540, 300, 200, t1=t1, lit=True, col=("#a8ffd0", "#3ae08a")); big(c, w, t, [("EV ne BACHAYE", wd_ + .25)], 540, 445, 86, t1=t1)
     chip(c, 540, 556, "resale, aage ka insurance, loan: alag", spring(t, d + .4, 2, .6), "#2a1c50", "#e6defc", 42)
