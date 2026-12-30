@@ -3,7 +3,7 @@
 The channel owner sent a 50 second script (EV and petrol over 5 years) on 30 December 2026, said it could be changed, and then asked for a real example: the top models of the Tata Punch. This version has their idea and their rule, with that car's numbers.
 
 Punch EV, petrol Punch se, kareeb ₹3 lakh mehengi hai... phir bhi sasti padegi! Kaise?
-Top model ka on-road daam. Delhi mein petrol: ₹11 lakh. EV: ₹13.8 lakh. Bengaluru mein petrol: ₹11.8 lakh. EV: ₹15 lakh!
+Top model, on-road. Delhi mein, petrol ₹11 lakh, EV ₹13.8 lakh. Bengaluru mein, petrol ₹11.8 lakh, aur EV ₹15 lakh!
 Ab chalao, 5 saal. 75,000 kilometre.
 Petrol ka kharcha? ₹5 lakh se upar! Aur ghar par EV charge? Sirf ₹90,000!
 Servicing bhi jodo. Toh EV ne bachaye: Delhi mein, ₹1.4 lakh! Bengaluru mein, ₹1.5 lakh!
