@@ -26,7 +26,7 @@ def house(p=None, lit=1.05):
     [ball(r, (x + R.uniform(-.16, .16), y - .10 + R.uniform(-.06, .06), .30 + R.uniform(0, .16)), .038, gloss(k, .4, .3)) for x, y in ((-1.75, -1.32), (-.95, -1.40), (1.75, -1.40)) for k in ("#ff5a7a", "#ffd24a", "#ff5a7a")]; return r
 def lock(p=None):
     """a heavy lock with LOAN on it"""
-    r = empty(p); b, b2, s = gloss("#b8242c", .22, .9), gloss("#8e151d", .3, .6), metal(STEEL, .18); poly(r, rr(1.62, 1.36, .26), .50, b, .08, rot=UP); poly(r, rr(1.36, 1.10, .18), .56, b2, .05, rot=UP); curve(r, [(-.46, 0, .55), (-.46, 0, .95), (-.46, 0, 1.30), (-.24, 0, 1.58), (.24, 0, 1.58), (.46, 0, 1.30), (.46, 0, .95), (.46, 0, .55)], .125, s); words(r, "LOAN", (0, -.345, .16), .44, gloss("#fff6e2", .25), ex=.02); [ball(r, (x, -.32, z), .05, s) for x in (-.64, .64) for z in (-.48, .48)]; lathe(r, [(0, .05), (.15, .05), (.18, .03), (.20, 0)], s, (0, -.31, -.28), 40, UP); poly(r, rr(.05, .17, .02), .02, mat("#0a0605", .9), .002, (0, -.375, -.28), UP); return r
+    r = empty(p); b, b2, s = gloss("#b8242c", .22, .9), gloss("#8e151d", .3, .6), metal(STEEL, .18); poly(r, rr(1.62, 1.36, .26), .50, b, .08, rot=UP); poly(r, rr(1.36, 1.10, .18), .60, b2, .05, rot=UP); curve(r, [(-.46, 0, .55), (-.46, 0, .95), (-.46, 0, 1.30), (-.24, 0, 1.58), (.24, 0, 1.58), (.46, 0, 1.30), (.46, 0, .95), (.46, 0, .55)], .125, s); words(r, "LOAN", (0, -.358, .16), .44, gloss("#fff6e2", .25), ex=.02); [ball(r, (x, -.32, z), .05, s) for x in (-.64, .64) for z in (-.48, .48)]; lathe(r, [(0, .05), (.15, .05), (.18, .03), (.20, 0)], s, (0, -.31, -.28), 40, UP); poly(r, rr(.05, .17, .02), .02, mat("#0a0605", .9), .002, (0, -.375, -.28), UP); return r
 def link_(k):
     """one chain link: seen from the front, or from its edge"""
     def b():

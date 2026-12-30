@@ -73,7 +73,7 @@ def hook(c, t):
 def terms(c, t):
     w = "teal"; t0, y_, e, r = CUT(2), A(2, "बीस"), A(2, "ई"), A(2, "सत्तर"); back(c, w, t); burst(c, t, "#bff0e6", 540, 1200, a=.10); item(c, "house", 540, 1170, 1080, t, t0 - .05, sway=.5)
     big(c, w, t, [("₹80 LAKH", A(2))], 540, 210, 220, t1=e - .06, lit=True); big(c, w, t, [("ka HOME LOAN", A(2, "का"))], 540, 400, 110, t1=e - .06); big(c, w, t, [("har mahine EMI", e)], 540, 170, 110)
-    if t > r - .3: u = out(t, r - .25, .55); s = f"₹{int(EMI * u):,}"; txt(c, s, 540, 350, 230, "#ffe08a", 1, spring(t, r - .28, 2.1, .6))
+    if t > r - .3: u = out(t, r - .25, .55); s = f"₹{round(EMI * u):,}"; txt(c, s, 540, 350, 230, "#ffe08a", 1, spring(t, r - .28, 2.1, .6))
     plate(c, 270, 1690, "byaaj", "8.5%", spring(t, A(2, "लोन") + .1, 2, .5), rot=-2, z=92); plate(c, 800, 1690, "kitne", "20 SAAL", spring(t, y_ - .04, 2, .5), rot=2, z=92)
 def owed(c, t):
     """two columns from zero, drawn to one scale"""
@@ -105,18 +105,18 @@ def extra(c, t):
             s = spring(t, n - .10 + i * .11, 2.4, .6); xx = X - Wd/2 + Wd * (i + .5) * f
             if s > .02: c.save(); c.translate(xx, 1360); c.scale(s, s); rrect(c, -Wd * f / 2 + 5, -192, Wd * f - 10, 384, 20, "#8fe0b0", 1, .3); txt(c, "EMI", 0, -70, 54, G2, f=5); txt(c, str(i + 1), 0, 45, 150, G2); c.restore()
         txt(c, "har EMI ka LOAN wala hissa", X, 1615, 58, G2, clamp((t - n - .35) * 4), f=5); c.restore()
-    big(c, w, t, [("EXTRA EMI?", A(5, "एक्स्ट्रा"))], 540, 190, 170, t1=p - .05, lit=True); big(c, w, t, [("POORI ki poori", p)], 540, 180, 140, t1=e - .06); big(c, w, t, [("LOAN GHATATI hai", l_)], 540, 370, 118, t1=e - .06, lit=True, maxw=980); big(c, w, t, [("ek hi baar mein", e)], 540, 170, 110); big(c, w, t, [("5 EMI", n)], 540, 350, 240, lit=True); big(c, w, t, [("ka kaam!", A(5, "का"))], 540, 540, 120); chip(c, 540, 1720, "loan ke pehle saal ka hisaab", spring(t, n + .7, 2, .6), "#0c4a34", "#e6fff2", 44)
+    big(c, w, t, [("EXTRA EMI?", A(5, "एक्स्ट्रा"))], 540, 190, 170, t1=p - .05, lit=True); big(c, w, t, [("POORI ki poori", p)], 540, 180, 140, t1=e - .06); big(c, w, t, [("LOAN GHATATI hai", l_)], 540, 370, 118, t1=e - .06, lit=True, maxw=980); big(c, w, t, [("ek hi baar mein", e)], 540, 170, 110); big(c, w, t, [("5 EMI", n)], 540, 385, 236, lit=True); big(c, w, t, [("ka kaam!", A(5, "का"))], 540, 560, 120); chip(c, 540, 1720, "loan ke pehle saal ka hisaab", spring(t, n + .7, 2, .6), "#0c4a34", "#e6fff2", 44)
 def race(c, t):
     """what is still owed, month by month, worked out exactly"""
     t0, m13, k, s, b, l_ = CUT(6), A(6, "तेरह"), A(6, "ख़त्म"), A(6, "सवा"), A(6, "बचत"), A(6, "साढ़े"); w = "night"; back(c, w, t, 540, 1100); X0, X1, Y0, Y1 = 120, 985, 1610, 780; px = lambda m: X0 + (X1 - X0) * m / 240; py = lambda v: Y0 - (Y0 - Y1) * v / P0
     for v in (20, 40, 60, 80): c.drawLine(X0, py(v * 1e5), X1, py(v * 1e5), P(Color4f=C("#ffffff", .10), StrokeWidth=3)); right(c, f"{v}", X0 - 18, py(v * 1e5) + 12, 36, "#b8accc", .9, f=5)
     c.drawLine(X0, Y0, X1, Y0, P(Color4f=C("#ffffff", .55), StrokeWidth=5)); [txt(c, f"{y_}", px(y_ * 12), Y0 + 44, 46, "#d8cef0", f=5) for y_ in (0, 5, 10, 15, 20)]; txt(c, "saal", (px(60) + px(120)) / 2, Y0 + 44, 40, "#b8accc", f=5); left(c, "baaki loan (₹ lakh)", X0 + 8, Y1 - 28, 40, "#b8accc")
-    u = inout(t, m13 - .1, max(1., k - m13 + .35)); hd = 240 * u
-    for q, col, z in ((B12, ORANGE, 12), (B13, TEAL, 16)):
+    u = inout(t, m13 - .1, max(1., k - m13 + .35)); v0 = A(6, "बारह"); u12 = inout(t, v0 - .15, max(.9, m13 - v0 + .30))
+    for q, col, z, hd in ((B12, ORANGE, 12, 240 * u12), (B13, TEAL, 16, 240 * u)):
         p = skia.Path(); p.moveTo(px(0), py(q[0])); n = min(hd, len(q) - 1); [p.lineTo(px(i), py(q[i])) for i in range(1, int(n) + 1)]
         c.drawPath(p, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=z, StrokeCap=P.kRound_Cap, StrokeJoin=P.kRound_Join, Color4f=C(col))); i = int(n)
-        if u > 0: c.drawCircle(px(i), py(q[i]), 18, P(AntiAlias=True, Color4f=C("#ffffff"))); c.drawCircle(px(i), py(q[i]), 12, P(AntiAlias=True, Color4f=C(col)))
-    a_ = clamp((u - .45) * 5); c.save(); c.drawCircle(px(118), Y1 + 58, 13, P(AntiAlias=True, Color4f=C(ORANGE, a_))); left(c, "12 EMI: 20 saal", px(118) + 26, Y1 + 74, 46, "#ffffff", a_, f=8); c.drawCircle(px(12), Y0 - 146, 13, P(AntiAlias=True, Color4f=C(TEAL, a_))); left(c, "13 EMI:", px(12) + 26, Y0 - 130, 46, "#ffffff", a_, f=8); left(c, "16 saal 9 mahine", px(12) + 26, Y0 - 76, 46, "#ffffff", a_, f=8); c.restore()
+        if hd > 0: c.drawCircle(px(i), py(q[i]), 18, P(AntiAlias=True, Color4f=C("#ffffff"))); c.drawCircle(px(i), py(q[i]), 12, P(AntiAlias=True, Color4f=C(col)))
+    a_, a0 = clamp((u - .45) * 5), clamp((u12 - .45) * 5); c.save(); c.drawCircle(px(118), Y1 + 58, 13, P(AntiAlias=True, Color4f=C(ORANGE, a0))); left(c, "12 EMI: 20 saal", px(118) + 26, Y1 + 74, 46, "#ffffff", a0, f=8); c.drawCircle(px(12), Y0 - 146, 13, P(AntiAlias=True, Color4f=C(TEAL, a_))); left(c, "13 EMI:", px(12) + 26, Y0 - 130, 46, "#ffffff", a_, f=8); left(c, "16 saal 9 mahine", px(12) + 26, Y0 - 76, 46, "#ffffff", a_, f=8); c.restore()
     g = out(t, s - .06, .4)
     if g > 0: xa, xb = px(201), px(240); c.drawRect(skia.Rect.MakeXYWH(xa, Y1 + 260, (xb - xa) * g, Y0 - Y1 - 260), P(Color4f=C("#5affc0", .20))); [c.drawLine(x, Y1 + 260, x, Y0, P(Color4f=C("#8affd6", .8 * g), StrokeWidth=4, PathEffect=skia.DashPathEffect.Make([16, 12], 0))) for x in (xa, xb)]; plate(c, 795, Y1 + 190, "pehle khatam", "3 saal 3 mahine", spring(t, s, 2, .5), "#0c5a4a", "#e6fff6", 58)
     if t > k - .1 and t < b: item(c, "key", 890, 1420, 420, t, k - .05, sway=3)

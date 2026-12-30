@@ -3,6 +3,7 @@ blender-python opening.py OUT_DIR [--scale .4]"""
 import sys, pathlib, math
 import things as O
 from things import *
+from models import _new
 def aim(o, q): o.rotation_euler = (Vector(q) - o.location).to_track_quat("-Z", "Y").to_euler()
 def lamp(loc, at_, e, c, size=.5, size2=None): l = bpy.data.lights.new("l", "AREA"); l.energy = e; l.color = c; l.shape = "RECTANGLE"; l.size = size; l.size_y = size2 or size; o = link(bpy.data.objects.new("l", l)); o.location = loc; aim(o, at_); o.visible_camera = False; return o
 def sky():
@@ -13,7 +14,6 @@ def sky():
     E.L.curved if 0 else mesh(None, [(-40, 34, -.5), (40, 34, -.5), (40, 34, 26), (-40, 34, 26)], [(0, 1, 2, 3)], m, False)
 def shot():
     w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.020, .026, .060, 1); sky(); R = random.Random(4); box(None, (0, 8, -.05), (90, 60, .10), gloss("#23262e", .20, .6), .01)
-    [box(None, (0, y, .012), (90, .02, .01), stone("#15171c"), .002) for y in (-4.4, -2.9)]
     for i in range(46): x = R.uniform(-15, 15); y = R.uniform(15, 30); ball(None, (x, y, R.uniform(.3, 1.) * (y * .16)), R.uniform(.05, .10), glow(f"bk{i % 4}", ("#ffb45a", "#ffd9a0", "#ff7a4a", "#9ac4ff")[i % 4], 26.))
     for i in range(22): x = -16 + i * 1.5 + R.uniform(-.3, .3); h = R.uniform(1.6, 4.6); box(None, (x, 27 + R.uniform(-2, 2), h / 2), (1.3, 1.2, h), stone("#1a1420", .9), .02)
     h = O.house(None, 5.2); h.rotation_euler = (0, 0, rad(-13)); h.location = (0, .4, 0)
