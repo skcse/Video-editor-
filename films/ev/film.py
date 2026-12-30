@@ -13,7 +13,7 @@ def pulse(c, t):
     if len(CABLE) < 3: return
     p = skia.Path(); q = [CABLE[0], *CABLE, CABLE[-1]]; p.moveTo(*CABLE[0])
     for i in range(1, len(q) - 2): a, b, d, e = q[i - 1:i + 3]; p.cubicTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, *d)
-    m = skia.PathMeasure(p, False); L_ = m.getLength() * .80
+    m = skia.PathMeasure(p, False); L_ = m.getLength() * .64
     for i in range(7):
         u = ((t * .55 + i / 7) % 1); s = skia.Path(); m.getSegment(max(0, u * L_ - 60), u * L_, s, True); f = min(1, u * 8, (1 - u) * 8)
         for w_, a, col in ((26, .28, "#3affa0"), (9, .95, "#d6ffe9")): c.drawPath(s, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=w_, StrokeCap=P.kRound_Cap, Color4f=C(col, a * f), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8) if w_ > 20 else None))
