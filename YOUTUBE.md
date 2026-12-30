@@ -241,6 +241,26 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Sach batao: pehla dost ya doosra? 👇
 
+### 16. flight-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Flight CANCEL? Sandwich nahi, ₹10,000 maango! ✈️ #shorts
+
+**Description:**
+Flight late ya cancel ho jaaye, toh airline ko kya dena padta hai? DGCA ke niyam, aasaan bhaasha mein.
+DERI: 2.5 ghante tak ki flight 2 ghante late ho, toh khaana free (2.5 se 5 ghante ki flight: 3 ghante late, usse lambi: 4 ghante late). Time par check-in zaroori hai.
+Desh ke andar ki flight 6 ghante se zyada late: poora refund ya doosri flight, aap chunoge.
+Raat 8 se subah 3 baje wali flight 6 ghante se zyada late, ya koi bhi flight 24 ghante se zyada late: hotel free.
+CANCEL: 24 ghante se kam pehle bataya, toh refund ya doosri flight, aur saath mein ₹5,000 (1 ghante tak ki flight), ₹7,500 (1 se 2 ghante) ya ₹10,000 (2 ghante se zyada). Ya aapka base fare + fuel charge, jo kam ho.
+KOHRA, kharab mausam, air traffic control: ye paisa nahi milta, aur khaana ya hotel dena bhi zaroori nahi. Refund ya doosri flight tab bhi milegi.
+Sirf deri ke liye cash nahi milta. Booking mein sahi phone number ya email dena zaroori hai.
+Airline na maane toh AirSewa par shikayat karo (sarkaari portal aur app).
+Niyam: DGCA CAR Section 3, Series M, Part IV. Niyam badal sakte hain, claim karne se pehle ek baar check karein. Ye jaankari hai, legal advice nahi.
+Kisi asli airline ya app ki tasveer nahi hai. Awaaz aur animation: AI aur code ki madad se.
+
+#flight #dgca #airport #fog #aisakyun #hinglish
+
+**Pinned comment:** Aapki flight sabse zyada kitne ghante late hui? ✈️ Aur airline ne kya diya? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
