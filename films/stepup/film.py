@@ -34,7 +34,7 @@ def years(c, t, w, pay, col, col2, when, ghost=False):
         rrect(c, X0 + i * DX, YB - h, DX - 5, h, 8, col, 1, 0, col2) if u > 0 else None
     c.drawLine(60, YB, 1020, YB, P(Color4f=C(BUTTER, .8), StrokeWidth=6)); [txt(c, s, X0 + (i + .5) * DX, YB + 44, 44, WORLD[w]["small"], f=5) for i, s in ((.6, "saal 1"), (9, "10"), (18.4, "saal 20"))]
 def same(c, t):
-    t0, y_, h, d = CUT(2), A(2, "बीस"), A(2, "हर"), A(2, "दस"); w = "blue"; back(c, w, t); e = Z(2) - .1; when = lambda i: y_ - .1 + (e - y_) * i / 20; years(c, t, w, PAY1, "#ff8a5a", ORANGE, when); u = clamp((t - y_ + .1) / max(.1, e - y_)); tree(c, "a", 540, 1370, 1080, .62 * u, t, sway=.8)
+    t0, y_, h, d = CUT(2), A(2, "बीस"), A(2, "हर"), A(2, "दस"); w = "blue"; back(c, w, t); e = Z(2) - .1; when = lambda i: y_ - .1 + (e - y_) * i / 20; years(c, t, w, PAY1, "#ff8a5a", ORANGE, when); u = clamp((t - y_ + .1) / max(.1, e - y_)); tree(c, "a", 540, 1300, 1040, .62 * u, t, sway=.8)
     if t > y_ - .1: x = X0 + (u * 19.4 + .4) * DX; coin(c, x, YB - 10000 * QP - 52, 104, t * 1.4, 0, sh=.3)
     big(c, w, t, [("PEHLA DOST", A(2))], 540, 190, 160, lit=True); big(c, w, t, [("20 saal tak", y_)], 540, 350, 110, t1=d - .06); big(c, w, t, [("WAHI ₹10,000", A(2, "वही"))], 540, 380, 170, lit=True, col=("#ffd2b0", "#ff9a68")) if t >= d - .06 else None
 def steps(c, t):
@@ -44,7 +44,7 @@ def steps(c, t):
     big(c, w, t, [("DOOSRA DOST", A(3))], 540, 190, 150, lit=True); big(c, w, t, [("bas EK CHEEZ badli", b)], 540, 350, 104, t1=h - .06); big(c, w, t, [("SALARY badhi...", A(3, "सैलरी"))], 540, 360, 120, t1=s - .06); big(c, w, t, [("SIP bhi +10%", s)], 540, 380, 160, lit=True, col=("#ffe04a", "#ffc02a")); (txt(c, "har saal", 540, 500, 84, "#dcf6f0", clamp((t - d) * 5), f=5))
 def grow(c, t):
     """both lines from the same sum, month by month"""
-    t0, k, a, b = CUT(4), A(4, "मानो"), A(4, "एक"), A(4, "दो"); w = "night"; back(c, w, t, 540, 1100); x0, x1, y0, y1 = 130, 960, 1560, 760; px = lambda m: x0 + (x1 - x0) * m / 240; py = lambda v: y0 - (y0 - y1) * v / 2e7
+    t0, k, a, b = CUT(4), A(4, "रिटर्न"), A(4, "एक"), A(4, "दो"); w = "night"; back(c, w, t, 540, 1100); x0, x1, y0, y1 = 130, 960, 1560, 760; px = lambda m: x0 + (x1 - x0) * m / 240; py = lambda v: y0 - (y0 - y1) * v / 2e7
     for v, s in ((50, "50 L"), (100, "1 Cr"), (150, "1.5 Cr"), (200, "2 Cr")): c.drawLine(x0, py(v * L), x1 + 40, py(v * L), P(Color4f=C("#ffffff", .10), StrokeWidth=3)); right(c, s, x0 - 14, py(v * L) + 12, 34, "#b8accc", .9, f=5)
     c.drawLine(x0, y0, x1 + 40, y0, P(Color4f=C("#ffffff", .55), StrokeWidth=5)); [txt(c, f"{y_}", px(y_ * 12), y0 + 44, 46, "#d8cef0", f=5) for y_ in (0, 5, 10, 15, 20)]; txt(c, "saal", (px(60) + px(120)) / 2, y0 + 44, 40, "#b8accc", f=5); u1, u2 = inout(t, k - .1, max(.8, a - k + .35)), inout(t, a + .5, max(.8, b - a - .1))
     for q, col, z, u in ((V1, ORANGE, 14, u1), (V2, TEAL, 16, u2)):
@@ -66,7 +66,7 @@ def truth(c, t):
             else: txt(c, "apna: ?", x, B - h1 / 2, 62, "#ffffff", u)
             txt(c, nm, x, B + 60, 84, c1 if x > 500 else "#b83c18", u)
         c.restore()
-    if t > d - .1: w = "cream"; big(c, w, t, [("APNA PAISA bhi", d)], 540, 180, 130); big(c, w, t, [("ZYADA daala", A(5, "ज़्यादा"))], 540, 340, 150, t1=a - .06, lit=True); big(c, w, t, [("₹24 lakh", a)], 270, 370, 118, maxw=460, col=("#d84a20", "#a83410")); strike(c, 270, 338, 440, t, A(5, "नहीं", 2) - .02, 14); big(c, w, t, [("₹69 lakh!", b)], 790, 370, 128, maxw=500, lit=True, col=("#129a84", "#0a6a5a"))
+    if t > d - .1: w = "cream"; big(c, w, t, [("APNA PAISA bhi", d)], 540, 180, 130); big(c, w, t, [("ZYADA daala", A(5, "ज़्यादा"))], 540, 340, 150, t1=a - .06, lit=True); big(c, w, t, [("₹24 lakh", a)], 270, 370, 118, maxw=460, col=("#d84a20", "#a83410")); strike(c, 270, 338, 440, t, A(5, "नहीं", 2) - .02, 14); big(c, w, t, [("₹69 lakh!", b)], 775, 370, 124, maxw=470, lit=True, col=("#129a84", "#0a6a5a"))
 def last(c, t):
     """the monthly SIP at one scale, then the camera pulls back and shows the salary behind it"""
     t0, k, p, s, z = CUT(6), A(6, "इकसठ"), A(6, "पर"), A(6, "सैलरी"), A(6, "उतनी"); w = "mint"; back(c, w, t); v = inout(t, p + .02, .75); B, S2 = 1640, SALARY * 1.1 ** 19; q = math.exp(mix(math.log(800 / PAY2[-1]), math.log(860 / S2), v)); u = out(t, t0 + .05, .5); INK = "#0a3428"
@@ -79,8 +79,8 @@ def ask(c, t):
     t0, k, p, d = CUT(7), A(7, "आप"), A(7, "पहला"), A(7, "दूसरा"); w = "party"; g = out(t, d - .20, .40); back(c, w, t, 540, 900)
     if g > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(0, H - 830 * g, W, 830)); back(c, "teal", t, 540, 1500); c.restore(); c.drawLine(0, H - 830 * g, W, H - 830 * g, P(Color4f=C(BUTTER, .8), StrokeWidth=8))
     s1 = spring(t, t0 - .02, 1.9, .55); tree(c, "a", mix(300, 270, g), mix(1560, 1040, g), mix(900, 640, g) * max(.02, s1), 1, t, .8)
-    if g < 1: c.save(); c.translate(500 * g, 0); tree(c, "b", 760, 1560, 900 * max(.02, spring(t, t0 + .08, 1.9, .55)), 1, t, .8); c.restore()
-    if g > 0: tree(c, "b", 790, 1870 + 300 * (1 - g), 860, 1, t, .8); big(c, "teal", t, [("DOOSRA", d)], 300, 1420, 130, maxw=520, lit=True); big(c, "teal", t, [("har saal +10%", d + .15)], 300, 1550, 74, maxw=520)
+    if g < 1: c.save(); c.translate(500 * g, 0); tree(c, "b", 745, 1560, 870 * max(.02, spring(t, t0 + .08, 1.9, .55)), 1, t, .8); c.restore()
+    if g > 0: tree(c, "b", 780, 1860 + 300 * (1 - g), 810, 1, t, .8); big(c, "teal", t, [("DOOSRA", d)], 300, 1420, 130, maxw=520, lit=True); big(c, "teal", t, [("har saal +10%", d + .15)], 300, 1550, 74, maxw=520)
     if t > p - .05: big(c, w, t, [("PEHLA", p)], mix(300, 740, g), mix(1740, 800, g), 130, maxw=520, lit=True); big(c, w, t, [("wahi ₹10,000", p + .15)], mix(300, 740, g), mix(1850, 920, g), 74, maxw=520)
     e = Z(7) + .12; big(c, w, t, [("SACH batao!", A(7, "सच"))], 540, 260, 190, t1=k - .06, lit=True); big(c, w, t, [("Aap KAUN se", k)], 540, 190, 140, t1=e); big(c, w, t, [("DOST ho?", A(7, "दोस्त"))], 540, 370, 170, t1=e, lit=True); big(c, w, t, [("COMMENT karo!", e + .04)], 540, 280, 150, lit=True, maxw=980)
     if g > .5: q = spring(t, d - .02, 2.2, .5); c.drawCircle(540, H - 830, 74 * q, P(AntiAlias=True, Color4f=C(BUTTER))); txt(c, "YA", 540, H - 830, 78, PLUM, 1, q)
