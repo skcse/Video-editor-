@@ -207,6 +207,40 @@ Awaaz aur animation: AI aur code ki madad se.
 
 (On upload day: look at both prices once more on CarDekho, for both cities.)
 
+### 14. homeloan-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Saal mein 1 EMI extra... ₹16 LAKH bach gaye?! 🏠 #shorts
+
+**Description:**
+₹80 lakh ka home loan, 8.5% byaaj, 20 saal. Saal mein 12 ki jagah 13 EMI do, toh kya hota hai? Poora hisaab.
+EMI: ₹69,426. Pehli EMI mein ₹56,667 byaaj aur sirf ₹12,759 loan ghatata hai.
+12 EMI: 20 saal, byaaj ₹86.6 lakh. 13 EMI: 16 saal 9 mahine, byaaj ₹70.2 lakh. Bachat: ₹16.5 lakh, 3 saal 3 mahine pehle khatam.
+Maana hai: byaaj 20 saal tak 8.5% hi rahe, aur extra EMI har saal ke end mein do. "5 EMI ka kaam" loan ke pehle saal ka hisaab hai, baad mein ye kam hota jaata hai.
+Extra paise dete waqt bank ko likhkar do: EMI wahi rakho, saal kam karo.
+Floating rate home loan par jaldi bharne ki penalty nahi lagti (RBI ka niyam). Fixed rate par lag sakti hai, bank se pooch lo.
+Pehle emergency ke paise alag rakho. Ye sirf hisaab hai, financial advice nahi.
+Awaaz aur animation: AI aur code ki madad se.
+
+#homeloan #emi #loan #paisa #aisakyun #hinglish
+
+**Pinned comment:** Agla bonus: naya phone 📱 ya ek extra EMI 🏠? Ek chuno 👇
+
+### 15. stepup-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Same ₹10,000 ki SIP... ek ko ₹1 CRORE, doosre ko ₹2 CRORE?! 🌳 #shorts
+
+**Description:**
+Do dost, dono ne ₹10,000 mahine ki SIP shuru ki. 20 saal baad ek ke paas kareeb ₹1 crore, doosre ke paas kareeb ₹2 crore. Fark sirf ek cheez ka: har saal SIP 10% badhana.
+Pehla: har mahine wahi ₹10,000. Apna paisa ₹24 lakh, 20 saal baad ₹99.9 lakh.
+Doosra: har saal +10%. Apna paisa ₹68.7 lakh, 20 saal baad ₹1.99 crore. Aakhri saal ki SIP: ₹61,159 mahina.
+Maana hai: 12% saalana return. Ye sirf misaal hai, guarantee nahi. Asli return kam ya zyada ho sakta hai, aur 20 saal baad mehengai ki wajah se ₹2 crore ki keemat aaj jitni nahi hogi.
+Mutual fund mein bazaar ka risk hota hai. Ye padhai ke liye hai, investment advice nahi. Koi fund ya app promote nahi kiya.
+Awaaz aur animation: AI aur code ki madad se.
+
+#sip #stepupsip #compounding #paisa #aisakyun #hinglish
+
+**Pinned comment:** Sach batao: pehla dost ya doosra? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
