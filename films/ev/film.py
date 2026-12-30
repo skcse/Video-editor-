@@ -20,13 +20,14 @@ def pulse(c, t):
 def hook(c, t):
     """everything can be read in the very first picture"""
     w = "party"; k_ = 1.02 + .010 * t; c.save(); c.translate(540, 1250); c.scale(k_, k_); c.translate(-540, -1250); (c.drawImageRect(PLATE, skia.Rect.MakeWH(W, H), SAMP) if PLATE else back(c, "slate", t)); pulse(c, t); c.restore(); topdark(c); h, e = A(1, "तीन"), A(1, "सस्ती"); k1 = 1 + .08 * math.exp(-max(0, t - h) * 6) * (t > h); k2 = 1 + .10 * math.exp(-max(0, t - e) * 6) * (t > e)
-    big(c, w, t, [("PUNCH EV", -2)], 540, 170, 150, col=("#8affd6", "#2ae0b0")); c.save(); c.translate(540, 330); c.scale(k1, k1); c.translate(-540, -330); big(c, w, t, [("₹3 LAKH mehengi...", -2)], 540, 330, 124, maxw=980); c.restore(); c.save(); c.translate(540, 540); c.scale(k2, k2); c.translate(-540, -540); big(c, w, t, [("phir bhi", -2)], 540, 470, 110); big(c, w, t, [("SASTI?!", -2)], 540, 640, 260, lit=True, col=("#ffe04a", "#ffc02a")); c.restore()
+    big(c, w, t, [("PUNCH EV", -2)], 540, 150, 148, col=("#8affd6", "#2ae0b0")); c.save(); c.translate(540, 300); c.scale(k1, k1); c.translate(-540, -300); big(c, w, t, [("₹3 LAKH mehengi...", -2)], 540, 300, 122, maxw=980); c.restore(); c.save(); c.translate(540, 540); c.scale(k2, k2); c.translate(-540, -540); big(c, w, t, [("phir bhi", -2)], 540, 432, 100); big(c, w, t, [("SASTI?!", -2)], 540, 640, 250, lit=True, col=("#ffe04a", "#ffc02a")); c.restore()
 def price(c, t):
     """two cities, one above the other"""
     t0, d, b = CUT(2), A(2, "दिल्ली"), A(2, "बेंगलुरु"); g = out(t, b - .16, .42); back(c, "blue", t, 540, 700)
     if g > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(0, H - 860 * g, W, 860)); back(c, "teal", t, 540, 1500); c.restore(); c.drawLine(0, H - 860 * g, W, H - 860 * g, P(Color4f=C(BUTTER, .8), StrokeWidth=8))
     big(c, "party", t, [("TOP MODEL", A(2))], 540, 130, 116, lit=True); sml(c, "party", t, [("on-road daam", A(2, "ऑन"))], 540, 232, 68)
     for y0, name, q, w1, w2, ink in ((300, "DELHI", d, A(2, "ग्यारह"), A(2, "तेरह"), "#dce9f8"), (1080, "BENGALURU", b, A(2, "ग्यारह", 2), A(2, "पंद्रह"), "#dcf6f0")):
+        if name == "DELHI": y0 += 300 * (1 - g)
         big(c, "party", t, [(name, q)], 540, y0 + 78, 104); p_, e_ = CITY["Delhi" if name == "DELHI" else "Bengaluru"]
         for x, o, ww, v, lab, col in ((275, "petrol", w1, p_[0], "petrol", ORANGE), (805, "ev", w2, e_[0], "EV", TEAL)):
             if t > ww - .40: item(c, o, x, y0 + 300, 500, t, ww - .38, sway=.5); s = spring(t, ww - .04, 2, .5); plate(c, x, y0 + 545, lab, f"₹{v:.1f} lakh".replace(".0 ", " "), s, "#fffaf0", "#a83a08" if o == "petrol" else "#066a58", 82, -2 if o == "petrol" else 2)
@@ -34,10 +35,10 @@ def road(c, t, v=1.):
     c.drawRect(skia.Rect.MakeWH(W, H), P(Shader=skia.GradientShader.MakeLinear([(0, 0), (0, 1420)], [C("#1a3a78").toColor(), C("#4a78c0").toColor(), C("#ffc98a").toColor()], [0, .55, 1]))); R = random.Random(8); c.drawCircle(760, 1120, 150, P(AntiAlias=True, Color4f=C("#ffe9b0")))
     for k, col, sp, h0, h1, wd in ((0, "#6a86b8", 60, 150, 380, 120), (1, "#3f5a90", 150, 90, 260, 150)):
         n = 26; T_ = n * wd; off = (t * sp * v) % T_
-        for i in range(n): x = (i * wd - off) % T_ - 200; h = R.uniform(h0, h1); rrect(c, x, 1390 - h, wd - 8, h + 20, 8, col, 1, 0); [c.drawRect(skia.Rect.MakeXYWH(x + 18 + a * 34, 1390 - h + 22 + b * 44, 16, 22), P(Color4f=C("#ffe6a0", .55 if (i * 7 + a * 3 + b) % 3 else .12))) for a in range(int((wd - 30) / 34)) for b in range(int(h / 46))]
-    c.drawRect(skia.Rect.MakeXYWH(0, 1390, W, H - 1390), P(Color4f=C("#2c313c"))); c.drawRect(skia.Rect.MakeXYWH(0, 1390, W, 16), P(Color4f=C("#d8d2c4"))); [rrect(c, (i * 330 - t * 1500 * v) % 1650 - 280, 1712, 190, 20, 8, "#fff2c0", .9, 0) for i in range(5)]
+        for i in range(n): x = (i * wd + off) % T_ - 300; h = R.uniform(h0, h1); rrect(c, x, 1390 - h, wd - 8, h + 20, 8, col, 1, 0); [c.drawRect(skia.Rect.MakeXYWH(x + 18 + a * 34, 1390 - h + 22 + b * 44, 16, 22), P(Color4f=C("#ffe6a0", .55 if (i * 7 + a * 3 + b) % 3 else .12))) for a in range(int((wd - 30) / 34)) for b in range(int(h / 46))]
+    c.drawRect(skia.Rect.MakeXYWH(0, 1390, W, H - 1390), P(Color4f=C("#2c313c"))); c.drawRect(skia.Rect.MakeXYWH(0, 1390, W, 16), P(Color4f=C("#d8d2c4"))); [rrect(c, (i * 330 + t * 1500 * v) % 1650 - 280, 1712, 190, 20, 8, "#fff2c0", .9, 0) for i in range(5)]
 def drive(c, t):
-    t0, a, b = CUT(3), A(3, "पाँच"), A(3, "पचहत्तर"); w = "party"; road(c, t); v = 75000 * inout(t, b - .25, max(.9, Z(3) - b + .1)); y = 1430 + 3 * math.sin(t * 23); ground(c, 540, 1590, 900, .5); n = int(t * 34) % 8; obj(c, f"evside/{n:03d}", 540 + 14 * math.sin(t * 1.6), y, 960, sh=.0); big(c, w, t, [("Ab CHALAO,", A(3))], 540, 190, 130); big(c, w, t, [("5 SAAL", a)], 540, 370, 210, lit=True); u = spring(t, b - .28, 1.9, .55)
+    t0, a, b = CUT(3), A(3, "पाँच"), A(3, "पचहत्तर"); w = "party"; road(c, t); v = 75000 * inout(t, b - .25, max(.9, Z(3) - b + .1)); y = 1430 + 3 * math.sin(t * 23); n = int(t * 34) % 8; px = 690 + 40 * math.sin(t * .9); ground(c, px, 1432, 620, .45); obj(c, f"petrolside/{(n + 3) % 8:03d}", px, 1320 + 2 * math.sin(t * 27), 680, sh=.0); ex = 470 + 30 * math.sin(t * 1.3 + 1); ground(c, ex, 1655, 860, .5); obj(c, f"evside/{n:03d}", ex, y + 70, 940, sh=.0); big(c, w, t, [("Ab CHALAO,", A(3))], 540, 190, 130); big(c, w, t, [("5 SAAL", a)], 540, 370, 210, lit=True); u = spring(t, b - .28, 1.9, .55)
     if u > .02:
         c.save(); c.translate(540, 660); c.scale(u, u); rrect(c, -440, -130, 880, 260, 50, "#10141c", 1, .4, "#05070b"); s = f"{int(v):05d}"
         for i, q in enumerate(s): rrect(c, -400 + i * 124, -95, 112, 190, 18, "#262c38", 1, 0); txt(c, q, -344 + i * 124, 0, 150, "#ffffff")
@@ -49,20 +50,23 @@ def fuel(c, t):
         for i, (n, v) in enumerate((("Delhi", "₹5.0 lakh"), ("Bengaluru", "₹5.5 lakh"))): plate(c, 280 + i * 520, 1590, n, v, spring(t, h + .35 + i * .16, 2, .5), "#fffaf0", "#a8101e", 78, -2 + 4 * i)
         c.restore()
     if g > 0:
-        c.save(); c.clipRect(skia.Rect.MakeXYWH(W * (1 - g), 0, W, H)); back(c, "mint", t); c.restore(); c.save(); c.translate(W * (1 - g), 0); item(c, "charger", 540, 1210, 1080, t, k - .10, sway=.2); c.restore(); big(c, "mint", t, [("GHAR par charge", A(4, "घर"))], 540, 190, 120); (txt(c, f"₹{int(round(90000 * out(t, e - .05, .6) / 1000)):d},000", 540, 380, 250, "#0a6a4a") if t > e - .05 else None); big(c, "mint", t, [("BAS!", A(4, "हज़ार"))], 540, 580, 130, lit=True)
+        c.save(); c.clipRect(skia.Rect.MakeXYWH(W * (1 - g), 0, W, H)); back(c, "mint", t); c.restore(); c.save(); c.translate(W * (1 - g), 0); item(c, "charger", 540, 1210, 1080, t, k - .10, sway=.2); c.restore(); big(c, "mint", t, [("GHAR par charge", A(4, "घर"))], 540, 190, 120); (txt(c, f"₹{int(round(90000 * out(t, e - .05, .6) / 1000)):d},000", 540, 370, 220, "#0a6a4a") if t > e - .05 else None); big(c, "mint", t, [("BAS!", A(4, "हज़ार"))], 540, 565, 130, lit=True)
 def total(c, t):
     """bars start at zero and are drawn to scale"""
     t0, d, b = CUT(5), A(5, "दिल्ली"), A(5, "बेंगलुरु"); w = "night"; city = "Bengaluru" if t >= b - .12 else "Delhi"; q0 = t0 if city == "Delhi" else b - .12; back(c, w, t); B, q = 1660, 52.; p_, e_ = CITY[city]; mk = (d if city == "Delhi" else b); wd = A(5, "एक") if city == "Delhi" else A(5, "डेढ़"); sw = clamp((t - (b - .30)) / .18) if city == "Delhi" else 1 - clamp((t - (b - .12)) / .22); fade = 1 - (sw if city == "Delhi" else sw)
-    cols = (("#ffd98a", "#e8a83a", "#5a3204"), ("#ff9a7a", "#d8402c", "#4a0a06"), ("#b8c4e8", "#7a88b8", "#1c2448")); names = ("gaadi", "petrol", "service")
+    cols = (("#ffd98a", "#e8a83a", "#5a3204"), ("#ff9a7a", "#d8402c", "#4a0a06"), ("#b8c4e8", "#7a88b8", "#1c2448"))
     for x, v, nm, col in ((290, p_, "PETROL", ORANGE), (790, e_, "EV", TEAL)):
         y = B
-        for i, z in enumerate(v): u = out(t, (q0 + .05 + i * .22) if city == "Delhi" else q0 + i * .08, .35); h = z * q * u; y -= h; rrect(c, x - 165, y, 330, max(0, h - 5), 16, cols[i][0], fade, .18, cols[i][1]); (txt(c, f"{names[i] if not (i == 1 and nm == 'EV') else 'charging'} ₹{z:.1f}L", x, y + h / 2, 50 if z > .6 else 30, cols[i][2], fade * clamp((u - .6) * 3), f=5) if z * q > 17 else None)
-        txt(c, nm, x, B + 62, 76, col, fade); s = spring(t, q0 + .75 if city == "Delhi" else q0 + .30, 2, .5); txt(c, f"₹{sum(v):.1f} lakh", x, y - 62, 88, "#ffffff", fade, max(.02, s))
+        for i, z in enumerate(v): u = out(t, (q0 + .05 + i * .22) if city == "Delhi" else q0 + i * .08, .35); h = z * q * u; y -= h; rrect(c, x - 165, y, 330, max(0, h - 5), 16, cols[i][0], fade, .18, cols[i][1])
+        a_ = fade * clamp((t - (q0 + .55 if city == "Delhi" else q0 + .25)) * 4); y0 = B - v[0] * q; txt(c, "gaadi", x, B - v[0] * q / 2 - 30, 54, cols[0][2], a_, f=5); txt(c, f"₹{v[0]:.1f} lakh", x, B - v[0] * q / 2 + 40, 64, cols[0][2], a_)
+        if nm == "PETROL": txt(c, f"petrol {v[1]:.1f}", x, y0 - v[1] * q / 2 - 26, 56, cols[1][2], a_); txt(c, f"+ service {v[2]:.1f}", x, y0 - v[1] * q / 2 + 36, 46, cols[1][2], a_, f=5)
+        else: txt(c, f"charging {v[1]:.1f} + service {v[2]:.1f}", x, y0 - v[1] * q / 2 + 1, 30, cols[1][2], a_)
+        txt(c, nm, x, B + 62, 76, col, fade); s = spring(t, q0 + .75 if city == "Delhi" else q0 + .30, 2, .5); txt(c, f"₹{sum(v):.1f} lakh", x, B - sum(p_) * q - 62, 88, "#ffffff", fade, max(.02, s))
     P5, E5 = sum(p_), sum(e_); s = spring(t, wd - .08, 1.9, .5)
-    if s > .02: yy = B - P5 * q; c.drawRoundRect(skia.Rect.MakeXYWH(790 - 165, yy, 330, (P5 - E5) * q - 6), 14, 14, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=7, Color4f=C("#7dffb0", min(1, s) * fade), PathEffect=skia.DashPathEffect.Make([22, 14], t * 50)))
+    if s > .02: yy = B - P5 * q; c.drawRoundRect(skia.Rect.MakeXYWH(790 - 165, yy, 330, (P5 - E5) * q - 6), 14, 14, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=7, Color4f=C("#7dffb0", min(1, s) * fade), PathEffect=skia.DashPathEffect.Make([22, 14], t * 50))); txt(c, f"₹{P5 - E5:.1f} lakh kam", 790, yy + (P5 - E5) * q / 2 - 2, 46, "#7dffb0", min(1, s) * fade)
     big(c, w, t, [("Servicing bhi JODO", A(5))], 540, 180, 116, t1=d - .06, maxw=980); big(c, w, t, [("5 saal ka TOTAL", A(5, "जोड़ो") + .1)], 540, 340, 100, t1=d - .06)
     for nm, a_, wd_, s_, t1 in (("DELHI", d, A(5, "एक"), "₹1.4 LAKH", b - .10), ("BENGALURU", b, A(5, "डेढ़"), "₹1.5 LAKH", 1e9)): big(c, w, t, [(nm, a_)], 540, 135, 104, t1=t1); big(c, w, t, [(s_, wd_)], 540, 300, 200, t1=t1, lit=True, col=("#a8ffd0", "#3ae08a")); big(c, w, t, [("EV ne BACHAYE", wd_ + .25)], 540, 445, 86, t1=t1)
-    chip(c, 540, 1808, "resale, aage ka insurance, loan: alag", spring(t, t0 + .9, 2, .6), "#2a1c50", "#e6defc", 42)
+    chip(c, 540, 556, "resale, aage ka insurance, loan: alag", spring(t, d + .4, 2, .6), "#2a1c50", "#e6defc", 42)
 def stop(c, t): w = "alarm"; t0, h = CUT(6), A(6, "सबके"); back(c, w, t); burst(c, t, "#ffb08a", 540, 1150, a=.16); c.save(); shake(c, t, A(6, "रुको") + .06, 22); item(c, "ev", 540, 1200, 980, t, t0 - .05, sway=.4); cross(c, 540, 1190, 230, spring(t, A(6, "नहीं") - .03, 2.1, .45)); big(c, w, t, [("PAR RUKO!", A(6))], 540, 300, 230, t1=A(6, "ई") - .05, lit=True, maxw=980); big(c, w, t, [("EV SABKE liye", A(6, "ई"))], 540, 230, 150); big(c, w, t, [("NAHI hai", A(6, "नहीं"))], 540, 430, 230, lit=True); c.restore()
 def rule(c, t):
     """a road of 2,000 km a month, drawn to scale; the middle is open"""

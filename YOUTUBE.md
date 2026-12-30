@@ -186,6 +186,27 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Har delivery par ₹50 lage, tab bhi mangaoge? Ya neeche kirana tak jaoge? 👇
 
+### 13. ev-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** Punch EV ₹3 lakh mehengi... phir bhi SASTI?! ⚡ #shorts
+
+**Description:**
+Punch petrol ya Punch EV? 5 saal, 75,000 km ka poora hisaab, Delhi aur Bengaluru dono mein.
+Top models: Punch Accomplished+ S AMT (petrol) aur Punch EV Empowered+ S 40 kWh. On-road daam CarDekho se, December 2026 (kareeb).
+Delhi: petrol ₹11.0 + 5.0 + 0.4 = ₹16.4 lakh. EV ₹13.8 + 0.9 + 0.3 = ₹15.0 lakh.
+Bengaluru: petrol ₹11.8 + 5.5 + 0.4 = ₹17.7 lakh. EV ₹15.0 + 0.9 + 0.3 = ₹16.2 lakh.
+(gaadi + petrol ya charging + servicing)
+Maana hai: petrol gaadi kareeb 15 km per litre, EV ghar par ₹1.2 per km. Bahar fast charging mehengi hoti hai.
+Is hisaab mein nahi hai: resale value, aage ke saalon ka insurance, loan ka byaaj. EV mein ye zyada lag sakta hai, toh asli bachat kam ho sakti hai.
+Ye paid video nahi hai. Gaadi ki tasveerein humne khud banayi hain, asli design nahi. Kharidne se pehle apne shehar ka daam zaroor dekhein.
+Awaaz aur animation: AI aur code ki madad se.
+
+#ev #punchev #electriccar #petrol #aisakyun #hinglish
+
+**Pinned comment:** Apna shehar aur mahine ke kitne km, dono likho 👇 Agla hisaab aapke shehar ka?
+
+(On upload day: look at both prices once more on CarDekho, for both cities.)
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
