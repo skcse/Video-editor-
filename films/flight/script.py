@@ -9,8 +9,8 @@ RAW = {
     7: "एयरलाइन ना माने? एयर_सेवा पर शिकायत करो।",
     8: "सेव कर लो, एयरपोर्ट पर काम आएगा। और बताओ, आपकी फ़्लाइट सबसे ज़्यादा कितनी लेट हुई?",
 }
-TAKES = {"A": [1], "B": [2, 3], "C": [4], "D": [5], "E": [6], "F": [7], "G": [8]}
-GAPS = {"A": .30, "B": .30, "C": .32, "D": .34, "E": .32, "F": .30}
+TAKES = {"A": [1], "B": [2], "B2": [3], "C": [4], "D": [5], "E": [6], "F": [7], "G": [8]}
+GAPS = {"A": .30, "B": .26, "B2": .30, "C": .32, "D": .34, "E": .32, "F": .30}
 def words(line): return [((t.split("|") + [""])[0], (t.split("|") + [""])[1], False, 0) for t in RAW[line].split(" ")]
 def spoken(line): return " ".join(w[0] for w in words(line)).replace("_", " ")
 if __name__ == "__main__": print(sum(len(words(l)) for l in RAW), "words"); [print(l, spoken(l)) for l in RAW]

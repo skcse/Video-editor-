@@ -41,11 +41,11 @@ def dialclock(c, x, y, z, hours, u, col="#d3202f"):
 def hook(c, t):
     """everything can be read in the very first picture; then the money lands on the sandwich"""
     w = "party"; s, r, d = A(1, "सैंडविच"), A(1, "रुको"), A(1, "दस"); sh = 26 * math.exp(-max(0, t - d) * 8) * (t > d); k_ = 1.03 + .010 * t; c.save(); c.translate(540 + sh * math.sin(t * 85), 1500 + sh * math.cos(t * 71)); c.scale(k_, k_); c.translate(-540, -1500); (c.drawImageRect(PLATE, skia.Rect.MakeWH(W, H), SAMP) if PLATE else back(c, "slate", t)); fogband(c, t, .34, 760, 1080, 6); c.restore(); topdark(c)
-    board(c, 540, 800, 860, 9, "DELAYED", "CANCELLED", t, .34, "#ffcf3a" if t < .55 else "#ff5a44"); q = into(t, d - .22, .22); sq = clamp((t - d) / .07); X, Y = 540, 1395; z = 720
+    board(c, 540, 800, 860, 9, "DELAYED", "CANCELLED", t, .34, "#ffcf3a" if t < .55 else "#ff5a44"); q = into(t, d - .22, .22); sq = clamp((t - d) / .07); X, Y = 540, 1318; z = 720
     c.save(); c.translate(X, Y + z * .22); c.scale(1 + .22 * sq, 1 - .62 * sq); c.translate(-X, -Y - z * .22); ground(c, X, Y + z * .23, z * .8, .45); obj(c, "sandwich", X, Y, z * pushk(t, s, .06), rot=.4 * math.sin(t * 2.1), sh=.3); c.restore()
-    tag(c, 800, 1240, "₹200", t, -2, rot=9, size=78) if t < d - .10 else None
+    tag(c, 800, 1165, "₹200", t, -2, rot=9, size=78) if t < d - .10 else None
     if t > d - .22: y = mix(300, Y - 10, q); k = 1 + .05 * math.exp(-max(0, t - d) * 9) * math.sin((t - d) * 40) * (t > d); [obj(c, "bundle", X + dx, y + dy, 700 * k, rot=rt, sh=.45) for dx, dy, rt in ((-24, 58, -5), (22, -8, 4), (-6, -76, -2))]
-    if 0 < t - d < .8: R = random.Random(2); [c.drawCircle(X + math.cos(a) * (260 + 700 * (1 - math.exp(-(t - d) * 4)) * v), 1590 + math.sin(a) * 40, 40 + 90 * (t - d), P(AntiAlias=True, Color4f=C("#f2e6d2", .34 * (1 - (t - d) / .8)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 26))) for a, v in ((R.uniform(0, 6.28), R.uniform(.5, 1)) for _ in range(16))]
+    if 0 < t - d < .8: R = random.Random(2); [c.drawCircle(X + math.cos(a) * (260 + 700 * (1 - math.exp(-(t - d) * 4)) * v), 1500 + math.sin(a) * 34, 40 + 90 * (t - d), P(AntiAlias=True, Color4f=C("#f2e6d2", .34 * (1 - (t - d) / .8)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 26))) for a, v in ((R.uniform(0, 6.28), R.uniform(.5, 1)) for _ in range(16))]
     big(c, w, t, [("Flight CANCEL?", -2)], 540, 170, 128); strike(c, 545, 285, 780, t, r - .05, 16); big(c, w, t, [("₹200 ka SANDWICH?", -2)], 540, 310, 104); k1 = pushk(t, d, .14); c.save(); c.translate(540, 520); c.scale(k1, k1); c.translate(-540, -520); big(c, w, t, [("₹10,000 MAANGO!", -2)], 540, 530, 176, lit=True, col=("#ffe04a", "#ffc02a"), maxw=1000); c.restore()
     strike(c, 540, 290, 900, t, r - .02, 15)
 def two(c, t):
