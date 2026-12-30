@@ -4,7 +4,7 @@ import script, sys, pathlib
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "upi-long"))
 from tall import *
 ORANGE, TEAL, LO, LT = "#e0552e", "#18a08c", "#ffc2a8", "#a4ecdc"      # the first friend, the second friend, and their profit
-PLATE = (lambda f: skia.Image.open(str(f)) if f.exists() else None)(HERE / "cinema/00000.png")
+PLATE = (lambda f: skia.Image.open(str(f)) if f.exists() else None)(HERE / "cinema/plate.png")
 # ---- the sums: 10,000 a month for 20 years at 12% a year (1% a month, paid at the start of the month) ----
 def sip(step):
     v, own, q, pay = 0., 0., [0.], []
@@ -21,11 +21,11 @@ def pushk(t, a, v=.10): return 1 + v * math.exp(-max(0, t - a) * 6) * (t > a)
 def hook(c, t):
     """everything can be read in the very first picture; the trees shrink back to sprouts and grow again"""
     w = "party"; a, a2, b, b2 = A(1, "एक"), A(1, "एक", 2), A(1, "दूसरे"), A(1, "दो"); k_ = 1.02 + .010 * t; c.save(); c.translate(540, 1500); c.scale(k_, k_); c.translate(-540, -1500); (c.drawImageRect(PLATE, skia.Rect.MakeWH(W, H), SAMP) if PLATE else back(c, "slate", t)); c.restore(); topdark(c); r = 1 - inout(t, .16, .55); g1, g2 = max(r, inout(t, a - .15, max(.8, a2 - a + .55))), max(r, inout(t, b - .15, max(.9, b2 - b + .65)))
-    tree(c, "a", 262, BASE, 980, g1, t); tree(c, "b", 742, BASE, 980, g2, t)
+    tree(c, "a", 280, BASE, 900, g1, t); tree(c, "b", 740, BASE, 900, g2, t)
     big(c, w, t, [("Same ₹10,000 ki SIP", -2)], 540, 180, 112, maxw=980)
     for s, y, z, q, col in (("₹1 CRORE", 350, 170, a2, ("#fff8ea", "#ffd2b0")), ("ya ₹2 CRORE?!", 560, 190, b2, ("#ffe04a", "#ffc02a"))): k = pushk(t, q); c.save(); c.translate(540, y); c.scale(k, k); c.translate(-540, -y); big(c, w, t, [(s, -2)], 540, y, z, lit=y > 400, col=col, maxw=1000); c.restore()
-    plate(c, 262, 1772, "pehla dost", "₹1 crore", spring(t, a2 - .04, 2, .5), ORANGE, BUTTER, 82, -2); plate(c, 742, 1772, "doosra dost", "₹2 crore", spring(t, b2 - .04, 2, .5), TEAL, BUTTER, 82, 2)
-BASE = 1640
+    plate(c, 280, 1650, "pehla dost", "₹1 crore", spring(t, a2 - .04, 2, .5), ORANGE, BUTTER, 82, -2); plate(c, 740, 1650, "doosra dost", "₹2 crore", spring(t, b2 - .04, 2, .5), TEAL, BUTTER, 82, 2)
+BASE = 1452
 X0, DX, YB, QP = 92, 45.3, 1610, 780 / 61159
 def years(c, t, w, pay, col, col2, when, ghost=False):
     for i, p in enumerate(pay):
