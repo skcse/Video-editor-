@@ -136,10 +136,10 @@ def ask(c, t):
     """two choices, one above the other"""
     t0, b, f, e = CUT(8), A(8, "अगला"), A(8, "नया"), A(8, "एक"); w = "party"; g = out(t, e - .20, .40); back(c, w, t, 540, 900)
     if g > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(0, H - 800 * g, W, 800)); back(c, "teal", t, 540, 1500); c.restore(); c.drawLine(0, H - 800 * g, W, H - 800 * g, P(Color4f=C(BUTTER, .8), StrokeWidth=8))
-    if t < f - .1: [coin(c, x, y + 16 * math.sin(t * 2.4 + i), z * spring(t, b + .06 * i, 2, .5), t, i * .17, sh=.4) for i, (x, y, z) in enumerate(((540, 1080, 420), (230, 860, 200), (860, 900, 220), (240, 1390, 230), (850, 1380, 210)))]
+    if t < f - .1: [coin(c, x, y + 16 * math.sin(t * 2.4 + i), z * spring(t, t0 - .05 + .07 * i, 2, .5) * (1 + .08 * math.exp(-max(0, t - b) * 6) * (t > b)), t, i * .17, sh=.4) for i, (x, y, z) in enumerate(((540, 1080, 420), (230, 860, 200), (860, 900, 220), (240, 1390, 230), (850, 1380, 210)))]
     if t > f - .3: item(c, "phone", 300 if g > 0 else 540, mix(1080, 760, g), mix(900, 640, g), t, f - .28, sway=1.2); big(c, w, t, [("NAYA PHONE?", f)], mix(540, 752, g), mix(1690, 700, g), mix(140, 84, g), maxw=940 if g < .5 else 560)
     if g > 0: item(c, "house", 760, 1450, 600, t, e - .10, sway=.8); s = spring(t, e + .04, 2, .5); (coin(c, 300, 1360, 260 * s, t, .1), big(c, "teal", t, [("EXTRA", e)], 300, 1590, 130, lit=True), big(c, "teal", t, [("EMI?", A(8, "ई"))], 300, 1720, 130))
-    big(c, w, t, [("Agla BONUS", b)], 540, 190, 160, lit=True, t1=Z(8) + .12); big(c, w, t, [("aaye toh?", A(8, "आए"))], 540, 370, 130, t1=Z(8) + .12); big(c, w, t, [("COMMENT karo!", Z(8) + .16)], 540, 260, 150, lit=True, maxw=980)
+    big(c, w, t, [("Ab BATAO...", A(8) - .08)], 540, 190, 160, t1=b - .06); big(c, w, t, [("Agla BONUS", b)], 540, 190, 160, lit=True, t1=Z(8) + .12); big(c, w, t, [("aaye toh?", A(8, "आए"))], 540, 370, 130, t1=Z(8) + .12); big(c, w, t, [("COMMENT karo!", Z(8) + .16)], 540, 260, 150, lit=True, maxw=980)
     if g > .5: k = spring(t, e - .02, 2.2, .5); c.drawCircle(540, H - 800, 74 * k, P(AntiAlias=True, Color4f=C(BUTTER))); txt(c, "YA", 540, H - 800, 78, PLUM, 1, k)
 SC = [(0, "cut", hook), (CUT(2), "zoom", terms), (CUT(3), "up", owed), (CUT(4), "cut", first), (CUT(5), "grow", extra), (CUT(6), "left", race), (CUT(7), "zoom", letter), (CUT(8), "up", ask)]
 SC = pushed(SC, (hook,))
