@@ -21,10 +21,10 @@ def pushk(t, a, v=.10): return 1 + v * math.exp(-max(0, t - a) * 6) * (t > a)
 def hook(c, t):
     """everything can be read in the very first picture; the trees shrink back to sprouts and grow again"""
     w = "party"; a, a2, b, b2 = A(1, "एक"), A(1, "एक", 2), A(1, "दूसरे"), A(1, "दो"); k_ = 1.02 + .010 * t; c.save(); c.translate(540, 1500); c.scale(k_, k_); c.translate(-540, -1500); (c.drawImageRect(PLATE, skia.Rect.MakeWH(W, H), SAMP) if PLATE else back(c, "slate", t)); c.restore(); topdark(c); r = 1 - inout(t, .16, .55); g1, g2 = max(r, inout(t, a - .15, max(.8, a2 - a + .55))), max(r, inout(t, b - .15, max(.9, b2 - b + .65)))
-    tree(c, "a", 285, BASE, 1010, g1, t); tree(c, "b", 755, BASE, 1010, g2, t)
+    tree(c, "a", 262, BASE, 980, g1, t); tree(c, "b", 742, BASE, 980, g2, t)
     big(c, w, t, [("Same ₹10,000 ki SIP", -2)], 540, 180, 112, maxw=980)
     for s, y, z, q, col in (("₹1 CRORE", 350, 170, a2, ("#fff8ea", "#ffd2b0")), ("ya ₹2 CRORE?!", 560, 190, b2, ("#ffe04a", "#ffc02a"))): k = pushk(t, q); c.save(); c.translate(540, y); c.scale(k, k); c.translate(-540, -y); big(c, w, t, [(s, -2)], 540, y, z, lit=y > 400, col=col, maxw=1000); c.restore()
-    plate(c, 285, 1772, "pehla dost", "₹1 crore", spring(t, a2 - .04, 2, .5), ORANGE, BUTTER, 82, -2); plate(c, 755, 1772, "doosra dost", "₹2 crore", spring(t, b2 - .04, 2, .5), TEAL, BUTTER, 82, 2)
+    plate(c, 262, 1772, "pehla dost", "₹1 crore", spring(t, a2 - .04, 2, .5), ORANGE, BUTTER, 82, -2); plate(c, 742, 1772, "doosra dost", "₹2 crore", spring(t, b2 - .04, 2, .5), TEAL, BUTTER, 82, 2)
 BASE = 1640
 X0, DX, YB, QP = 92, 45.3, 1610, 780 / 61159
 def years(c, t, w, pay, col, col2, when, ghost=False):
@@ -34,23 +34,23 @@ def years(c, t, w, pay, col, col2, when, ghost=False):
         rrect(c, X0 + i * DX, YB - h, DX - 5, h, 8, col, 1, 0, col2) if u > 0 else None
     c.drawLine(60, YB, 1020, YB, P(Color4f=C(BUTTER, .8), StrokeWidth=6)); [txt(c, s, X0 + (i + .5) * DX, YB + 44, 44, WORLD[w]["small"], f=5) for i, s in ((.6, "saal 1"), (9, "10"), (18.4, "saal 20"))]
 def same(c, t):
-    t0, y_, h, d = CUT(2), A(2, "बीस"), A(2, "हर"), A(2, "दस"); w = "blue"; back(c, w, t); e = Z(2) - .1; when = lambda i: y_ - .1 + (e - y_) * i / 20; years(c, t, w, PAY1, "#ff8a5a", ORANGE, when); u = clamp((t - y_ + .1) / max(.1, e - y_)); tree(c, "a", 540, 1330, 760, .55 * u, t, sway=.8)
+    t0, y_, h, d = CUT(2), A(2, "बीस"), A(2, "हर"), A(2, "दस"); w = "blue"; back(c, w, t); e = Z(2) - .1; when = lambda i: y_ - .1 + (e - y_) * i / 20; years(c, t, w, PAY1, "#ff8a5a", ORANGE, when); u = clamp((t - y_ + .1) / max(.1, e - y_)); tree(c, "a", 540, 1370, 1080, .62 * u, t, sway=.8)
     if t > y_ - .1: x = X0 + (u * 19.4 + .4) * DX; coin(c, x, YB - 10000 * QP - 52, 104, t * 1.4, 0, sh=.3)
     big(c, w, t, [("PEHLA DOST", A(2))], 540, 190, 160, lit=True); big(c, w, t, [("20 saal tak", y_)], 540, 350, 110, t1=d - .06); big(c, w, t, [("WAHI ₹10,000", A(2, "वही"))], 540, 380, 170, lit=True, col=("#ffd2b0", "#ff9a68")) if t >= d - .06 else None
 def steps(c, t):
     """the same picture, but the columns climb"""
     t0, b, h, s, d, z = CUT(3), A(3, "बस"), A(3, "हर"), A(3, "एस"), A(3, "दस"), A(3, "बढ़ा"); w = "teal"; back(c, w, t); e = Z(3) + .05; when = lambda i: h + (e - h) * .92 * i / 20; years(c, t, w, PAY2, "#8ff0dc", "#18b09a", when, ghost=True); u = clamp((t - h) / max(.1, (e - h) * .92)); i = min(19, int(u * 20)); f = u * 20 - i; j = max(0, i - 1)
-    y0, y1 = (YB - PAY2[j] * QP if i else YB - 10000 * QP), YB - PAY2[i] * QP; g = clamp(f * 1.6); coin(c, X0 + (i + .45) * DX - DX * (1 - g) * (i > 0), mix(y0, y1, g) - 54 - 46 * math.sin(min(1, f * 1.6) * math.pi) * (0 < t - h) * (u < 1), 112, t * 1.4, 0, sh=.3); tree(c, "b", 300, 1300, 700, .10 + .52 * u, t, sway=.8)
+    y0, y1 = (YB - PAY2[j] * QP if i else YB - 10000 * QP), YB - PAY2[i] * QP; g = clamp(f * 1.6); coin(c, X0 + (i + .45) * DX - DX * (1 - g) * (i > 0), mix(y0, y1, g) - 54 - 46 * math.sin(min(1, f * 1.6) * math.pi) * (0 < t - h) * (u < 1), 112, t * 1.4, 0, sh=.3); tree(c, "b", 300, 1190, 900, .04 + .52 * u, t, sway=.8)
     big(c, w, t, [("DOOSRA DOST", A(3))], 540, 190, 150, lit=True); big(c, w, t, [("bas EK CHEEZ badli", b)], 540, 350, 104, t1=h - .06); big(c, w, t, [("SALARY badhi...", A(3, "सैलरी"))], 540, 360, 120, t1=s - .06); big(c, w, t, [("SIP bhi +10%", s)], 540, 380, 160, lit=True, col=("#ffe04a", "#ffc02a")); (txt(c, "har saal", 540, 500, 84, "#dcf6f0", clamp((t - d) * 5), f=5))
 def grow(c, t):
     """both lines from the same sum, month by month"""
-    t0, k, a, b = CUT(4), A(4, "तो"), A(4, "एक"), A(4, "दो"); w = "night"; back(c, w, t, 540, 1100); x0, x1, y0, y1 = 130, 960, 1560, 760; px = lambda m: x0 + (x1 - x0) * m / 240; py = lambda v: y0 - (y0 - y1) * v / 2e7
+    t0, k, a, b = CUT(4), A(4, "मानो"), A(4, "एक"), A(4, "दो"); w = "night"; back(c, w, t, 540, 1100); x0, x1, y0, y1 = 130, 960, 1560, 760; px = lambda m: x0 + (x1 - x0) * m / 240; py = lambda v: y0 - (y0 - y1) * v / 2e7
     for v, s in ((50, "50 L"), (100, "1 Cr"), (150, "1.5 Cr"), (200, "2 Cr")): c.drawLine(x0, py(v * L), x1 + 40, py(v * L), P(Color4f=C("#ffffff", .10), StrokeWidth=3)); right(c, s, x0 - 14, py(v * L) + 12, 34, "#b8accc", .9, f=5)
     c.drawLine(x0, y0, x1 + 40, y0, P(Color4f=C("#ffffff", .55), StrokeWidth=5)); [txt(c, f"{y_}", px(y_ * 12), y0 + 44, 46, "#d8cef0", f=5) for y_ in (0, 5, 10, 15, 20)]; txt(c, "saal", (px(60) + px(120)) / 2, y0 + 44, 40, "#b8accc", f=5); u1, u2 = inout(t, k - .1, max(.8, a - k + .35)), inout(t, a + .5, max(.8, b - a - .1))
     for q, col, z, u in ((V1, ORANGE, 14, u1), (V2, TEAL, 16, u2)):
         if u <= 0: continue
         n = 240 * u; p = skia.Path(); p.moveTo(px(0), py(0)); [p.lineTo(px(i), py(q[i])) for i in range(1, int(n) + 1)]; i = int(n); y_ = q[i] + (q[min(240, i + 1)] - q[i]) * (n - i); p.lineTo(px(n), py(y_)); c.drawPath(p, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=z, StrokeCap=P.kRound_Cap, StrokeJoin=P.kRound_Join, Color4f=C(col))); c.drawCircle(px(n), py(y_), 20, P(AntiAlias=True, Color4f=C("#ffffff"))); c.drawCircle(px(n), py(y_), 14, P(AntiAlias=True, Color4f=C(col)))
-    plate(c, 760, py(V1[-1]) + 190, "pehla dost", "₹99.9 lakh", spring(t, a - .04, 2, .5), "#8e2c10", BUTTER, 72); plate(c, 640, py(V2[-1]) + 30, "doosra dost", "₹1.99 crore", spring(t, b - .04, 2, .5), "#0c6a5a", BUTTER, 76)
+    plate(c, 838, 1482, "pehla dost", "₹99.9 lakh", spring(t, a - .04, 2, .5), "#8e2c10", BUTTER, 60); plate(c, 640, py(V2[-1]) + 30, "doosra dost", "₹1.99 crore", spring(t, b - .04, 2, .5), "#0c6a5a", BUTTER, 76)
     big(c, w, t, [("12% return", A(4))], 540, 190, 170, t1=a - .06, lit=True); big(c, w, t, [("MAANO, toh...", A(4, "मानो"))], 540, 380, 120, t1=a - .06); big(c, w, t, [("pehla:", a)], 540, 160, 100, t1=A(4, "और") - .06, col=("#ffd2b0", "#ffb08a")); big(c, w, t, [("~₹1 CRORE", a)], 540, 350, 200, t1=A(4, "और") - .06, lit=True, maxw=980); big(c, w, t, [("aur doosra?", A(4, "और"))], 540, 160, 100, col=("#c8fff2", "#8ff0dc")); big(c, w, t, [("~₹2 CRORE!", b)], 540, 350, 200, lit=True, maxw=980, col=("#ffe04a", "#ffc02a"))
     chip(c, 540, 1710, "12% sirf MAANA hai, guarantee nahi", spring(t, A(4) + .3, 2, .6), "#2a1c50", "#ffe9a8", 48)
 def truth(c, t):
@@ -62,6 +62,8 @@ def truth(c, t):
         for x, own, v, c1, c2, nm, ta in ((290, OWN1, V1[-1], ORANGE, LO, "PEHLA", a), (790, OWN2, V2[-1], TEAL, LT, "DOOSRA", b)):
             u = out(t, d + .05, .6); h1, h2 = own * q * u, (v - own) * q * u; rrect(c, x - 185, B - h1 - h2, 370, h2 - 6, 22, c2, 1, .22); rrect(c, x - 185, B - h1, 370, h1, 16, c1, 1, .22); k = pushk(t, ta, .16); txt(c, "munafa", x, B - h1 - h2 / 2 - 34, 56, INK, u, f=5); txt(c, f"₹{(v - own) / L:.0f} lakh", x, B - h1 - h2 / 2 + 34, 68, INK, u)
             if t > ta - .05: txt(c, f"₹{own / L:.0f} lakh", x, B - h1 / 2 + (0 if own < 3e6 else 26), 76, "#ffffff", 1, k); (txt(c, "apna paisa", x, B - h1 / 2 - 44, 56, "#ffffff", 1, f=5) if own > 3e6 else None)
+            elif own > 3e6: txt(c, "apna paisa", x, B - h1 / 2 - 44, 56, "#ffffff", u, f=5); txt(c, "?", x, B - h1 / 2 + 34, 100, "#ffffff", u)
+            else: txt(c, "apna: ?", x, B - h1 / 2, 62, "#ffffff", u)
             txt(c, nm, x, B + 60, 84, c1 if x > 500 else "#b83c18", u)
         c.restore()
     if t > d - .1: w = "cream"; big(c, w, t, [("APNA PAISA bhi", d)], 540, 180, 130); big(c, w, t, [("ZYADA daala", A(5, "ज़्यादा"))], 540, 340, 150, t1=a - .06, lit=True); big(c, w, t, [("₹24 lakh", a)], 270, 370, 118, maxw=460, col=("#d84a20", "#a83410")); strike(c, 270, 338, 440, t, A(5, "नहीं", 2) - .02, 14); big(c, w, t, [("₹69 lakh!", b)], 790, 370, 128, maxw=500, lit=True, col=("#129a84", "#0a6a5a"))
@@ -69,9 +71,9 @@ def last(c, t):
     """the monthly SIP at one scale, then the camera pulls back and shows the salary behind it"""
     t0, k, p, s, z = CUT(6), A(6, "इकसठ"), A(6, "पर"), A(6, "सैलरी"), A(6, "उतनी"); w = "mint"; back(c, w, t); v = inout(t, p + .02, .75); B, S2 = 1640, SALARY * 1.1 ** 19; q = math.exp(mix(math.log(800 / PAY2[-1]), math.log(860 / S2), v)); u = out(t, t0 + .05, .5); INK = "#0a3428"
     for x, sp, sal, nm in ((290, PAY2[0], SALARY, "saal 1"), (790, PAY2[-1], S2, "saal 20")):
-        h, hs = sp * q * u, sal * q * clamp(v * 1.6 - .3); (rrect(c, x - 180, B - hs, 360, hs, 20, "#f4fff8", 1, .2) if hs > h else None); rrect(c, x - 180, B - h, 360, h, 16 if v < .5 else 8, "#1fb09a", 1, .18, "#148a78"); txt(c, nm, x, B + 60, 76, INK, u); a_ = 1 - clamp(v * 3); txt(c, "SIP", x, B - h - 100, 56, INK, a_ * u, f=5); txt(c, inr_(sp), x, B - h - 42, 82, INK, a_ * u if x < 500 or t > k - .1 else 0)
-        if v > .7: f = clamp((v - .7) * 4); txt(c, "salary", x, B - hs - 100, 56, INK, f, f=5); txt(c, inr_(sal), x, B - hs - 42, 78, INK, f); (txt(c, f"SIP {inr_(sp)}", x, B - h / 2, 58, "#ffffff", f) if x > 500 else None)
-    c.drawLine(60, B, 1020, B, P(Color4f=C(INK, .6), StrokeWidth=6)); big(c, w, t, [("Aakhri saal ki SIP", A(6))], 540, 180, 112, t1=p - .06, maxw=980); big(c, w, t, [("₹61,000", k)], 540, 370, 230, t1=p - .06, lit=True); big(c, w, t, [("mahina!", A(6, "महीना"))], 540, 540, 120, t1=p - .06); big(c, w, t, [("par SALARY bhi", s)], 540, 190, 140); big(c, w, t, [("utni hi BADHI", z)], 540, 370, 160, lit=True, maxw=980); chip(c, 540, 1772, "maana: pehli salary ₹50,000, har saal +10%", spring(t, p + .5, 2, .6), "#0c4a34", "#e6fff2", 42); chip(c, 290, 1290, "dono baar 20%", spring(t, z, 2, .5), "#1fb09a", "#ffffff", 50)
+        h, hs = sp * q * u, sal * q * clamp(v * 1.6 - .3); (rrect(c, x - 180, B - hs, 360, hs, 20, "#f4fff8", 1, .2) if hs > h else None); rrect(c, x - 180, B - h, 360, h, 16 if v < .5 else 8, "#1fb09a", 1, .18, "#148a78"); txt(c, nm, x, B + 54, 76, INK, u); a_ = 1 - clamp(v * 3); txt(c, "SIP", x, B - h - 138, 56, INK, a_ * u, f=5); txt(c, inr_(sp), x, B - h - 58, 82, INK, a_ * u if x < 500 or t > k - .1 else 0)
+        if v > .7: f = clamp((v - .7) * 4); txt(c, "salary", x, B - hs - 136, 56, INK, f, f=5); txt(c, inr_(sal), x, B - hs - 58, 78, INK, f); (txt(c, f"SIP {inr_(sp)}", x, B - h / 2, 58, "#ffffff", f) if x > 500 else None)
+    c.drawLine(60, B, 1020, B, P(Color4f=C(INK, .6), StrokeWidth=6)); big(c, w, t, [("Aakhri saal ki SIP", A(6))], 540, 180, 112, t1=p - .06, maxw=980); big(c, w, t, [("₹61,000", k)], 540, 370, 230, t1=p - .06, lit=True); big(c, w, t, [("mahina!", A(6, "महीना"))], 540, 540, 120, t1=p - .06); big(c, w, t, [("par SALARY bhi", s)], 540, 190, 140); big(c, w, t, [("utni hi BADHI", z)], 540, 370, 160, lit=True, maxw=980); chip(c, 540, 1800, "maana: pehli salary ₹50,000, har saal +10%", spring(t, p + .5, 2, .6), "#0c4a34", "#e6fff2", 42); plate(c, 290, 1180, "SIP, dono baar", "salary ka 20%", spring(t, z, 2, .5), "#0c5a4a", "#e6fff6", 64)
 def inr_(n): s = f"{int(round(n / 1000) * 1000)}"; h, q = s[:-3], s[-3:]; return "₹" + (h[:-2] + "," + h[-2:] if len(h) > 2 else h) + "," + q
 def ask(c, t):
     t0, k, p, d = CUT(7), A(7, "आप"), A(7, "पहला"), A(7, "दूसरा"); w = "party"; g = out(t, d - .20, .40); back(c, w, t, 540, 900)
