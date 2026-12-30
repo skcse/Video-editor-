@@ -2,9 +2,9 @@
 After the result a breath is added, so that it can be read. Run once, after align_long.py and snap.py."""
 import json, subprocess, numpy as np
 KEEP, SR = .34, 48000
-HOLD = {}
+HOLD = {2: .70, 5: .45, 6: .35}
 d = json.load(open("audio/words.json")); w = d["words"]
-FIX = ()                                        # (line, word, seconds)
+FIX = ((1, 1, .56), (3, 1, 10.60), (3, 3, 10.98), (5, 3, 21.0), (5, 4, 21.16), (5, 9, 22.80), (5, 13, 24.06), (6, 5, 27.20), (6, 9, 28.22))      # (line, word, seconds)
 for l, j, a in FIX: q = w[str(l)][j]; q[0] = a; q[1] = max(a + .05, q[1])
 x = np.frombuffer(subprocess.run(f"ffmpeg -v error -i audio/voice.flac -f f32le -ac 1 -ar {SR} -".split(), capture_output=True, check=True).stdout, np.float32); h = SR // 50; e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-6); q = e < -44; cuts = []; i = 0
 while i < len(q):
