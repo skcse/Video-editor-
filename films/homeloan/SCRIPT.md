@@ -2,7 +2,7 @@
 
 The channel owner's idea (30 December 2026): "1 extra EMI a year", on ₹80 lakh at 8.5% for 20 years. The sum was worked out again month by month, and two of the numbers in the idea changed: the loan ends about 3 years 3 months early (not 4+), and about ₹16.5 lakh is saved (not ₹17 to 19 lakh).
 
-Saal mein sirf ek EMI zyada... aur home loan se ₹16 lakh rupaye bach gaye! Kaise?
+Saal mein sirf ek extra EMI... aur home loan se ₹16 lakh rupaye bach gaye! Kaise?
 ₹80 lakh ka loan. 20 saal. EMI? Kareeb ₹70 hazaar.
 Par bank ko lautaoge... ₹1 crore 67 lakh! Yaani, loan se zyada toh byaaj hai!
 Kyunki pehli EMI ke ₹70 hazaar mein se, ₹57 hazaar sirf byaaj hai! Loan ghata? Bas ₹13 hazaar.

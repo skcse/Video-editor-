@@ -18,7 +18,7 @@ def loan(extra):
 B12, I12 = loan(False); B13, I13 = loan(True); FIRST = P0 * RATE; CUT_ = FIRST / EMI
 assert round(EMI) == 69426 and len(B12) == 241 and len(B13) == 202 and round((I12 - I13) / 1e5, 1) == 16.5
 # ---- chains that really fall: points joined by sticks, worked out once ----
-TB = end(1, [j for j, q in enumerate(script.words(1)) if q[0].startswith("ज़्यादा")][0]) + .10
+TB = end(1, [j for j, q in enumerate(script.words(1)) if q[0].startswith("ई")][0]) + .10
 ENDS, HUB, NL, HZ = [(-150, 800), (1230, 800), (-150, 1760), (1230, 1760)], (540, 1130), 8, 240
 def fall():
     out_ = []
