@@ -171,6 +171,17 @@ def dial(c, x, y, r, v, u, t=0., word="BYAAJ"):
     c.save(); c.translate(x, y); c.scale(u, u); c.drawCircle(0, 16, r, P(AntiAlias=True, Color4f=skia.Color4f(0, 0, 0, .35), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))); c.drawCircle(0, 0, r, P(AntiAlias=True, Color4f=C("#f3c878"))); c.drawCircle(0, 0, r * .93, P(AntiAlias=True, Color4f=C("#fffaf0")))
     for i in range(30): a = 150 + i * 8; k = i / 29; col = "#1f9a5a" if k < .4 else "#ffb52a" if k < .7 else "#d3202f"; c.drawArc(skia.Rect.MakeXYWH(-r * .76, -r * .76, r * 1.52, r * 1.52), a, 7.2, False, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=r * .16, Color4f=C(col)))
     a = math.radians(150 + 240 * clamp(v) + 1.2 * math.sin(t * 13)); c.drawLine(-r * .12 * math.cos(a), -r * .12 * math.sin(a), r * .62 * math.cos(a), r * .62 * math.sin(a), P(AntiAlias=True, Color4f=C(PLUM), StrokeWidth=r * .055, StrokeCap=P.kRound_Cap)); c.drawCircle(0, 0, r * .10, P(AntiAlias=True, Color4f=C(PLUM))); txt(c, "%", 0, r * .42, r * .42, RED); txt(c, word, 0, r * .74, r * .17, PLUM); c.restore()
+def yaad(c, t, rows, t0, x=540, y=1010, w=940, head="YAAD RAKHO"):
+    """the last card of a useful film, good for a screenshot: rows = [(small words, big words, time, colour)]"""
+    n = len(rows); h = 250 + n * 262; u = spring(t, t0 - .04, 1.9, .55)
+    if u <= .02: return
+    c.save(); c.translate(x, y); c.rotate(-1.2 + .35 * math.sin(t * 1.3)); c.scale(u, u); rrect(c, -w/2, -h/2, w, h, 44, "#fff6dc", 1, .42, "#ffe9b4"); rrect(c, -w/2, -h/2, w, 176, 44, "#d3202f", 1, 0); c.drawRect(skia.Rect.MakeXYWH(-w/2, -h/2 + 110, w, 66), P(Color4f=C("#d3202f"))); txt(c, head, 0, -h/2 + 90, 112, BUTTER); [c.drawCircle(k * w * .41, -h/2 + 88, 17, P(AntiAlias=True, Color4f=C("#7a0f18"))) for k in (-1, 1)]
+    for i, (a, b, q, col) in enumerate(rows):
+        v = out(t, q - .05, .35); yy = -h/2 + 176 + 131 + i * 262
+        if i: c.drawLine(-w/2 + 60, yy - 131, w/2 - 60, yy - 131, P(Color4f=C("#c9a860", .6), StrokeWidth=4))
+        if v <= 0: continue
+        size = min(118, int(118 * (w - 110) / max(1, blob(b, 8, 118)[1]))); c.save(); c.translate(0, 26 * (1 - v)); txt(c, a, 0, yy - 62, 56, "#6a4a2a", v, f=5); txt(c, b, 0, yy + 36, size, col, v, 1 + .08 * math.exp(-max(0, t - q) * 6) * (t > q)); c.restore()
+    c.restore()
 def run(SC):
     """OUT.mp4 [--audio mix.wav] [--from s] [--to s] [--jobs 4], or OUT.jpg --still 1.2,3.4 [--w 480]"""
     if "--still" in sys.argv:
