@@ -82,10 +82,28 @@ For us: an emergency that can really happen to an Indian viewer, so it is fun AN
 | vii | **Gale mein khaana atak gaya. Ab?** | back blows, then the belly | 3.2M |
 | viii | **Gaadi paani mein gir gayi, 60 second hain** (our water simulator) | belt, window, children first, out | 447K |
 
+# Fourth format: "Ek cheez ka safar" (one thing's journey)
+
+From the reel by kkexplains2026, 105 s, 1.19M likes in three days: "This man in Mumbai says hello to his friend in America on a WhatsApp video call." https://www.instagram.com/reel/Dhh-j5ZsaXw/
+- It follows ONE thing (the hello) all the way: phone, tower, cable in the ground, under the sea, across the world, into the friend's house. One long camera flight, hidden cuts through clouds and motion blur.
+- Names everybody knows: Mumbai, Jio, WhatsApp. Places, not ideas.
+- Walls, earth and phones are cut open, a short label with a thin line says what we look at. Half way a problem ("the signal grows weak") and its fix.
+- Very short sentences, one fact each. No question at the start, no list, no lesson; people still shared it.
+- For us: same idea, but end with something useful.
+
+| # | Journey | Useful end | Best similar video |
+|---|---|---|---|
+| a | **Train ke toilet ka flush kahan jaata hai?** and your flat's | what never to flush | 14M |
+| b | **Khaana: muh se bahar tak, 24 ghante** | why not to lie down right after dinner | 17M |
+| c | **Tumhara suitcase: check-in ke baad kahan gaya?** | tag photo, what to do when it is lost | 5.8M |
+| d | **Bijli: dam se tumhare bulb tak** | why the voltage drops in the evening | 5.8M |
+| e | **Namak: samundar se thaali tak** | how much a day is too much | 19M |
+| f | **UPI: "Pay" dabaya, 3 second mein kya hua?** | money cut but not received: when it comes back | 8.4M |
+| g | **Kachra: bin se pahaad tak** | why wet and dry apart | few made, open field |
+
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
 
 # Reels still to learn from
 Instagram refused these on 1 January 2027 (too many requests). Open one at a time, with a long rest between.
 - https://www.instagram.com/reel/DhjfFqWRSj2/
 - https://www.instagram.com/reel/Dg7n1kPT0AW/
-- https://www.instagram.com/reel/Dhh-j5ZsaXw/
