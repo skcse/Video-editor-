@@ -18,7 +18,7 @@ add(boom(1.5), .02, .20); add(motor(0, F.STOP + .05), .0, .085); add(tock(150), 
 add(clack(), A(2, "मत"), .2); add(tock(220), A(2, "मत"), .14); add(clack(), A(2, "लॉक"), .26); add(thud(), A(2, "लॉक"), .16)
 [add(tock(170 if i % 2 == 0 else 250), q, .13) for i, q in enumerate(F.PUMP)]; add(chime(), A(3, "प्रेशर") + .05, .10)
 for q in (F.G3, F.G2): add(clack(), q - .22, .22); add(tock(190), q + .06, .17)
-add(ratchet(5, .12), A(5, "झटके") - .04, .12); add(tock(220), A(5, "नहीं"), .15); add(ratchet(5, max(.6, F.WHAT - F.SLOW) * .8), F.SLOW + .05, .13); add(skid(1.15), F.WHAT + .30, .10); add(whoosh(.5), A(5, "घूम") - .2, .06)
+add(ratchet(5, .12), A(5, "झटके") - .04, .12); add(tock(220), A(5, "नहीं"), .15); add(ratchet(4, max(.6, F.WHAT - F.SLOW)), F.SLOW + .05, .13); add(skid(1.15), F.WHAT + .30, .10); add(whoosh(.5), A(5, "घूम") - .2, .06)
 add(hooter(.34), A(6, "हॉर्न") + .02, .035); add(hooter(.42), A(6, "हॉर्न") + .44, .035); h = A(6, "हैज़र्ड"); [add(tock(1300 if i % 2 == 0 else 1050), h + .12 + i * .25, .05) for i in range(int((F.STOP + .8 - h) / .25))]; add(chime(), F.STOP + .03, .14)
 p, hb = A(7, "पंप"), A(7, "हैंडब्रेक"); add(paper(.35), F.T7 + .02, .07); [add(pop(470 + 70 * i), q + .28, .07) for i, q in enumerate((p, hb, hb + .75))]; add(pop(620), A(7, "और") + .25, .09); add(tock(200), A(7, "न्यूट्रल"), .10); add(chime(), Zl(7) + .06, .12)
 finish(mus, fx, .26)
