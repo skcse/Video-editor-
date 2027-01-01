@@ -279,6 +279,21 @@ Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se
 
 **Pinned comment:** Aapke saath kabhi hua? Paisa kitne din mein wapas aaya? 👇
 
+## Posting plan from 2 January 2027 (one a day, 7 pm India time)
+
+| Day | Video | Why then |
+|---|---|---|
+| Sat 2 Jan | 18 Angeethi | cold nights now |
+| Sun 3 Jan | 19 Kohre mein high beam | fog season, people drive back from the weekend |
+| Mon 4 Jan | 21 Gas leak (1906) | for families, good to share |
+| Tue 5 Jan | 20 Brake fail. Ab TUM? | the strongest topic by views of similar videos |
+| Wed 6 Jan | 16 Flight late | fog delays flights |
+| Thu 7 Jan | 22 Samundar mein khamba | no season, a change of subject |
+| Fri 8 Jan | 17 ATM | money day |
+| Sat 9 Jan | fake payment screenshot | shopkeepers, weekend |
+
+After a week compare "Viewed vs swiped away" and "Stayed to watch" of the new ones with the older ones, and make more of the format that holds people best.
+
 ### 18. angeethi-short.mp4 (playlist: Cheezein Kyun?)
 
 **Title:** Band kamre mein ANGEETHI? Ye gas dikhti nahi 😨 #shorts

@@ -13,9 +13,9 @@ Small words on screen: "samjhane ke liye" (the thing shown is made visible to ex
 ## Make now (winter: January, February)
 | # | Question | Test 1 / Test 2 | What moves, and the bar | Take away | Views |
 |---|---|---|---|---|---|
-| 1 | **Band kamre mein angeethi?** | burns all night / put out and taken outside before sleep | gas fills the room; "Hawa mein zeher" | never sleep next to it; a small open window is not enough | 609K |
-| 2 | **Kohre mein high beam?** | high beam / low beam and fog lamps | light bounces back from the drops; "Kitna dikhta hai" | low beam, slow, distance | 1.6M |
-| 3 | **Gas leak! Light jalaoge?** | switch on / doors open, regulator off, no switch | LPG runs along the floor; "Dhamaake ka khatra" | no switch, no fan, open the doors, call from outside. **check** helpline 1906 | 215M |
+| 1 ✅ | **Band kamre mein angeethi?** | burns all night / put out and taken outside before sleep | gas fills the room; "Hawa mein zeher" | never sleep next to it; a small open window is not enough | 609K |
+| 2 ✅ | **Kohre mein high beam?** | high beam / low beam and fog lamps | light bounces back from the drops; "Kitna dikhta hai" | low beam, slow, distance | 1.6M |
+| 3 ✅ | **Gas leak! Light jalaoge?** | switch on / doors open, regulator off, no switch | LPG runs along the floor; "Dhamaake ka khatra" | no switch, no fan, open the doors, call from outside. **check** helpline 1906 | 215M |
 | 4 | **Gas geyser, band bathroom?** | door and window shut / outside or with a way out for air | gas in a small bathroom; "Oxygen" | needs fresh air and a chimney. **check** | 109K |
 | 5 | **Ek moti razai ya do patli?** | one thick / two thin with air between | heat leaves the body; "Garmi" | trapped air keeps you warm. **check** numbers | none found |
 | 6 | **Geyser 24 ghante on?** | always on / 15 minutes before the bath | heat leaks from the tank; "Bijli bill" | **check** units | 99K |
@@ -55,7 +55,7 @@ For us: about 50 to 60 s, four or five problems, side views cut open (our flow s
 
 | # | Question | The chain of problems | Views |
 |---|---|---|---|
-| A | **Samundar ke beech pul ka khamba kaise banta hai?** | water everywhere, a ring of steel, water leaks in, pump, soft mud, piles down to rock | 20M |
+| A ✅ | **Samundar ke beech pul ka khamba kaise banta hai?** | water everywhere, a ring of steel, water leaks in, pump, soft mud, piles down to rock | 20M |
 | B | **Zameen ke neeche paani kahan hai? Kuan aur borewell** | dig, sides fall in, lining, water level drops, drill deeper, dry | 16M |
 | C | **Bheed ke neeche metro tunnel kaise?** | dig from above, road closed; machine, soil falls in, pressure, water, rings | 1.2M |
 | D | **Dam ek jagah se tootta kyun hai?** | as in the reel, but one Indian dam and its true story | 3.5M |
@@ -73,7 +73,7 @@ For us: an emergency that can really happen to an Indian viewer, so it is fun AN
 
 | # | Question | Steps to look up | Views |
 |---|---|---|---|
-| i | **Chalti gaadi ke brake fail. Ab TUM kya karoge?** | pump, lower gears, handbrake slowly, horn and lights, where to steer | 206M |
+| i ✅ | **Chalti gaadi ke brake fail. Ab TUM kya karoge?** | pump, lower gears, handbrake slowly, horn and lights, where to steer | 206M |
 | ii | **Lift beech mein ruk gayi. Ab?** | bell, phone, never force the doors, sit, wait | 40M |
 | iii | **Saap ne kaat liya. Ab?** | keep still, no cutting, no tight rope, hospital | 28M |
 | iv | **Papa achanak gir gaye. TUM karoge CPR?** | 112 or 108, hard and fast in the middle of the chest, 100 to 120 a minute | 22M |
