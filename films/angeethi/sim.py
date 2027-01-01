@@ -13,16 +13,16 @@ def stove(x, y, a=1.): return a * blob(H, W, x / CELL, y / CELL, 9, 3.2).astype(
 l, t, r, b = IN; ROOM = (slice(t * K // CELL, b * K // CELL), slice(l * K // CELL, r * K // CELL))
 def save(name, fr, lv): pathlib.Path("sim").mkdir(exist_ok=True); np.save(f"sim/{name}.npy", np.array(fr)); json.dump([round(float(q), 4) for q in lv], open(f"sim/{name}.json", "w")); print(name, len(fr), "pictures; gas", [round(float(lv[int(i * (len(lv) - 1) / 6)]), 2) for i in range(7)], flush=True)
 def keep(f, fr, lv): fr.append((np.clip(f.gas, 0, 1.25) / 1.25 * 255).astype(np.uint8)); lv.append(f.gas[ROOM].mean())
-def closed(n=600, per=2, a=.42):
+def closed(n=620, per=2, a=.95):
     f = Flow(house(), K); h, g = stove(*STOVE); fr, lv = [], []
-    for i in range(n): [f.step(g * a, h * .16) for _ in range(per)]; keep(f, fr, lv); (pathlib.Path("sim").mkdir(exist_ok=True), np.savez(f"sim/state{i}.npz", u=f.u, v=f.v, T=f.T, gas=f.gas)) if i in (int(n * .22), n - 1) else None
+    for i in range(n): [f.step(g * a, h * .16) for _ in range(per)]; keep(f, fr, lv); (pathlib.Path("sim").mkdir(exist_ok=True), np.savez(f"sim/state{i}.npz", u=f.u, v=f.v, T=f.T, gas=f.gas)) if i in (210, n - 1) else None
     save("closed", fr, lv)
 def start(f, name): d = np.load(name); f.u, f.v, f.T, f.gas = d["u"], d["v"], d["T"], d["gas"]
-def gap(n=170, per=2, a=.42, first=599):
+def gap(n=170, per=2, a=.95, first=619):
     f = Flow(house(gap=True), K); start(f, f"sim/state{first}.npz"); h, g = stove(*STOVE); fr, lv = [], []
     for i in range(n): [f.step(g * a, h * .16) for _ in range(per)]; keep(f, fr, lv)
     save("gap", fr, lv)
-def open_(n=330, per=3, first=132, shut=250):
+def open_(n=360, per=2, first=210, shut=270):
     """the stove is out and carried outside; the warm bad air leaves through the top of the door, cold clean air comes in below"""
     f = Flow(house(door=True), K); start(f, f"sim/state{first}.npz"); f.T = np.maximum(f.T, (cv2.resize(f.gas, (W, H), interpolation=cv2.INTER_AREA) > .02) * .25); m = np.zeros((H, W), np.float32); ll, tt, rr, bb = S(*IN); m[tt:bb, ll:rr] = .16; f.T = np.maximum(f.T, m); h, g = stove(*OUT, .5); fr, lv = [], []
     for i in range(n):
