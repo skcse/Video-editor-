@@ -10,7 +10,7 @@ The first film of the third format in `IDEAS.md` ("Agar TUM hote?").
 
 **Speed on screen** is worked out in `ghat.py`: a 6 % slope, rolling and air drag, engine braking of 0.12, 0.75 and 1.55 m/s2 in 4th, 3rd and 2nd gear, and a handbrake of about 2 m/s2. It is an example, not a promise.
 
-1. Voice, relaxed: `python ../voice/talk.py brake A:12 B:12 C:12 D:12`; check with `../voice/check.py`
+1. Voice, relaxed: `python ../voice/talk.py brake A:7 B:12 C:12 D:12`; check with `../voice/check.py`
 2. `python3 align_long.py`, `python3 snap.py`, `python3 fixtimes.py`
 3. `blender-python things.py objects` (pedals, gear lever, handbrake, hazard button)
 4. `python3 sound.py`, `python3 film.py ../../out/brake-short.mp4 --audio audio/mix.wav`

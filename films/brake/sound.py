@@ -14,7 +14,7 @@ def skid(d): t = tt(d); return filt(noise(d), [900, 2600], "band") * (.6 + .4 * 
 def hooter(d): t = tt(d); return sum(np.sign(np.sin(pi2 * f * t)) * .5 + np.sin(pi2 * f * t) for f in (415, 523)) * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .03)
 def clack(): return filt(noise(.05), [700, 5000], "band") * np.exp(-tt(.05) / .010)
 def ratchet(n, d): o = np.zeros(int(SR * (d + .1))); [o.__iadd__(np.pad(clack() * .8, (int(SR * d * i / n), len(o)))[:len(o)]) for i in range(n)]; return o
-add(boom(1.5), .02, .20); add(motor(0, F.STOP + .05), .0, .085); add(tock(150), F.BR, .16); add(thud(), F.BR + .26, .26); add(boom(2.2), F.SEE - .02, .30); add(swell(.5), A(1, "तुम", 2) - .48, .09); add(boom(1.6), A(1, "तुम", 2), .24)
+add(boom(1.5), .02, .20); add(motor(0, F.STOP + .05), .0, .085); add(tock(150), F.BR, .16); add(thud(), F.DROP + .14, .30); add(boom(2.2), F.SEE - .02, .30); add(swell(.5), A(1, "तुम", 2) - .48, .09); add(boom(1.6), A(1, "तुम", 2), .24)
 add(clack(), A(2, "मत"), .2); add(tock(220), A(2, "मत"), .14); add(clack(), A(2, "लॉक"), .26); add(thud(), A(2, "लॉक"), .16)
 [add(tock(170 if i % 2 == 0 else 250), q, .13) for i, q in enumerate(F.PUMP)]; add(chime(), A(3, "प्रेशर") + .05, .10)
 for q in (F.G3, F.G2): add(clack(), q - .22, .22); add(tock(190), q + .06, .17)

@@ -4,7 +4,7 @@ import script, sys, pathlib, os
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "flow"))
 from ways import *
 from ghat import *
-T2, T3, T4, T5, T6, T7 = (CUT(i) for i in (2, 3, 4, 5, 6, 7)); BR = A(1, "दबाया"); SEE = A(1, "ब्रेक", 2); G3, G2 = A(4, "तीसरा"), A(4, "दूसरा"); SLOW = A(5, "धीरे"); WHAT = A(5, "एकदम"); EMPTY = A(6, "ख़ाली"); STOP = A(6, "रुक") + .1
+T2, T3, T4, T5, T6, T7 = (CUT(i) for i in (2, 3, 4, 5, 6, 7)); BR = A(1, "दबाया"); SEE = A(1, "ब्रेक", 2); DROP = A(1, "सीधा") - .05; G3, G2 = A(4, "तीसरा"), A(4, "दूसरा"); SLOW = A(5, "धीरे"); WHAT = A(5, "एकदम"); EMPTY = A(6, "ख़ाली"); STOP = A(6, "रुक") + .1
 D = Drive(0, Z(7) + 2, BR, G3 + .25, G2 + .25, SLOW, STOP); OPEN = D.at(EMPTY - .2)[1]
 def turn(t):
     d = D.at(t)[1]; return sum(bend(d + k, OPEN) for k in (0, 6, 12)) / 3 * 60
@@ -25,13 +25,13 @@ def speed(c, t, t0=0.): v = D.at(t)[0]; bar(c, t, f"Raftaar: {int(round(v))} km/
 SMALL = "sirf samjhane ke liye: asli training zaroor lo"
 def red(c, a): c.drawRect(skia.Rect.MakeXYWH(0, PY, W, PH), P(Color4f=C("#c8102a", a)))
 def press(t):
-    if t < T2: u = (3 * out(t, BR - .12, .22) + 6 * out(t, BR + .20, .22)) / 9; return u
+    if t < T2: u = (3 * out(t, BR - .12, .22) + 6 * out(t, DROP, .24)) / 9; return u
     d1, c1, d2, c2 = PUMP; return max(out(t, d1 - .06, .16) * (1 - out(t, c1 - .02, .18)), out(t, d2 - .06, .16) * (1 - out(t, c2 - .02, .18)), 5 / 9 * out(t, A(3, "थोड़ा") - .05, .25))
 PUMP = tuple(A(3, w, k) for k in (1, 2) for w in ("दबाओ", "छोड़ो"))
 def hook(c, t):
     frame_(c)
     if t < BR - .35 or t > SEE - .1: z = 1.16 - .10 * min(1, t / 2); view(c, lambda c: ahead(c, t), (540, 470, z)); red(c, .30 * math.exp(-max(0, t - SEE) * 2.2) * (t > SEE - .1)); speed(c, t, SEE)
-    else: view(c, lambda c: clip3d(c, "pedals", 10, press(t), t), (540, 500 + 40 * press(t), 1.05 + .12 * inout(t, BR, .9))); red(c, .25 * out(t, BR + .22, .1) * math.exp(-max(0, t - BR - .3) * 3))
+    else: view(c, lambda c: clip3d(c, "pedals", 10, press(t), t), (540, 500 + 40 * press(t), 1.05 + .12 * inout(t, BR, .9))); red(c, .30 * out(t, DROP + .1, .1) * math.exp(-max(0, t - DROP - .2) * 2))
     w = A(1, "तुम", 2); title(c, t, "BRAKE FAIL.", "Ab TUM?", T2); s = spring(t, w - .03, 2., .5)
     if s > .02 and t > SEE: c.save(); c.translate(540, PY + 360); c.scale(s, s); txt(c, "TUM", 6, 8, 260, "#000000", .5); txt(c, "TUM", 0, 0, 260, "#ffd23a"); c.restore()
     caps(c, t); note(c, SMALL)

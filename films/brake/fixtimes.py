@@ -1,10 +1,10 @@
 """Hand corrections of word starts (line, word, seconds), then every pause longer than KEEP seconds is cut down to KEEP in the voice, and the word times move with it.
 After the result a breath is added, so that it can be read. Run once, after align_long.py and snap.py."""
 import json, subprocess, numpy as np
-KEEP, SR = .70, 48000
-HOLD = {}
+KEEP, SR = .60, 48000
+HOLD = {1: .15, 6: .55}
 d = json.load(open("audio/words.json")); w = d["words"]
-FIX = ()                                        # (line, word, seconds)
+FIX = ()      # (line, word, seconds)
 for l, j, a in FIX: q = w[str(l)][j]; q[0] = a; q[1] = max(a + .05, q[1])
 x = np.frombuffer(subprocess.run(f"ffmpeg -v error -i audio/voice.flac -f f32le -ac 1 -ar {SR} -".split(), capture_output=True, check=True).stdout, np.float32); h = SR // 50; e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-6); q = e < -44; cuts = []; i = 0
 while i < len(q):
