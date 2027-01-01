@@ -79,7 +79,7 @@ def boom_(c, t):
     if t < ins - .08: view(c, lambda c: plate_(c, t, out(t, PRESS + .05, .1), inout(t, T3 - .5, .55)), (560, 420, 1.14))
     elif t < IGN: view(c, lambda c: spark(c, t, inout(t, ins, max(.5, A(3, "चिंगारी") + .15 - ins))), (510, 510, 1.05 + .2 * inout(t, ins, 1.6)))
     else: view(c, lambda c: (c.translate(sh * math.sin(t * 71), sh * math.cos(t * 63)), kitchen(c, t, LEAKS if t < IGN + .5 else None, N0, light=1. if t < IGN + .3 else 0.), fire(c, t, IGN, N0)), (540, 560, 1.12 - .08 * inout(t, IGN, .8)))
-    head(c, t, 1, "Switch dabaya", T3 + .03, col="#ff5a3c"); bar(c, t, "Kitchen mein GAS", 1., T3 - 1); caps(c, t); note(c, SMALL)
+    head(c, t, 0, "Switch dabaya...", T3 + .03, col="#ff8a7a"); bar(c, t, "Kitchen mein GAS", 1., T3 - 1); caps(c, t); note(c, SMALL)
 def never(c, t):
     frame_(c); a, on, of, fn = A(4, "कोई"), A(4, "ऑन"), A(4, "ऑफ़"), A(4, "पंखा")
     def pic(c):
@@ -89,13 +89,13 @@ def never(c, t):
                 s = spring(t, q - .04, 2., .5)
                 if s > .02: c.save(); c.translate(x, 880); c.scale(s, s); rrect(c, -150, -62, 300, 124, 30, "#0b1020", .94, 0); txt(c, w, 0, 0, 92, "#ffffff"); c.drawLine(-120, 0, 120, 0, P(AntiAlias=True, Color4f=C("#d3202f"), StrokeWidth=16, StrokeCap=P.kRound_Cap)); c.restore()
         else: grad(c, 0, 0, 1080, 1000, "#274a5e", "#1d3546"); fan(c, t, 540, 500, 1.3 + .7 * spring(t, fn - .05, 1.9, .55))
-    view(c, pic, (500, 540, 1.0 + .03 * (t - T4))); cross(c, 500 if t < fn - .1 else 540, PY + 470, 250, spring(t, (A(4, "स्विच") if t < fn - .1 else fn + .28) - .04, 2.1, .45)); head(c, t, 2, "Kuch bhi MAT chhuo", a - .1, col="#22b07a"); txt(c, "toh kya karein?", 540, 205, 80, "#ffffff", clamp((a - .1 - t) * 6)); caps(c, t); note(c, "maachis, fan, fridge, phone: andar kuch nahi")
+    view(c, pic, (500, 540, 1.0 + .03 * (t - T4))); cross(c, 500 if t < fn - .1 else 540, PY + 470, 250, spring(t, (A(4, "स्विच") if t < fn - .1 else fn + .28) - .04, 2.1, .45)); head(c, t, 0, "kuch bhi MAT chhuo", a - .1, col="#ffffff"); txt(c, "toh kya karein?", 540, 205, 80, "#ffffff", clamp((a - .1 - t) * 6)); caps(c, t); note(c, "maachis, fan, fridge, phone: andar kuch nahi")
 def fopen(t): return clamp((t - DR - .1) * 30 * .95, 0, OPEN.n - 1)
 def clear(c, t):
     frame_(c); rg = A(5, "बंद"); f = fopen(t)
     if t < A(5, "फिर") - .05: view(c, lambda c: regulator(c, t, inout(t, rg - .15, .4)), (540, 500, 1.0 + .10 * inout(t, T5, 2.))); tick(c, 830, PY + 240, 96, spring(t, rg + .25, 2., .5))
     else: sim, g = (LEAKS, N0 - 30 * max(0, DR + .1 - t)) if t < DR + .1 else (OPEN, f); view(c, lambda c: kitchen(c, t, sim, g, out(t, DR, .45), out(t, WN + .05, .4), 1.), cams(t, [(0, 560, 560, 1.06), (A(5, "क्योंकि") - .15, 720, 760, 1.55), (WN - .2, 500, 560, 1.)]))
-    head(c, t, 2, "Regulator BAND", T5 + .02, A(5, "फिर") - .1, col="#22b07a"); head(c, t, 2, "DARWAZA poora khula", A(5, "फिर"), col="#22b07a"); bar(c, t, "Kitchen mein GAS", (OPEN.level(f) / FULL if t > DR + .1 else 1.), T5 - 1); caps(c, t); note(c, "gas paani ki tarah darwaze se bahar behti hai" if t > A(5, "क्योंकि") else SMALL)
+    head(c, t, 1, "Regulator BAND", T5 + .02, A(5, "फिर") - .1, col="#22b07a"); head(c, t, 2, "DARWAZA poora khula", A(5, "फिर"), col="#22b07a"); bar(c, t, "Kitchen mein GAS", (OPEN.level(f) / FULL if t > DR + .1 else 1.), T5 - 1); caps(c, t); note(c, "gas paani ki tarah darwaze se bahar behti hai" if t > A(5, "क्योंकि") else SMALL)
 def call(c, t):
     frame_(c); D = [A(6, w) for w in ("एक", "नौ", "शून्य", "छह")]
     def pic(c):
