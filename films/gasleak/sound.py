@@ -16,5 +16,5 @@ reg = A(5, "बंद"); add(boom(1.5), .02, .22); add(hiss(A(1, "लाइट")
 add(click(), F.PRESS + .05, .34); add(zap(.7), A(3, "चिंगारी") - .1, .10); add(ting(2093, .7), A(3, "चिंगारी"), .05); add(blast(2.6), F.IGN + .02, .62); add(flames(max(.5, F.T4 - F.IGN - .1)), F.IGN + .1, .20)
 [add(tock(f), A(4, w), .14) for w, f in (("स्विच", 230), ("ऑन", 250), ("ऑफ़", 210), ("पंखा", 190))]; add(hiss(max(.4, reg - F.T5)), F.T5 + .02, .035); add(click(1400), reg + .05, .30); add(chime(), reg + .27, .09)
 add(creak(.5), F.DR, .05); add(rush(3.2), F.DR + .2, .085); add(creak(.35), F.WN + .05, .03); add(whoosh(.5), F.T6, .05); [add(sum(np.sin(pi2 * f * tt(.16)) for f in p) * np.minimum(1, tt(.16) / .005) * np.minimum(1, (.16 - tt(.16)) / .02), A(6, w) + .02, .045) for w, p in (("एक", (697, 1209)), ("नौ", (852, 1477)), ("शून्य", (941, 1336)), ("छह", (770, 1477)))]
-k, d = A(7, "स्विच"), A(7, "दरवाज़ा"); add(paper(.35), F.T7 + .02, .07); [add(pop(470 + 70 * i), q + .28, .07) for i, q in enumerate((k, d, d + .7))]; add(pop(620), A(7, "और") + .25, .09); add(chime(), Zl(7) + .06, .12)
+k, d = A(7, "स्विच"), A(7, "दरवाज़ा"); add(paper(.35), F.T7 + .02, .07); [add(pop(470 + 70 * i), q + .28, .07) for i, q in enumerate((A(7, "गैस"), d, d + .7))]; add(pop(620), A(7, "और") + .25, .09); add(chime(), Zl(7) + .06, .12)
 finish(mus, fx, .26)

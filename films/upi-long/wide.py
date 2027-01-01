@@ -175,7 +175,7 @@ def yaad(c, t, rows, t0, x=540, y=1010, w=940, head="YAAD RAKHO"):
     """the last card of a useful film, good for a screenshot: rows = [(small words, big words, time, colour)]"""
     n = len(rows); h = 250 + n * 262; u = spring(t, t0 - .04, 1.9, .55)
     if u <= .02: return
-    c.save(); c.translate(x, y); c.rotate(-1.2 + .35 * math.sin(t * 1.3)); c.scale(u, u); rrect(c, -w/2, -h/2, w, h, 44, "#fff6dc", 1, .42, "#ffe9b4"); rrect(c, -w/2, -h/2, w, 176, 44, "#d3202f", 1, 0); c.drawRect(skia.Rect.MakeXYWH(-w/2, -h/2 + 110, w, 66), P(Color4f=C("#d3202f"))); txt(c, head, 0, -h/2 + 90, 112, BUTTER); [c.drawCircle(k * w * .41, -h/2 + 88, 17, P(AntiAlias=True, Color4f=C("#7a0f18"))) for k in (-1, 1)]
+    c.save(); c.translate(x, y); c.rotate(-1.2 + .75 * math.sin(t * 2.0)); c.scale(u, u); rrect(c, -w/2, -h/2, w, h, 44, "#fff6dc", 1, .42, "#ffe9b4"); rrect(c, -w/2, -h/2, w, 176, 44, "#d3202f", 1, 0); c.drawRect(skia.Rect.MakeXYWH(-w/2, -h/2 + 110, w, 66), P(Color4f=C("#d3202f"))); txt(c, head, 0, -h/2 + 90, 112, BUTTER); [c.drawCircle(k * w * .41, -h/2 + 88, 17, P(AntiAlias=True, Color4f=C("#7a0f18"))) for k in (-1, 1)]
     for i, (a, b, q, col) in enumerate(rows):
         v = out(t, q - .05, .35); yy = -h/2 + 176 + 131 + i * 262
         if i: c.drawLine(-w/2 + 60, yy - 131, w/2 - 60, yy - 131, P(Color4f=C("#c9a860", .6), StrokeWidth=4))

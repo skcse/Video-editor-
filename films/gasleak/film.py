@@ -45,6 +45,9 @@ def plate_(c, t, on=0., near=1.):
     grad(c, 0, 0, 1080, 1000, "#274a5e", "#1d3546"); rrect(c, 190, 190, 620, 620, 44, "#000000", .25, 0); rrect(c, 180, 174, 620, 620, 44, "#f4f1e8", 1, 0); rrect(c, 204, 198, 572, 572, 32, "#e6e1d3", 1, 0)
     for i in range(3): x, y = 232 + i * 176, 236; u = on if i == 2 else 0.; rrect(c, x, y, 160, 270, 22, "#cfc8b6", 1, 0); rrect(c, x + 10, y + 10, 140, 250, 18, "#fbf9f2", 1, 0); rect(c, x + 10, y + 10 + 125 * (1 - u), 140, 125, "#d9d3c2", .9); disc(c, x + 80, y + 40 + 180 * u, 9, "#e23a2a" if u > .5 else "#b5ae9c")
     [disc(c, 300 + dx, 600 + dy, q, "#4a4438") for dx, dy, q in ((90, 0, 22), (30, 80, 17), (150, 80, 17))]; rrect(c, 560, 560, 190, 160, 20, "#fbf9f2", 1, 0); disc(c, 655, 640, 46, "#d9d3c2"); rrect(c, 648, 600, 14, 44, 6, "#4a4438", 1, 0); finger(c, mix(1080, 664, near), 372 + 10 * math.sin(t * 5) * (1 - on)) if near > .01 else None
+def wisps(c, t, a=1., n=46):
+    """gas drifting past, seen from close"""
+    for i in range(n): R = random.Random(i + 40); k = R.random(); x = (R.uniform(0, 1400) + t * mix(40, 130, k)) % 1400 - 160; y = R.uniform(120, 1000) + 26 * math.sin(t * R.uniform(.6, 1.3) + i); q = mix(26, 110, k); c.drawCircle(x, y, q, P(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((x, y), q, [C(("#ffd02a", "#8ed04a", "#ff8a1e")[i % 3], .42 * a).toColor(), C(("#ffd02a", "#8ed04a", "#ff8a1e")[i % 3], 0.).toColor()])))
 def spark(c, t, u):
     """inside the switch: two pieces of copper nearly touch, and the spark jumps"""
     grad(c, 0, 0, 1080, 1000, "#14202e", "#0b131c"); rrect(c, 120, 170, 840, 660, 60, "#e6e1d3", 1, 0); rrect(c, 160, 210, 760, 580, 44, "#1a2230", 1, 0); R = random.Random(2); [disc(c, 180 + (R.uniform(0, 720) + t * R.uniform(10, 40)) % 720, R.uniform(230, 770), R.uniform(5, 11), ("#a8dc6a", "#ffe04a")[i % 2], .55) for i in range(90)]; g = mix(150, 26, u); cu, c2 = "#d98a4a", "#f2b87a"
@@ -76,7 +79,7 @@ def spread(c, t):
     head(c, t, 0, "hawa se BHAARI", T2 + .05, col="#ffffff"); bar(c, t, "Kitchen mein GAS", lvl(t, f, LEAKS), T2 + .1); caps(c, t); note(c, SMALL)
 def boom_(c, t):
     frame_(c); ins = A(3, "अंदर"); sh = 16 * math.exp(-max(0, t - IGN - .25) * 2.6) * (t > IGN + .15)
-    if t < ins - .08: view(c, lambda c: plate_(c, t, out(t, PRESS + .05, .1), inout(t, T3 - .5, .55)), (560, 420, 1.14))
+    if t < ins - .08: view(c, lambda c: (plate_(c, t, out(t, PRESS + .05, .1), inout(t, T3 - .5, .55)), wisps(c, t)), (600, 410, 1.10 + .26 * inout(t, T3, max(.8, ins - T3))))
     elif t < IGN: view(c, lambda c: spark(c, t, inout(t, ins, max(.5, A(3, "चिंगारी") + .15 - ins))), (510, 510, 1.05 + .2 * inout(t, ins, 1.6)))
     else: view(c, lambda c: (c.translate(sh * math.sin(t * 71), sh * math.cos(t * 63)), kitchen(c, t, LEAKS if t < IGN + .5 else None, N0, light=1. if t < IGN + .3 else 0.), fire(c, t, IGN, N0)), (540, 560, 1.12 - .08 * inout(t, IGN, .8)))
     head(c, t, 0, "Switch dabaya...", T3 + .03, col="#ff8a7a"); bar(c, t, "Kitchen mein GAS", 1., T3 - 1); caps(c, t); note(c, SMALL)
@@ -99,13 +102,13 @@ def clear(c, t):
 def call(c, t):
     frame_(c); D = [A(6, w) for w in ("एक", "नौ", "शून्य", "छह")]
     def pic(c):
-        kitchen(c, t, OPEN, min(OPEN.n - 1, fopen(t)), 1., 1., 1.); rect(c, 0, 0, 1080, 1000, "#060a18", .62); u = out(t, T6, .45); c.save(); c.translate(540, 520 + 700 * (1 - u)); c.rotate(-3); rrect(c, -250, -440, 500, 900, 64, "#0a0c12", 1, .6); rrect(c, -232, -422, 464, 864, 50, "#16203a", 1, 0); txt(c, "LPG emergency", 0, -330, 46, "#9fb4dc", f=5); [txt(c, d, -126 + i * 84, -220, 150 * max(.01, spring(t, q - .04, 1.9, .55)), "#ffd23a") for i, (d, q) in enumerate(zip("1906", D)) if t > q - .04]
+        kitchen(c, t, OPEN, min(OPEN.n - 1, fopen(t)), 1., 1., 1.); rect(c, 0, 0, 1080, 1000, "#060a18", .62); u = out(t, T6, .45); c.save(); c.translate(540, 520 + 700 * (1 - u)); c.rotate(-3 + 1.1 * math.sin(t * 2.1)); rrect(c, -250, -440, 500, 900, 64, "#0a0c12", 1, .6); rrect(c, -232, -422, 464, 864, 50, "#16203a", 1, 0); txt(c, "LPG emergency", 0, -330, 46, "#9fb4dc", f=5); [txt(c, d, -126 + i * 84, -220, 150 * max(.01, spring(t, q - .04, 1.9, .55)), "#ffd23a") for i, (d, q) in enumerate(zip("1906", D)) if t > q - .04]
         keys = "123456789*0#"
         for i, k in enumerate(keys): x, y = -130 + (i % 3) * 130, -70 + (i // 3) * 108; hit = max([math.exp(-max(0, t - q) * 6) * (t > q - .03) for d, q in zip("1906", D) if d == k] or [0]); disc(c, x, y, 46, "#2a3a62"); disc(c, x, y, 46, "#ffd23a", hit); txt(c, k, x, y, 50, "#ffffff")
-        disc(c, 0, 378, 46, "#22b07a"); c.restore()
+        g = (t * 1.4) % 1; disc(c, 0, 378, 46 + 40 * g, "#22b07a", .6 * (1 - g)); disc(c, 0, 378, 46, "#22b07a"); c.restore()
     view(c, pic, (540, 520, 1.0 + .04 * inout(t, D[0], 2.))); head(c, t, 3, "BAHAR se phone", T6 + .02, col="#22b07a"); caps(c, t); note(c, "1906: LPG leak ki emergency helpline, 24 ghante")
 def keep(c, t):
-    frame_(c); view(c, lambda c: kitchen(c, t, OPEN, OPEN.n - 60 + 10 * (t - T7), 1., 1., 1.), (540, 500, 1.)); c.drawPaint(P(Color4f=C("#0b1020", .72 * out(t, T7, .3)))); k, d, v = A(7, "स्विच"), A(7, "दरवाज़ा"), A(7, "और")
-    yaad(c, t, [("gas ki badbu aaye?", "SWITCH mat chhuo", k, "#c8281c"), ("regulator band, aur", "DARWAZA poora khola", d, "#1f8a4a"), ("bahar jaakar phone", "1906", d + .7, "#1f5fc0")], T7 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "MUMMY ko BHEJO", s * (1 + .018 * math.sin((t - v) * 5)), "#ffd23a", "#2a1408", 88, -1.5)
+    frame_(c); view(c, lambda c: kitchen(c, t, OPEN, OPEN.n - 60 + 10 * (t - T7), 1., 1., 1.), (540, 500, 1. + .03 * (t - T7))); c.drawPaint(P(Color4f=C("#0b1020", .72 * out(t, T7, .3)))); k, d, v = A(7, "स्विच"), A(7, "दरवाज़ा"), A(7, "और")
+    yaad(c, t, [("gas ki badbu aaye?", "SWITCH mat chhuo", A(7, "गैस"), "#c8281c"), ("regulator band, aur", "DARWAZA poora khola", d, "#1f8a4a"), ("bahar jaakar phone", "1906", d + .7, "#1f5fc0")], T7 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "MUMMY ko BHEJO", s * (1 + .018 * math.sin((t - v) * 5)), "#ffd23a", "#2a1408", 88, -1.5)
 SC = [(0, "cut", hook), (T2, "cut", spread), (T3, "cut", boom_), (T4, "cut", never), (T5, "cut", clear), (T6, "cut", call), (T7, "cut", keep)]
 if __name__ == "__main__": run(SC)
