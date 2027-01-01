@@ -15,14 +15,17 @@ class Heavy(Flow):
 def save(name, fr, lv): pathlib.Path("sim").mkdir(exist_ok=True); np.save(f"sim/{name}.npy", np.array(fr)); json.dump([round(float(q), 4) for q in lv], open(f"sim/{name}.json", "w")); print(name, len(fr), "pictures; gas", [round(float(lv[int(i * (len(lv) - 1) / 6)]), 3) for i in range(7)], flush=True)
 def keep(f, fr, lv): fr.append((np.clip(f.gas, 0, 1.25) / 1.25 * 255).astype(np.uint8)); lv.append(f.gas[ROOM].mean())
 SRC = blob(H * K, W * K, LEAK[0] * K / CELL, LEAK[1] * K / CELL, 13, 7)
-def leak(n=560, per=2, a=.55):
+def leak(n=700, per=2, a=.55):
     f = Heavy(kitchen(), K); fr, lv = [], []
     for i in range(n): [f.go(SRC * a * (1 + .5 * np.sin(i * .21) * np.sin(i * .057))) for _ in range(per)]; keep(f, fr, lv)
     np.savez("sim/state.npz", u=f.u, v=f.v, gas=f.gas); save("leak", fr, lv)
 def open_(n=380, per=2):
     """the regulator is shut; the door, then the window, stand open. Nothing else pushes the air but a light night breeze"""
     f = Heavy(kitchen(True, True), K); d = np.load("sim/state.npz"); f.u, f.v, f.gas = d["u"], d["v"], d["gas"]; fr, lv = [], []; br = np.zeros((H, W), np.float32); w0, w1 = S(*WIN); br[w0:w1, :S(IN[0])[0] + 3] = .0035
-    for i in range(n): [f.go(None, .9996, (br, 0 * br)) for _ in range(per)]; keep(f, fr, lv)
+    x = S(IN[2] + WALL)[0]; away = np.ones((H, W), np.float32); away[:, x:] = np.linspace(.995, .93, W - x); big = cv2.resize(away, (W * K, H * K))      # outside, the night air carries the gas off for good
+    for i in range(n):
+        for _ in range(per): f.go(None, .9996, (br, 0 * br)); f.gas *= big; f.v[:, x:] *= .97
+        keep(f, fr, lv)
     save("open", fr, lv)
 if __name__ == "__main__":
     pathlib.Path("sim").mkdir(exist_ok=True)
