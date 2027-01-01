@@ -47,11 +47,11 @@ def holes(mus, H):
     gate = np.ones(N)
     for a, z, g in H: gate[int(a*SR):int(z*SR)] = g
     k = int(.035*SR); h = np.hanning(2*k+1); mus *= np.convolve(np.pad(gate, (k, k), "edge"), h / h.sum(), "valid")[:N]
-def finish(mus, fx):
+def finish(mus, fx, level=.40):
     ir = rng.standard_normal((2, int(1.6*SR))) * np.exp(-np.arange(int(1.6*SR)) / SR / .34); ir /= np.sqrt((ir**2).sum(1, keepdims=True))
     wet = lambda b, a: b + a * np.stack([fftconvolve(b[c], ir[c])[:N] for c in (0, 1)]); mus, fx = wet(mus, .20), wet(fx, .20)
     v = np.zeros(N); x = read("audio/voice.flac"); v[:min(N, len(x))] = x[:N]; v /= np.abs(v).max(); env = np.sqrt(np.maximum(0, filt(v**2, 6, o=1))); duck = np.maximum(1 / (1 + 7 * np.clip(env * 4, 0, 1)), .30)
-    v = filt(v, 75, "high"); rms = lambda q: np.sqrt((q**2).mean()); vr = np.sqrt((v[np.abs(v) > .02]**2).mean()); mus *= .40 * vr / rms(mus); fx *= .62 / max(.62, np.abs(fx).max())
+    v = filt(v, 75, "high"); rms = lambda q: np.sqrt((q**2).mean()); vr = np.sqrt((v[np.abs(v) > .02]**2).mean()); mus *= level * vr / rms(mus); fx *= .62 / max(.62, np.abs(fx).max())
     early = np.stack([fftconvolve(v, ir[c][:int(.3*SR)] * np.exp(-np.arange(int(.3*SR)) / SR / .06))[:N] for c in (0, 1)]); mix = v * .85 + early * .03 + mus * duck + fx * (.45 + .55 * duck) * .8
     f = np.ones(N); k = int(.12*SR); f[-k:] = np.linspace(1, 0, k); mix *= f; mix /= np.abs(mix).max() / .9
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "acompressor=threshold=-16dB:ratio=2.2:attack=8:release=160,loudnorm=I=-14.5:TP=-1.8:LRA=11", "-ar", "48000", "audio/mix.wav"], input=mix.T.tobytes(), check=True); print("mix", round(D, 1), "s")

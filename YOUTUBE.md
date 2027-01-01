@@ -261,6 +261,24 @@ Kisi asli airline ya app ki tasveer nahi hai. Awaaz aur animation: AI aur code k
 
 **Pinned comment:** Aapki flight sabse zyada kitne ghante late hui? ✈️ Aur airline ne kya diya? 👇
 
+### 17. atm-short.mp4 (playlist: Paisa Kyun?)
+
+**Title:** ATM ne ₹10,000 kaate... NOTE NAHI aaye! Ab bank bharega 🏧 #shorts
+
+**Description:**
+ATM se paisa kat gaya par note nahi nikle? Ghabrao mat. RBI ka niyam aapke saath hai.
+✅ 5 din ke andar bank ko poora paisa wapas karna hai.
+✅ Der ki toh har din ke ₹100 extra, aapko maangna bhi nahi padega. 15ve din mila? ₹1,000 upar se.
+⚠️ ATM par chipka helpline number mat milana. Thag apna number chipka dete hain. Sirf card ke peeche wala number milao.
+📸 Parchi ya screen ki photo lo: tareekh, samay, ATM ID aur rakam. Phir apne bank mein shikayat karo, chahe ATM kisi aur bank ka ho.
+Bank 30 din mein jawab na de? RBI Ombudsman: cms.rbi.org.in
+Niyam: RBI Digital Payments (Customer Protection) Directions, 24 December 2026. Din = calendar ke din. Ye tab hai jab note sach mein nahi nikle aur galti aapki nahi thi.
+Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se.
+
+#atm #rbi #bank #paisa #aisakyun #hinglish
+
+**Pinned comment:** Aapke saath kabhi hua? Paisa kitne din mein wapas aaya? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
