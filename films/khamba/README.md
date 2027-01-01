@@ -8,6 +8,6 @@ The first film of the second format in `IDEAS.md`: every fix brings a new proble
 - Concrete hardens through a reaction of cement with water, it does not dry; without water it gains only about half the strength (NRMCA; Penn State). New roofs are kept wet for at least 7 days.
 - Widths are drawn larger than true; the picture says so.
 
-1. Voice, relaxed: `python ../voice/talk.py khamba A:12 B:12 C:12 D:12`; check with `../voice/check.py`
+1. Voice, relaxed: `python ../voice/talk.py khamba A:7 B:12 C:12 D:12`; check with `../voice/check.py`
 2. `python3 align_long.py`, `python3 snap.py`, `python3 fixtimes.py`
 3. `python3 sound.py`, `python3 film.py ../../out/khamba-short.mp4 --audio audio/mix.wav`
