@@ -1,5 +1,23 @@
 # Next three videos (in this order, after the temple vault)
 
+## Useful shorts (added 1 January 2027)
+
+The test for every new video: what can the viewer do after watching? Save or get money, avoid a loss, or decide better. If there is no answer, do not make it. The last seconds are one "YAAD RAKHO" card with one clear line. Topics everybody has (phone, SIM, notes, shopping) did far better here than loans and cards.
+
+The channel owner sent a list of eight ideas; these are the ones to make, in this order, after the ATM film (`films/atm`):
+
+1. **"Aapke naam par kitne SIM chal rahe hain?"** One free check on Sanchar Saathi (the TAFCOP page): number, OTP, list, report the ones you do not know. From "3 government portals": one portal for one video. Check the limit of SIMs per person first.
+2. **"Ye 60% OFF nakli hai! Pakad sakte ho?"** A made-up product whose price went up before the sale; a price history site shows it. Name no shop. Best before the Republic Day sales, about 13 to 22 January 2027 (dates not announced on 1 January).
+3. **"Aapka phone chupchaap paise kaat raha hai!"** Free trials that renew: where to find and stop UPI AutoPay in the app.
+4. **Money sent to a wrong UPI ID.** No undo button; a genuine mistake usually needs the receiver's agreement, so do not promise the money comes back. Fast complaint to the app and your bank; then NPCI; the RBI Ombudsman after 30 days without an answer.
+
+Later, they fit fewer people:
+- Car insurance: plastic and rubber parts 50% off, **fibreglass 30%** (the list said 50%), glass nothing.
+- Term insurance: **the list's hook is wrong.** It says families lose the claim after paying for 10 years; by Section 45 a life policy cannot be questioned on any ground after 3 years. A right hook is about the first 3 years.
+- Credit card points: money ideas about cards and loans got few views so far.
+
+Done: flight rights (`films/flight`).
+
 ## Next shorts, "Pakad sakte ho?" (added 29 December 2026)
 
 Why: on this channel the videos that make the viewer play or feel danger did best (fake note 1.1K views in a few hours, lift), and the ones that only explain did worst (no-cost EMI). So: a game or a threat in the first picture, about 30 seconds, one hidden thing for the comments.
