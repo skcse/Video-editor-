@@ -11,9 +11,9 @@ def turn(t):
 OBJ = pathlib.Path(os.environ.get("OBJECTS", HERE / "objects"))
 @functools.lru_cache(40)
 def pic(name): f = OBJ / name; return skia.Image.open(str(f)) if f.exists() else None
-def clip3d(c, name, n, u, t=0.):
+def clip3d(c, name, n, u, t=0., dy=0):
     """a close-up made in 3D, full picture; u from 0 to 1. It trembles with the engine, and the light of the road slides over it"""
-    q = clamp(u) * (n - 1); i = int(q); f = q - i; rect(c, 0, 0, 1080, 1000, "#15171d"); R = skia.Rect.MakeXYWH(-12 + 2.2 * math.sin(t * 43) + 5 * math.sin(t * 2.3), -52 + 2.4 * math.sin(t * 37 + 1) + 4 * math.sin(t * 1.7), 1104, 1104)
+    q = clamp(u) * (n - 1); i = int(q); f = q - i; rect(c, 0, 0, 1080, 1000, "#15171d"); R = skia.Rect.MakeXYWH(-12 + 2.2 * math.sin(t * 43) + 5 * math.sin(t * 2.3), -52 + dy + 2.4 * math.sin(t * 37 + 1) + 4 * math.sin(t * 1.7), 1104, 1104)
     for k, a in ((i, 1.), (min(i + 1, n - 1), f)):
         im = pic(f"{name}/{k:03d}.png")
         if im and a > .02: c.drawImageRect(im, R, SAMP, P(Alphaf=a))
@@ -54,7 +54,7 @@ def pump(c, t):
 def gears(c, t):
     frame_(c); eng = A(4, "अब"); u = (10 * inout(t, G3 - .28, .42) + 11 * inout(t, G2 - .34, .55)) / 21
     if t < eng - .1:
-        view(c, lambda c: clip3d(c, "gear", 22, u, t), cams(t, [(0, 540, 500, 1.10), (A(4, "चौथे") - .2, 540, 500, 1.0), (G2 + .2, 500, 560, 1.12)])); n = "4" if t < G3 else "3" if t < G2 else "2"; k = spring(t, {"4": A(4, "चौथे"), "3": G3, "2": G2}[n] - .03, 2., .5); c.save(); c.translate(900, PY + 170); c.scale(max(.01, k), max(.01, k)); rrect(c, -95, -105, 190, 210, 36, "#0b1020", .9, 0); txt(c, n, 0, 0, 170, "#ffd23a"); c.restore()
+        view(c, lambda c: clip3d(c, "gear", 22, u, t, 42), cams(t, [(0, 540, 500, 1.10), (A(4, "चौथे") - .2, 540, 500, 1.0), (G2 + .2, 500, 560, 1.12)])); n = "4" if t < G3 else "3" if t < G2 else "2"; k = spring(t, {"4": A(4, "चौथे"), "3": G3, "2": G2}[n] - .03, 2., .5); c.save(); c.translate(900, PY + 170); c.scale(max(.01, k), max(.01, k)); rrect(c, -95, -105, 190, 210, 36, "#0b1020", .9, 0); txt(c, n, 0, 0, 170, "#ffd23a"); c.restore()
     else: view(c, lambda c: ahead(c, t), (540, 470, 1.08))
     head(c, t, 2, "GEAR neeche, ek-ek karke", T4 + .03, col="#3a8bff"); speed(c, t); caps(c, t); note(c, "clutch dabao, ek gear neeche, clutch aaram se chhodo" if t < eng else "chhota gear: engine khud gaadi ko rokta hai")
 def spin(c, t):
