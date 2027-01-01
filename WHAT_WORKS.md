@@ -19,3 +19,16 @@ Read from public YouTube pages: the newest 42 to 48 Shorts of 9 channels (420 vi
 2. The first picture is the thing itself, already moving, and at most one short line of text.
 3. Two voices talking (customer and staff) instead of one voice reading.
 4. 25 to 30 seconds, one idea, and the YAAD RAKHO card at the end.
+
+## A reel to learn from (sent by the channel owner, 1 January 2027)
+nutrasoullabs, "Why is your room still hot with the fan on?", 46 s, 1.43M likes three days after posting. https://www.instagram.com/reel/DhimpnCNxo7/
+- One everyday thing everybody does wrong, asked as a question. Words on top: 10. The picture moves from the very first frame.
+- One simple flat room, cut open, for the whole film; only two hard cuts. All the beauty is in a real flow simulation: hot air red, cool air blue.
+- A bar "Heat in the room" that the viewer waits for. That is the reason to stay.
+- Same test twice: 1 the wrong way, 2 the right way. Then three ticks of what to do, then both side by side: "Same fan, different result". The end leads back to the start.
+- Calm voice, about two words a second, words shown as they are spoken, the key word boxed. "Illustrative simulation" written small.
+- The caption ends with "Send this to the person who can't sleep in the heat".
+
+Take the idea (one thing, two ways, a bar, a true simulation), not the drawing: our own Indian house, colours and topics. So one voice is fine when the picture itself is this good; the two-voice scene is for topics with a seller and a buyer.
+
+Topics for it, with the best view count found for each: fog and high beam 1.6M, room heater 1.3M, coal stove in a closed room 609K, AC at 18 or 24 364K (for April).
