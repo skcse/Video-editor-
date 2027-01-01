@@ -10,7 +10,7 @@ def chunks(line, most=24):
     w = script.CAP[line].split(" "); o, cur = [], []
     for i, q in enumerate(w):
         cur.append((re.sub(r"[.,?!:]+$", "", q).replace("_", " "), at(line, i), bool(re.search(r"[A-Z]{3}|\d", q)))); long = sum(len(a) + 1 for a, *_ in cur)
-        if re.search(r"[.?!]$", q) or re.search(r"[,:]$", q) and long > 7 or i == len(w) - 1 or long + len(w[i + 1]) > most: o.append(cur); cur = []
+        if re.search(r"[.?!]$", q) or re.search(r"[,:]$", q) and long > 7 or i == len(w) - 1 or long + len(w[i + 1]) > most and not (re.search(r"[.?!]$", w[i + 1]) and long + len(w[i + 1]) < most + 9): o.append(cur); cur = []
     return ([*o, cur] if cur else o)
 ALL = []
 def _all():
