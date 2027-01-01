@@ -8,7 +8,7 @@ Idea 3 of `IDEAS.md`: one kitchen, two ways.
 - 1906 is the round-the-clock LPG leak helpline of IndianOil, HPCL and BPCL (hindustanpetroleum.com, iocl.com/help).
 - The colour of the gas and the speed of the leak are only for explaining; the gas itself cannot be seen.
 
-1. Voice, relaxed: `python ../voice/talk.py gasleak A:12 B:12 C:12 D:12`; check with `../voice/check.py`
+1. Voice, relaxed: `python ../voice/talk.py gasleak A:7 B:12 C:12 D:12`; check with `../voice/check.py`
 2. `python3 align_long.py`, `python3 snap.py`, `python3 fixtimes.py`
 3. `python3 sim.py` (about a minute: the leak, then the open door)
 4. `python3 sound.py`, `python3 film.py ../../out/gasleak-short.mp4 --audio audio/mix.wav`
