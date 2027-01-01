@@ -21,9 +21,9 @@ def arrive(mode, X, Y, Z):
 yy, xx = np.mgrid[0:H // L, 0:W // L].astype(np.float32); DX, DY = (xx * L + L / 2 - W / 2) / F, (HOR - yy * L - L / 2) / F; N = np.sqrt(DX ** 2 + DY ** 2 + 1); DX, DY, DZ = DX / N, DY / N, 1 / N
 def veil(mode, zmax, dens=None):
     """light sent back by the drops between the eye and the thing behind"""
-    out = np.zeros_like(DX); road = np.where(DY < -1e-4, EYE[1] / np.maximum(-DY, 1e-4), 1e9); s0 = 1.5; edges = s0 * (70 / s0) ** np.linspace(0, 1, 46)
+    out = np.zeros_like(DX); road = np.where(DY < -1e-4, EYE[1] / np.maximum(-DY, 1e-4), 1e9); s0 = 1.5; edges = s0 * (70 / s0) ** np.linspace(0, 1, 70)
     for a, b in zip(edges[:-1], edges[1:]):
-        s = (a + b) / 2; X, Y, Z = EYE[0] + DX * s, EYE[1] + DY * s, DZ * s; on = (s < road) & (Z < zmax); k = BETA * (b - a) * np.exp(-BETA * s) * on
+        s = (a + b) / 2; X, Y, Z = EYE[0] + DX * s, EYE[1] + DY * s, DZ * s; on = np.clip((road - a) / (b - a), 0, 1) * np.clip((zmax - DZ * a) / (DZ * (b - a)), 0, 1); k = BETA * (b - a) * np.exp(-BETA * s) * on
         if dens is not None: k = k * (1 + dens(s))
         for E_, ux, uy, uz in arrive(mode, X, Y, Z): out += k * E_ * phase(-(ux * DX + uy * DY + uz * DZ))
     return out
