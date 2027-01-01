@@ -28,7 +28,7 @@ PUMP = tuple(A(3, w, k) for k in (1, 2) for w in ("दबाओ", "छोड़�
 def hook(c, t):
     frame_(c)
     if t < BR - .35 or t > SEE - .1: z = 1.16 - .10 * min(1, t / 2); view(c, lambda c: ahead(c, t), (540, 470, z)); red(c, .30 * math.exp(-max(0, t - SEE) * 2.2) * (t > SEE - .1)); speed(c, t, SEE)
-    else: view(c, lambda c: clip3d(c, "pedals", 12, press(t)), (540, 500 + 40 * press(t), 1.05 + .12 * inout(t, BR, .9))); red(c, .25 * out(t, BR + .22, .1) * math.exp(-max(0, t - BR - .3) * 3))
+    else: view(c, lambda c: clip3d(c, "pedals", 10, press(t)), (540, 500 + 40 * press(t), 1.05 + .12 * inout(t, BR, .9))); red(c, .25 * out(t, BR + .22, .1) * math.exp(-max(0, t - BR - .3) * 3))
     w = A(1, "तुम", 2); title(c, t, "BRAKE FAIL.", "Ab TUM?", T2); s = spring(t, w - .03, 2., .5)
     if s > .02 and t > SEE: c.save(); c.translate(540, PY + 360); c.scale(s, s); txt(c, "TUM", 6, 8, 260, "#000000", .5); txt(c, "TUM", 0, 0, 260, "#ffd23a"); c.restore()
     caps(c, t); note(c, SMALL)
@@ -45,13 +45,13 @@ def engine(c, t):
     else: view(c, wheel)
     head(c, t, 0, "ENGINE chalu rehne do", T2 + .05, col="#ffffff"); speed(c, t); caps(c, t); note(c, SMALL)
 def pump(c, t):
-    frame_(c); u = press(t); pr = A(3, "प्रेशर"); view(c, lambda c: clip3d(c, "pedals", 12, u), cams(t, [(0, 540, 520, 1.12), (A(3, "कई") - .1, 540, 520, 1.04)])); head(c, t, 1, "Brake PUMP karo", T3 + .03, col="#3a8bff"); g = out(t, pr - .1, .3)
+    frame_(c); u = press(t); pr = A(3, "प्रेशर"); view(c, lambda c: clip3d(c, "pedals", 10, u), cams(t, [(0, 540, 520, 1.12), (A(3, "कई") - .1, 540, 520, 1.04)])); head(c, t, 1, "Brake PUMP karo", T3 + .03, col="#3a8bff"); g = out(t, pr - .1, .3)
     if g > 0: [c.drawLine(880, PY + 620 - 60 * i - 40 * ((t * 1.5) % 1), 880, PY + 560 - 60 * i - 40 * ((t * 1.5) % 1), P(AntiAlias=True, Color4f=C("#3ae08a", g * (1 - i * .25)), StrokeWidth=22, StrokeCap=P.kRound_Cap)) for i in range(3)]; poly(c, [(880, PY + 380 - 30 * g), (830, PY + 450 - 30 * g), (930, PY + 450 - 30 * g)], "#3ae08a", g); txt(c, "PRESSURE", 850, PY + 700, 52, "#3ae08a", g)
     speed(c, t); caps(c, t); note(c, SMALL)
 def gears(c, t):
     frame_(c); eng = A(4, "अब"); u = .48 * inout(t, G3 - .28, .42) + .52 * inout(t, G2 - .34, .55)
     if t < eng - .1:
-        view(c, lambda c: clip3d(c, "gear", 30, u), cams(t, [(0, 540, 480, 1.05), (A(4, "चौथे") - .2, 540, 440, 1.16)])); n = "4" if t < G3 else "3" if t < G2 else "2"; k = spring(t, {"4": A(4, "चौथे"), "3": G3, "2": G2}[n] - .03, 2., .5); c.save(); c.translate(900, PY + 170); c.scale(max(.01, k), max(.01, k)); rrect(c, -95, -105, 190, 210, 36, "#0b1020", .9, 0); txt(c, n, 0, 0, 170, "#ffd23a"); c.restore()
+        view(c, lambda c: clip3d(c, "gear", 22, u), cams(t, [(0, 540, 480, 1.05), (A(4, "चौथे") - .2, 540, 440, 1.16)])); n = "4" if t < G3 else "3" if t < G2 else "2"; k = spring(t, {"4": A(4, "चौथे"), "3": G3, "2": G2}[n] - .03, 2., .5); c.save(); c.translate(900, PY + 170); c.scale(max(.01, k), max(.01, k)); rrect(c, -95, -105, 190, 210, 36, "#0b1020", .9, 0); txt(c, n, 0, 0, 170, "#ffd23a"); c.restore()
     else: view(c, lambda c: ahead(c, t), (540, 470, 1.08))
     head(c, t, 2, "GEAR neeche, ek-ek karke", T4 + .03, col="#3a8bff"); speed(c, t); caps(c, t); note(c, "clutch dabao, ek gear neeche, clutch aaram se chhodo" if t < eng else "chhota gear: engine khud gaadi ko rokta hai")
 def spin(c, t):
@@ -66,11 +66,11 @@ def hand(c, t):
     else:
         if t < SLOW - .15: u = .95 * out(t, no - .05, .13) * (1 - inout(t, nn + .25, .35))
         else: w = clamp((t - SLOW) / max(.6, WHAT - SLOW)); u = .10 + .75 * (math.floor(w * 5) + inout(w * 5 % 1, 0, .8)) / 5
-        view(c, lambda c: clip3d(c, "hand", 16, u), cams(t, [(0, 540, 520, 1.03), (no - .1, 540, 470, 1.14), (SLOW - .1, 540, 500, 1.06)])); cross(c, 540, PY + 480, 190, spring(t, nn - .04, 2.1, .45) * (1 - out(t, SLOW - .25, .12))); tick(c, 860, PY + 200, 92 * spring(t, SLOW + .1, 2., .5), 1.) if t > SLOW + .1 else None; head(c, t, 3, "HANDBRAKE, dheere-dheere", T5 + .03, WHAT - .15, col="#3a8bff")
+        view(c, lambda c: clip3d(c, "hand", 12, u), cams(t, [(0, 540, 520, 1.03), (no - .1, 540, 470, 1.14), (SLOW - .1, 540, 500, 1.06)])); cross(c, 540, PY + 480, 190, spring(t, nn - .04, 2.1, .45) * (1 - out(t, SLOW - .25, .12))); tick(c, 860, PY + 200, 92 * spring(t, SLOW + .1, 2., .5), 1.) if t > SLOW + .1 else None; head(c, t, 3, "HANDBRAKE, dheere-dheere", T5 + .03, WHAT - .15, col="#3a8bff")
     speed(c, t); caps(c, t); note(c, "gaadi phisle toh handbrake thoda chhodo" if t > SLOW else SMALL)
 def away(c, t):
     frame_(c); hz, kh = A(6, "हैज़र्ड"), A(6, "और"); hn = A(6, "हॉर्न")
-    if hz - .1 <= t < kh - .05: view(c, lambda c: clip3d(c, "hazard", 3, 1. if (t - hz) % .5 < .28 and t > hz + .12 else .3), (540, 500, 1.04 + .05 * (t - hz)))
+    if hz - .1 <= t < kh - .05: view(c, lambda c: clip3d(c, "hazard", 2, 1. if (t - hz) % .5 < .28 and t > hz + .12 else .3), (540, 500, 1.04 + .05 * (t - hz)))
     else: view(c, lambda c: ahead(c, t, t > hz, 1. if t < hz else 0.), (540, 470, 1.04))
     tick(c, 540, PY + 300, 130 * spring(t, STOP, 2., .5), 1.) if t > STOP else None; head(c, t, 4, "HORN + HAZARD", T6 + .03, EMPTY - .15, col="#3a8bff"); head(c, t, 5, "KHAALI jagah ki taraf", EMPTY - .1, STOP, col="#3a8bff"); head(c, t, 0, "RUK GAYI!", STOP, col="#3ae08a"); speed(c, t); caps(c, t); note(c, "rukne ke baad gaadi mat chalao, mechanic ko bulao" if t > STOP else SMALL)
 def keep(c, t):

@@ -19,6 +19,7 @@ def loft(p, secs, m, n=36, sharp=2.3):
 def shoe(p):
     """a plain white sneaker and the end of a pair of jeans; the heel is at 0, the toes point to +y"""
     w, rub = cloth("#eceae4", .1, .75, .08), gloss("#f7f6f2", .45, .2); out = [(.40 * math.cos(a) * (1 if math.sin(a) > 0 else .9), .42 * math.sin(a)) for a in np.linspace(pi, 2 * pi, 12)] + [(.40, .7), (.47, 1.25), (.48, 1.65), (.40, 2.05), (.18, 2.30), (-.08, 2.34), (-.32, 2.14), (-.45, 1.75), (-.43, 1.2), (-.37, .7)]
+    for _ in range(3): out = [q for a, b in zip(out, out[1:] + out[:1]) for q in ((.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]), (.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1]))]      # round the corners
     poly(p, out, .16, rub, .05, (0, 0, .10)); poly(p, [(x * 1.02, y * 1.01) for x, y in out], .03, gloss("#1f5fd0", .4, .2), .01, (0, 0, .13))
     loft(p, [(-.43, .05, .52, .34), (-.40, .20, .66, .22), (-.30, .33, .86, .16), (0, .37, .92, .16), (.45, .38, .90, .16), (.85, .40, .80, .16), (1.25, .44, .66, .16), (1.65, .45, .52, .16), (2.0, .37, .42, .16), (2.18, .24, .34, .16), (2.27, .05, .25, .19)], w); [curve(p, [(-.26, y, h), (-.1, y + .03, h + .09), (.1, y + .03, h + .09), (.26, y, h)], .034, gloss("#1f5fd0", .6, .1)) for y, h in ((.80, .80), (.98, .74), (1.16, .68), (1.34, .61))]
     poly(p, rr(.34, .62, .14), .05, w, .03, (0, .74, .86), (rad(-18), 0, 0)); return p
@@ -29,10 +30,10 @@ def pedal(r, x, w, h, z, m):
     e = empty(r, (x, 2.1, 3.9)); curve(e, [(0, 0, 0), (0, .10, -1.1), (0, -.28, -2.0), (0, -.42, z - 3.9 + .1)], .075, m); q = empty(e, (0, -.52, z - 3.9)); q.rotation_euler = (rad(58), 0, 0); box(q, (0, 0, 0), (w, h, .09), m, .03); box(q, (0, 0, .06), (w * .94, h * .92, .07), gloss("#0b0c10", .55, .2), .03); n = max(3, int(h / .15)); [box(q, (0, -h * .38 + i * h * .76 / (n - 1), .105), (w * .80, .045, .035), gloss("#1d2028", .5, .2), .012) for i in range(n)]; return e
 def pedals():
     """the clutch, the brake and the accelerator; u = 1 is the brake on the floor"""
-    r = empty(None); footwell(r); st = metal("#aab2be", .28, .04); pedal(r, -1.45, .74, .66, 1.25, st); b = pedal(r, 0, .98, .70, 1.25, st); a = pedal(r, 1.45, .50, 1.05, 1.05, st); f = empty(r); shoe(f); g = empty(r); jean = cloth("#2b4a7c", .3, .9, .35); curve(g, [(0, .06, -.16), (0, -.12, .10), (-.05, -1.5, .98), (-.25, -5.2, 2.6), (-.5, -9, 4.4)], .42, jean, taper=lambda u: 1.0 + .35 * u); ring(g, (0, .05, -.10), .425, .04, cloth("#3a5f98", .3, .9, .3), (rad(-42), 0, 0))
+    r = empty(None); footwell(r); st = metal("#aab2be", .28, .04); pedal(r, -1.45, .74, .66, 1.25, st); b = pedal(r, 0, 1.36, .78, 1.25, st); a = pedal(r, 1.45, .50, 1.05, 1.05, st); f = empty(r); f.scale = (.90, .90, .90); shoe(f); ball(f, (0, -.37, .44), (.10, .08, .12), cloth("#eceae4", .1, .75, .08)); g = empty(r); jean = cloth("#2b4a7c", .3, .9, .35); curve(g, [(0, .06, -.16), (0, -.12, .10), (-.05, -1.5, .98), (-.25, -5.2, 2.6), (-.5, -9, 4.4)], .42, jean, taper=lambda u: 1.0 + .35 * u); ring(g, (0, .05, -.10), .425, .04, cloth("#3a5f98", .3, .9, .3), (rad(-30), 0, 0))
     def mv(u):
         """the ball of the foot stays on the pad; the leg follows the ankle"""
-        p = rad(37 - 5 * u); y = .14 + 1.0 * u; b.rotation_euler = (rad(1 + 21 * u), 0, 0); f.rotation_euler = (p, 0, 0); f.location = (.02, y, .05); g.location = (.02, y + .10 * math.cos(p) - .78 * math.sin(p), .05 + .10 * math.sin(p) + .78 * math.cos(p))
+        p = rad(55 + 15 * u); y = .55 + 1.36 * u; b.rotation_euler = (rad(1 + 21 * u), 0, 0); f.rotation_euler = (p, 0, 0); f.location = (.02, y, .05); g.location = (.02, y + .09 * math.cos(p) - .70 * math.sin(p), .05 + .09 * math.sin(p) + .70 * math.cos(p))
     mv(0); return r, mv
 SLOT = {1: (-.42, .62), 2: (-.42, -.62), 3: (0, .62), 4: (0, -.62), 5: (.42, .62)}
 def gear():
@@ -61,4 +62,4 @@ def hazard():
     def mv(u): bs.inputs["Emission Strength"].default_value = 7. * (u > .5) + .04; b.location = (0, .07 * (u > .2), 0)
     mv(0); return r, mv
 if __name__ == "__main__":
-    main(dict(pedals=J((1.9, -7, 6.0), (-.02, 1.05, 1.15), 4.4, pedals, 12, res=1080), gear=J((-1.7, -7, 6.6), (0, .05, 1.05), 4.6, gear, 30, res=1080), hand=J((-3.6, -5.5, 5.2), (0, .55, .85), 5.0, handbrake, 16, res=1080), hazard=J((-.9, -9, 1.2), (0, 0, .05), 4.2, hazard, 3, res=1080)))
+    main(dict(pedals=J((1.9, -7, 6.0), (-.02, 1.05, 1.15), 4.4, pedals, 10, res=800), gear=J((-1.7, -7, 6.6), (0, .05, 1.05), 4.6, gear, 22, res=800), hand=J((-3.6, -5.5, 5.2), (0, .55, .85), 5.0, handbrake, 12, res=800), hazard=J((-.9, -9, 1.2), (0, 0, .05), 4.2, hazard, 2, res=800)))
