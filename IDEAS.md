@@ -1,0 +1,50 @@
+# Idea list: "Ek cheez, do tareeke" (one thing, two ways)
+
+Made on 1 January 2027 at the channel owner's wish, after the fan reel in `WHAT_WORKS.md`. Views are the best Hindi or Indian Short found for the same subject that day; they show interest, not a promise. Every fact marked **check** must be looked up at its source before the script.
+
+## The recipe (about 35 seconds)
+1. 0 to 3 s: the everyday thing, already moving, and one question of at most 7 words.
+2. Test 1, the way everybody does it. A true simulation (gas, air, water, light) and a bar that fills.
+3. Test 2, the right way. The same room, the same bar.
+4. Both side by side for 2 seconds.
+5. YAAD RAKHO card: one or three short lines. Then the line for the caption: "Ye us insaan ko bhejo jo...".
+Small words on screen: "samjhane ke liye" (the thing shown is made visible to explain it). Our own Indian house and colours, never the drawing of somebody else's film.
+
+## Make now (winter: January, February)
+| # | Question | Test 1 / Test 2 | What moves, and the bar | Take away | Views |
+|---|---|---|---|---|---|
+| 1 | **Band kamre mein angeethi?** | burns all night / put out and taken outside before sleep | gas fills the room; "Hawa mein zeher" | never sleep next to it; a small open window is not enough | 609K |
+| 2 | **Kohre mein high beam?** | high beam / low beam and fog lamps | light bounces back from the drops; "Kitna dikhta hai" | low beam, slow, distance | 1.6M |
+| 3 | **Gas leak! Light jalaoge?** | switch on / doors open, regulator off, no switch | LPG runs along the floor; "Dhamaake ka khatra" | no switch, no fan, open the doors, call from outside. **check** helpline 1906 | 215M |
+| 4 | **Gas geyser, band bathroom?** | door and window shut / outside or with a way out for air | gas in a small bathroom; "Oxygen" | needs fresh air and a chimney. **check** | 109K |
+| 5 | **Ek moti razai ya do patli?** | one thick / two thin with air between | heat leaves the body; "Garmi" | trapped air keeps you warm. **check** numbers | none found |
+| 6 | **Geyser 24 ghante on?** | always on / 15 minutes before the bath | heat leaks from the tank; "Bijli bill" | **check** units | 99K |
+
+## All year
+| # | Question | Test 1 / Test 2 | What moves, and the bar | Take away | Views |
+|---|---|---|---|---|---|
+| 7 | **Truck ke paas bike: driver ko dikhte ho?** | beside the truck / where the mirror sees you | the blind zones light up; "Driver ko dikhte ho" | if you cannot see the mirror, the driver cannot see you | 17M |
+| 8 | **Speed double, rukne ki doori?** | 30 / 60 km an hour | the car slides; "Rukne ki doori" | four times, not double, for the braking part. **check** | 1.6M |
+| 9 | **Dashboard par pair?** | feet up / feet down | the airbag opens; "Jhatka" | **check** | 420K |
+| 10 | **Fridge deewar se chipka?** | touching / a hand away | hot air behind the fridge; "Bijli bill" | **check** the gap and the saving | 73K |
+| 11 | **Dhakkan lagao ya nahi?** | open pot / lid on | steam and heat escape; "Gas kharch" | **check** the saving | 78K |
+| 12 | **Khaana beech se thanda kyun?** | heap in the middle of the microwave / ring | the waves; "Garam kitna" | ring, stir once | 467K |
+| 13 | **Exhaust fan chalu, par smell wahin?** | window next to it open / window opposite open | smoke in the kitchen; "Dhuaan" | air must cross the room | 31M |
+| 14 | **Cooker ki seeti band ho gayi?** | blocked / clean | pressure rises; "Dabaav" | **check** | 2.2M |
+
+## Summer (start in March, post from April)
+| # | Question | Test 1 / Test 2 | What moves, and the bar | Take away | Views |
+|---|---|---|---|---|---|
+| 15 | **Cooler chalu, phir bhi chip-chip?** | room shut / window open | wet air fills the room; "Nami" | a cooler needs an open window | 88M |
+| 16 | **Dhoop mein khadi car: AC pehle ya sheesha?** | AC at once / windows first | hot air leaves the car; "Garmi" | open up first, then AC | 16M |
+| 17 | **AC 18 par ya 24 par?** | 18 / 24 | heat comes in faster; "Bijli bill" | **check** units | 364K |
+| 18 | **Chhat par chuna?** | dark roof / white roof | sunlight bounces off; "Chhat ki garmi" | **check** degrees | 4.6M |
+| 19 | **Matke ka paani thanda kyun?** | glazed pot / clay pot in moving air | water leaves through the clay | keep it in the breeze | 772K |
+
+## Rains (start in May, post from June)
+| # | Question | Test 1 / Test 2 | What moves, and the bar | Take away | Views |
+|---|---|---|---|---|---|
+| 20 | **Bijli kadke toh ped ke neeche?** | under a tree / in a house or a closed car | the lightning finds its way; "Khatra" | never under a tree. **check** NDMA advice | 18M |
+| 21 | **Ghisa hua tyre, geeli sadak?** | worn / new | water lifts the tyre; "Pakad" | **check** tread depth | 4K |
+
+More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
