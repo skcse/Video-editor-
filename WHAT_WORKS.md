@@ -32,3 +32,7 @@ nutrasoullabs, "Why is your room still hot with the fan on?", 46 s, 1.43M likes 
 Take the idea (one thing, two ways, a bar, a true simulation), not the drawing: our own Indian house, colours and topics. So one voice is fine when the picture itself is this good; the two-voice scene is for topics with a seller and a buyer.
 
 Topics for it, with the best view count found for each: fog and high beam 1.6M, room heater 1.3M, coal stove in a closed room 609K, AC at 18 or 24 364K (for April).
+
+## Two more reels (1 January 2027)
+- buthowpankaj, "How dams are built?": see the second format in `IDEAS.md`.
+- sirclaudio.ai on Sculta (63 likes, an advertisement: "comment 3D"). Sculta is a real open-source tool (GPL-3.0) for making solid parts by describing them. We do not need it: our time goes into light, water and motion, not into shapes, and Blender already does those. Worth copying from the reel: one small mascot in every picture, and one object per sentence.

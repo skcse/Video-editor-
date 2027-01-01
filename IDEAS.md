@@ -47,4 +47,18 @@ Small words on screen: "samjhane ke liye" (the thing shown is made visible to ex
 | 20 | **Bijli kadke toh ped ke neeche?** | under a tree / in a house or a closed car | the lightning finds its way; "Khatra" | never under a tree. **check** NDMA advice | 18M |
 | 21 | **Ghisa hua tyre, geeli sadak?** | worn / new | water lifts the tyre; "Pakad" | **check** tread depth | 4K |
 
+# Second format: "Har hal, ek nayi musibat" (every fix brings a new problem)
+
+From the reel "How dams are built?" (buthowpankaj, 3D, 91 s, 28K likes on its first day, https://www.instagram.com/reel/DhpznbjBUv6/): logs across a river, they float away; an earth wall, the water eats it; a concrete wall, it cracks at the foot; a thick foot, the concrete overheats; cooling pipes; water creeps under it; drill and fill with cement... Every answer fails in a new way, so you wait for the next one. No title at all: the river rushes in the first picture. Labels of one or two words. Cut-open side views make it easy to follow.
+
+For us: about 50 to 60 s, four or five problems, side views cut open (our flow simulator can do water, heat and gas), few words. Facts to check for each.
+
+| # | Question | The chain of problems | Views |
+|---|---|---|---|
+| A | **Samundar ke beech pul ka khamba kaise banta hai?** | water everywhere, a ring of steel, water leaks in, pump, soft mud, piles down to rock | 20M |
+| B | **Zameen ke neeche paani kahan hai? Kuan aur borewell** | dig, sides fall in, lining, water level drops, drill deeper, dry | 16M |
+| C | **Bheed ke neeche metro tunnel kaise?** | dig from above, road closed; machine, soil falls in, pressure, water, rings | 1.2M |
+| D | **Dam ek jagah se tootta kyun hai?** | as in the reel, but one Indian dam and its true story | 3.5M |
+| E | **Duniya ka sabse ooncha rail pul (Chenab)** | no ground below, wind, quakes, cold, how the arch met in the middle | 78K |
+
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
