@@ -101,9 +101,13 @@ From the reel by kkexplains2026, 105 s, 1.19M likes in three days: "This man in 
 | f | **UPI: "Pay" dabaya, 3 second mein kya hua?** | money cut but not received: when it comes back | 8.4M |
 | g | **Kachra: bin se pahaad tak** | why wet and dry apart | few made, open field |
 
+**The same, to a place people love.** From the reel by indic.studios ("India in a Minute"), 65 s, 666K likes in two days: "Want to see Baba Kedarnath? Let's start here." https://www.instagram.com/reel/DhjfFqWRSj2/
+- One flight along the real path, place names with their distance, no cut that one notices. A guide speaks to YOU ("Tired already, son?").
+- A small secret at every stop (warm water for the mules from a solar heater; stones of the 2013 flood in the steps). The temple itself comes only in the last seconds: one waits for it.
+- For us, with our "Kyun?": **2013 ki baadh mein Kedarnath mandir kaise bacha?** (the great rock behind the temple; what is known and what is belief; before Mahashivratri in March and the opening in spring), **Chenab pul se Srinagar tak ki train**, **Vaishno Devi: 13 km ka raasta**, **Tirupati: laddu kaise banta hai**. They need a 3D landscape, so later than the others. **check** every fact.
+
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
 
 # Reels still to learn from
 Instagram refused these on 1 January 2027 (too many requests). Open one at a time, with a long rest between.
-- https://www.instagram.com/reel/DhjfFqWRSj2/
 - https://www.instagram.com/reel/Dg7n1kPT0AW/
