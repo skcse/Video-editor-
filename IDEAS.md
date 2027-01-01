@@ -62,3 +62,8 @@ For us: about 50 to 60 s, four or five problems, side views cut open (our flow s
 | E | **Duniya ka sabse ooncha rail pul (Chenab)** | no ground below, wind, quakes, cold, how the arch met in the middle | 78K |
 
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
+
+# Reels still to learn from
+Instagram refused these on 1 January 2027 (too many requests). Open one at a time, with a long rest between.
+- https://www.instagram.com/reel/DhjfFqWRSj2/
+- https://www.instagram.com/reel/Dg7n1kPT0AW/
