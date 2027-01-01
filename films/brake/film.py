@@ -18,8 +18,14 @@ def clip3d(c, name, n, u, t=0., dy=0):
         im = pic(f"{name}/{k:03d}.png")
         if im and a > .02: c.drawImageRect(im, R, SAMP, P(Alphaf=a))
     for k in range(3): x = (t * 620 + k * 760) % 2280 - 700; c.drawRect(skia.Rect.MakeXYWH(0, 0, 1080, 1000), P(BlendMode=skia.BlendMode.kPlus, Shader=skia.GradientShader.MakeLinear([(x, 0), (x + 420, 160)], [0, C("#ffe9c0", .085).toColor(), 0])))
+def alive(c, t):
+    """birds over the valley, and the dust that settles once the car has stopped"""
+    for i in range(5): x, y, f = (t * (58 + 9 * i) + i * 250) % 1300 - 100, 120 + 34 * i + 14 * math.sin(t * 1.1 + i * 2), 11 * math.sin(t * 9 + i * 1.7); [c.drawLine(x, y, x + k * 19, y - 7 - f, P(AntiAlias=True, Color4f=C("#2c3a44", .85), StrokeWidth=5, StrokeCap=P.kRound_Cap)) for k in (-1, 1)]
+    u = t - STOP + .5
+    if 0 < u < 7:
+        for i in range(26): R = random.Random(i + 5); a = clamp(u * 2) * math.exp(-max(0, u - .8) * R.uniform(.35, .8)); x = R.uniform(-60, 1140) + (u * R.uniform(-50, 50)); y = 790 - u * R.uniform(20, 70) - R.uniform(0, 60); q = R.uniform(60, 130) * (1 + .35 * u); c.drawCircle(x, y, q, P(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((x, y), q, [C("#e0bf8c", .42 * a).toColor(), C("#e0bf8c", 0.).toColor()])))
 def ahead(c, t, hazard=False, horn=0., shake=1.):
-    v, d = D.at(t); u = inout(t, EMPTY + .1, max(.8, STOP - EMPTY - .2)); sd = -1.75 - 6.2 * u; k = v / 60 * shake; c.save(); c.translate(3 * k * math.sin(t * 47), 3.5 * k * math.sin(t * 39 + 1) + 4 * k * math.sin(t * 11)); tr = turn(t); road(c, d, OPEN, sd, tr * .5 + d * .0016); c.restore(); cabin(c, t, v, tr - 1.1 * math.sin(math.pi * u) * (t < STOP), hazard, horn)
+    v, d = D.at(t); u = inout(t, EMPTY + .1, max(.8, STOP - EMPTY - .2)); sd = -1.75 - 6.2 * u; k = v / 60 * shake; c.save(); c.translate(3 * k * math.sin(t * 47), 3.5 * k * math.sin(t * 39 + 1) + 4 * k * math.sin(t * 11)); tr = turn(t); road(c, d, OPEN, sd, tr * .5 + d * .0016); alive(c, t); c.restore(); cabin(c, t, v, tr - 1.1 * math.sin(math.pi * u) * (t < STOP), hazard, horn)
 def frame_(c): c.drawPaint(P(Color4f=C(NIGHT))); rect(c, 0, PY - 6, W, PH + 12, "#1c2644")
 def speed(c, t, t0=0.): v = D.at(t)[0]; bar(c, t, f"Raftaar: {int(round(v))} km/h", (v - 8) / 74 if v > 8 else 0., t0, cols=("#3ae08a", "#ffb02a", "#ff3a2a"))
 SMALL = "sirf samjhane ke liye: asli training zaroor lo"
@@ -77,7 +83,7 @@ def away(c, t):
     else: view(c, lambda c: ahead(c, t, t > hz, 1. if t < hz else 0.), (540, 470, 1.04))
     tick(c, 540, PY + 300, 130 * spring(t, STOP, 2., .5), 1.) if t > STOP else None; head(c, t, 4, "HORN + HAZARD", T6 + .03, EMPTY - .15, col="#3a8bff"); head(c, t, 5, "KHAALI jagah ki taraf", EMPTY - .1, STOP, col="#3a8bff"); head(c, t, 0, "RUK GAYI!", STOP, col="#3ae08a"); speed(c, t); caps(c, t); note(c, "rukne ke baad gaadi mat chalao, mechanic ko bulao" if t > STOP else SMALL)
 def keep(c, t):
-    frame_(c); view(c, lambda c: ahead(c, t, True), (540, 470, 1.04)); c.drawPaint(P(Color4f=C("#0b1020", .66 * out(t, T7, .3)))); k, h, v = A(7, "पंप"), A(7, "हैंडब्रेक"), A(7, "और")
-    yaad(c, t, [("pehle", "PUMP, phir GEAR neeche", k, "#1f5fc0"), ("handbrake", "DHEERE-DHEERE", h, "#1f8a4a"), ("dhalaan par gaadi", "kabhi NEUTRAL nahi", h + .75, "#c8281c")], T7 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "us DOST ko BHEJO", s * (1 + .018 * math.sin((t - v) * 5)), "#ffd23a", "#2a1408", 88, -1.5)
+    frame_(c); view(c, lambda c: ahead(c, t, True), (540, 470, 1.04 + .02 * (t - T7))); c.drawPaint(P(Color4f=C("#0b1020", .66 * out(t, T7, .3)))); k, h, v = A(7, "पंप"), A(7, "हैंडब्रेक"), A(7, "और")
+    yaad(c, t, [("pehle", "PUMP, phir GEAR neeche", min(k, T7 + .8), "#1f5fc0"), ("handbrake", "DHEERE-DHEERE", h, "#1f8a4a"), ("dhalaan par gaadi", "kabhi NEUTRAL nahi", h + .75, "#c8281c")], T7 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "us DOST ko BHEJO", s * (1 + .018 * math.sin((t - v) * 5)), "#ffd23a", "#2a1408", 88, -1.5)
 SC = [(0, "cut", hook), (T2, "cut", engine), (T3, "cut", pump), (T4, "cut", gears), (T5, "cut", hand), (T6, "cut", away), (T7, "cut", keep)]
 if __name__ == "__main__": run(SC)
