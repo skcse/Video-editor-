@@ -44,7 +44,7 @@ def side(c, t, mode, on, back=0.):
     if back > 0:
         for i in range(34): q = random.Random(i); x0, y0 = q.uniform(430, 900), q.uniform(470, 690); u = (t * q.uniform(.7, 1.1) + q.random()) % 1; ex, ey = 216, 640; u1 = clamp(u * 1.15); x, y = mix(x0, ex, u1), mix(y0, ey, u1); d = math.hypot(ex - x0, ey - y0); ux, uy = (ex - x0) / d, (ey - y0) / d; c.drawLine(x, y, x - ux * 46, y - uy * 46, P(AntiAlias=True, Color4f=C("#ff5a3c", back * (1 - u * .3)), StrokeWidth=7, StrokeCap=P.kRound_Cap)); (poly(c, [(x + ux * 16, y + uy * 16), (x - uy * 11, y + ux * 11), (x + uy * 11, y - ux * 11)], "#ff5a3c", back))
     if mode == "low" and on > 0:                                              # the pool of light on the road
-        c.drawRect(skia.Rect.MakeXYWH(340, ROAD, 740, 200), P(Shader=skia.GradientShader.MakeLinear([(340, 0), (520, 0), (820, 0), (1080, 0)], [C("#ffeec4", 0.).toColor(), C("#ffeec4", .62 * on).toColor(), C("#ffeec4", .42 * on).toColor(), C("#ffeec4", .10).toColor()]))); [rect(c, (i * 190 - 40) % 1180 - 60, ROAD + 92, 110, 12, "#ffffff", .9 * on) for i in range(7) if (i * 190 - 40) % 1180 - 60 > 360]
+        c.drawRect(skia.Rect.MakeXYWH(340, ROAD, 740, 200), P(Shader=skia.GradientShader.MakeLinear([(340, 0), (1080, 0)], [C("#ffeec4", 0.).toColor(), C("#ffeec4", .62 * on).toColor(), C("#ffeec4", .42 * on).toColor(), C("#ffeec4", .10).toColor()], [0., .25, .65, 1.]))); [rect(c, (i * 190 - 40) % 1180 - 60, ROAD + 92, 110, 12, "#ffffff", .9 * on) for i in range(7) if (i * 190 - 40) % 1180 - 60 > 360]
     car(c, 24, ROAD)
 def car(c, x, y):
     """a small hatchback from the side, looking right, with its driver"""
