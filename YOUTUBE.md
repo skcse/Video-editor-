@@ -349,6 +349,24 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** 1906 abhi phone mein save karo 📞 Aur ye video mummy ko bhejo ❤️
 
+### 22. khamba-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Samundar ke beech KHAMBA kaise khada hota hai? 🌊 #shorts
+
+**Description:**
+Neeche paani, uske neeche keechad. Phir pul ka itna bhaari khamba tikta kaise hai? Har hal ke saath ek nayi musibat:
+1️⃣ Lohe ka mota pipe neeche tak thoka jaata hai.
+2️⃣ Andar ka keechad khoda jaata hai, chattan tak.
+3️⃣ Sariye ka pinjra utarta hai.
+4️⃣ Concrete NEECHE se bharta hai aur paani ko upar dhakel deta hai (tremie).
+5️⃣ Concrete sookhta nahi, JAMTA hai: cement aur paani ki reaction se. Isiliye nayi chhat ko kam se kam 7 din geela rakhte hain.
+Atal Setu (Mumbai): ek hisse ki khudai ke baare mein machine company batati hai: karib 35 metre gehraai tak, 400 se 500 mm har ghanta.
+Chaudai samjhane ke liye badi dikhayi hai. Awaaz aur animation: AI aur code ki madad se.
+
+#atalsetu #bridge #engineering #construction #aisakyun #hinglish
+
+**Pinned comment:** Agla kya kholein: metro ki tunnel, dam, ya Chenab pul? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
