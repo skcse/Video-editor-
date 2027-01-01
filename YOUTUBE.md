@@ -296,6 +296,59 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Ye video unhe bhejo jinke ghar mein angeethi jalti hai 🙏 Aapke yahan sardi mein kya chalta hai: heater, blower ya angeethi? 👇
 
+### 19. kohra-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Kohre mein HIGH BEAM? Yahi galti mat karna 🌫️ #shorts
+
+**Description:**
+Ghana kohra, aur tumne high beam jala di? Roshni paani ki boondon se takrakar tumhari hi aankhon mein lautti hai: saamne bas ek safed deewar.
+✅ Low beam, aur fog lamp ho toh woh bhi.
+✅ Raftaar utni, ki jitna dikhe utne mein gaadi ruk jaaye. 60 km/h par geeli sadak pe rukne ko karib 53 metre lagte hain.
+✅ Hazard light sirf KHADI gaadi mein, chalti gaadi mein nahi.
+⚠️ Bina light ki khadi trolley low beam mein bhi der se dikhti hai. Isliye raftaar sabse zaroori hai.
+Video mein roshni ka hisaab computer simulation hai: high beam mein sadak ki line karib 8 metre tak, low beam mein karib 18 metre tak dikhi. Kohre ke hisaab se ye badalta hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#kohra #fog #driving #roadsafety #aisakyun #hinglish
+
+**Pinned comment:** Sach batao, kohre mein aaj tak high beam jalate the ya low? 👇
+
+### 20. brake-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Pahaad par BRAKE FAIL. Ab TUM kya karoge? 😱 #shorts
+
+**Description:**
+Dhalaan, tez gaadi, aur brake ka pedal seedha neeche. Ab gaadi kaun rokega? Tum.
+1️⃣ Engine band mat karo, steering lock ho sakta hai.
+2️⃣ Brake ko baar baar PUMP karo.
+3️⃣ Gear ek-ek karke neeche.
+4️⃣ Handbrake DHEERE-DHEERE. Gaadi phisle toh thoda chhodo.
+5️⃣ Horn, hazard, aur khaali jagah ki taraf modo.
+⚠️ Dhalaan par gaadi kabhi NEUTRAL mat karo. Rukne ke baad gaadi mat chalao, mechanic ko bulao.
+Ye video sirf samjhane ke liye hai, asli driving training ki jagah nahi. Raftaar ka hisaab ek misaal hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#brakefail #driving #ghat #roadsafety #aisakyun #hinglish
+
+**Pinned comment:** Us dost ko tag karo jo dhalaan par gaadi NEUTRAL kar deta hai 😅👇
+
+### 21. gasleak-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** GAS LEAK! Light jalaoge? 🛑 Pehle ye dekho #shorts
+
+**Description:**
+Raat ko ghar aaye, gas ki badbu, aur haath seedha light ke switch par? Ruko.
+❌ Koi switch nahi: na on, na off. Pankha, maachis, phone: andar kuch nahi.
+✅ Regulator band karo.
+✅ Darwaza poora kholo, khidki bhi. Cooking gas hawa se bhaari hoti hai, farsh par baithti hai, isliye darwaze se sabse jaldi nikalti hai.
+📞 Sabko bahar le jaao aur BAHAR se 1906 par phone karo: LPG leak ki emergency helpline, 24 ghante.
+Video mein gas ko samjhane ke liye rang diya gaya hai, asal mein ye dikhti nahi. Gas ka bahav computer simulation hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#gasleak #lpg #safety #kitchen #aisakyun #hinglish
+
+**Pinned comment:** 1906 abhi phone mein save karo 📞 Aur ye video mummy ko bhejo ❤️
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
