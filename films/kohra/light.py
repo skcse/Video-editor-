@@ -1,6 +1,6 @@
 """What a driver sees in fog, worked out ray by ray: light leaves the headlamps, drops send some of it back (that is the white wall), the rest reaches the road and the trolley.
     see(mode, z, t)  -> picture (H, W, 3) for mode "high", "low" or "lamp", a trolley z metres ahead
-python3 light.py     -> sim/high.npy ... and sim/range.json: how far away the trolley can be made out"""
+Used by prep.py (works everything out once) and film.py."""
 import sys, json, pathlib, numpy as np, cv2
 cv2.setNumThreads(2); W, H, L = 1080, 1000, 4                       # full picture, and the fog is worked out at a quarter of it
 BETA, EYE, F, HOR = .052, (.38, 1.22), 900., 430                    # fog: one can see about 60 m by day. Eye: right-hand driver; focal length and horizon in pixels
@@ -8,8 +8,8 @@ LAMPS = [(-.72, .68), (.72, .68)]; LOWS = [(-.66, .34), (.66, .34)]
 def beam(mode, ax, ay):
     """brightness of one lamp in a direction (degrees right, degrees up)"""
     g = lambda q, w: np.exp(-(q / w) ** 2)
-    if mode == "high": return 1.0 * g(ax, 7) * g(ay, 3.2) + .34 * g(ax, 17) * g(ay, 7)
-    cut = 1 / (1 + np.exp((ay + .8) / .28)); return cut * (.95 * g(ax - 1.5, 15) * g(ay + 1.9, 2.3) + .30 * g(ax, 30) * g(ay + 5, 6))
+    if mode == "high": return 3.0 * (1.0 * g(ax, 7) * g(ay, 3.2) + .34 * g(ax, 17) * g(ay, 7))      # a high beam is about three times as strong
+    cut = 1 / (1 + np.exp((ay + .8) / .28)); return cut * (.95 * g(ax - 1.5, 15) * g(ay + 1.9, 2.3) + .30 * g(ax, 30) * g(ay + 5, 6)) + .016 * g(ax, 25) * g(ay, 9)      # low beams let a little light up, for road signs
 def fogl(ax, ay): return .55 / (1 + np.exp((ay + 1.3) / .3)) * np.exp(-(ax / 38) ** 2) * np.exp(-((ay + 4) / 5) ** 2)
 def phase(c): hg = lambda g: (1 - g * g) / (1 + g * g - 2 * g * c) ** 1.5 / (4 * np.pi); return .88 * hg(.82) + .12 * hg(-.55)
 def lamps(mode): return [(x, y, lambda a, b, m=("high" if mode == "high" else "low"): beam(m, a, b)) for x, y in LAMPS] + ([(x, y, fogl) for x, y in LOWS] if mode == "lamp" else [])
@@ -27,6 +27,7 @@ def veil(mode, zmax, dens=None):
         if dens is not None: k = k * (1 + dens(s))
         for E_, ux, uy, uz in arrive(mode, X, Y, Z): out += k * E_ * phase(-(ux * DX + uy * DY + uz * DZ))
     return out
+def spread(v): return v + .30 * cv2.GaussianBlur(v, (0, 0), 16) + .22 * cv2.GaussianBlur(v, (0, 0), 46)     # light that bounces more than once in the fog, and inside the eye
 def ground(mode):
     """the road's brightness, before its own colour"""
     s = EYE[1] / np.maximum(-DY, 1e-3); X, Z = EYE[0] + DX * s, DZ * s; o = np.zeros_like(DX)
@@ -40,7 +41,3 @@ def thing(mode, z):
 def contrast(mode, z):
     """how much the trolley stands out from the fog round it"""
     v0, v1 = veil(mode, 1e9), veil(mode, z); t, X, Y = thing(mode, z); body = (np.abs(X) < 1.25) & (Y > .55) & (Y < 2.3); near = (np.abs(X) < 3.2) & (np.abs(X) > 1.5) & (Y > .55) & (Y < 2.3); a, b = (v1 + .16 * t)[body].mean(), v0[near].mean(); return abs(a - b) / (b + 2.5e-7)
-if __name__ == "__main__":
-    R = {}
-    for m in ("high", "low", "lamp"): zs = np.arange(6, 70, 1.); c = [contrast(m, z) for z in zs]; ok = [z for z, q in zip(zs, c) if q > .06]; R[m] = float(max(ok)) if ok else 0.; print(m, "trolley seen from", R[m], "m; contrast at 12, 20, 30, 40 m:", [round(float(contrast(m, z)), 3) for z in (12, 20, 30, 40)], "veil", float(veil(m, 1e9).mean()))
-    json.dump(R, open("sim/range.json", "w"))

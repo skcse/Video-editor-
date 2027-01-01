@@ -279,6 +279,23 @@ Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se
 
 **Pinned comment:** Aapke saath kabhi hua? Paisa kitne din mein wapas aaya? 👇
 
+### 18. angeethi-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Band kamre mein ANGEETHI? Ye gas dikhti nahi 😨 #shorts
+
+**Description:**
+Sardi ki raat, band kamra, aur jalti hui angeethi. Koyle se ek gas nikalti hai: carbon monoxide. Na rang, na badbu. Sota hua insaan uth hi nahi paata.
+⚠️ Angeethi ya koyla jalakar kabhi mat sona. Khidki thodi khuli ho, tab bhi khatra hai.
+✅ Sone se pehle bujhao aur ghar ke BAHAR rakho.
+🚨 Sar dard, chakkar, ulti ya neend jaisa lage? Turant khuli hawa mein jao aur 112 ya 108 par phone karo.
+22 December 2026, Dilli: ek parivaar angeethi jalakar soya tha. 19 saal ki ladki ki maut hui, teen log aspataal mein. Police ko carbon monoxide ka shak hai.
+Video mein gas ko samjhane ke liye rang diya gaya hai, asal mein ye dikhti nahi. Hawa ka bahav computer simulation hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#angeethi #winter #safety #carbonmonoxide #aisakyun #hinglish
+
+**Pinned comment:** Ye video unhe bhejo jinke ghar mein angeethi jalti hai 🙏 Aapke yahan sardi mein kya chalta hai: heater, blower ya angeethi? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)

@@ -41,7 +41,7 @@ def bar(c, t, label, v, t0, t1=1e9, y=1392, cols=("#4ac8a0", "#ffb02a", "#ff3a2a
     """the bar people wait for; v from 0 to 1"""
     u = out(t, t0, .35) * clamp((t1 - t) / .16); v = clamp(v)
     if u <= 0: return
-    w = blob(label, 5, 46)[1]; right(c, label, 500, y + 16, 46, "#c8d2e8", u, f=5) if w < 440 else None; rrect(c, 530, y - 22, 470, 44, 22, "#232c48", u, 0); k = v * 2; i = min(1, int(k)); f = k - i; a, b = ([int(q[j:j+2], 16) for j in (1, 3, 5)] for q in cols[i:i+2]); col = "#%02x%02x%02x" % tuple(int(mix(p, q, f)) for p, q in zip(a, b)); wob = 1 + .012 * math.sin(t * 9) * (v > .7); rrect(c, 530, y - 22, max(44, 470 * min(1, v * wob)), 44, 22, col, u, 0)
+    z = 46 * min(1, 450 / blob(label, 5, 46)[1]); right(c, label, 500, y + 16, z, "#c8d2e8", u, f=5); rrect(c, 530, y - 22, 470, 44, 22, "#232c48", u, 0); k = v * 2; i = min(1, int(k)); f = k - i; a, b = ([int(q[j:j+2], 16) for j in (1, 3, 5)] for q in cols[i:i+2]); col = "#%02x%02x%02x" % tuple(int(mix(p, q, f)) for p, q in zip(a, b)); wob = 1 + .012 * math.sin(t * 9) * (v > .7); rrect(c, 530, y - 22, max(44, 470 * min(1, v * wob)), 44, 22, col, u, 0)
 def note(c, s, a=1., y=1592): txt(c, s, 540, y, 34, "#7482a4", a, f=5)
 def view(c, fn, cam=(540, 500, 1.), y=PY, h=PH, k=1.):
     """draws fn(c), a picture 1080 wide and 1000 high, through a camera (centre x, centre y, zoom) into the band at y"""

@@ -38,7 +38,7 @@ def stove(c, t, x, y=815, lit=1.):
     poly(c, [(x - 62, y - 10), (x + 62, y - 10), (x + 44, y + 58), (x - 44, y + 58)], "#3b3338"); rect(c, x - 68, y - 20, 136, 14, "#54494f"); rrect(c, x - 20, y + 20, 40, 24, 8, "#150f12" if lit < .3 else "#ff8a2a", 1, 0); [c.drawLine(x + s * 36, y + 58, x + s * 48, y + 85, P(AntiAlias=True, Color4f=C("#3b3338"), StrokeWidth=10)) for s in (-1, 1)]; c.drawArc(skia.Rect.MakeXYWH(x - 74, y - 70, 148, 130), 180, 180, False, P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=5, Color4f=C("#54494f", .0))); R = random.Random(5)
     for i in range(18): q = .6 + .4 * math.sin(t * (3 + i % 4) + i * 2); col = (("#ff5a14", "#ffb52e", "#e0321a")[i % 3]); cx, cy, z = x + R.uniform(-50, 50), y - 20 - R.uniform(0, 17), R.uniform(10, 16); c.drawCircle(cx, cy, z, P(AntiAlias=True, Color4f=C("#2a2226"))); c.drawCircle(cx, cy, z * .86, P(AntiAlias=True, Color4f=C(col, lit * (.55 + .45 * q))))
     if lit > .05: c.drawCircle(x, y - 30, 150, P(BlendMode=skia.BlendMode.kPlus, Shader=skia.GradientShader.MakeRadial((x, y - 30), 150, [C("#ff7a1a", .42 * lit * (.9 + .1 * math.sin(t * 7))).toColor(), 0])))
-def room(c, t, sim, f, h, door=0., gap=0., sx=STOVE[0], lit=1., breath=1.): sky(c, t); sim.draw(c, f); shell(c, t, door, gap); things(c, t, ("JAN", "1") if sim is OPEN else ("DEC", "22")); clock(c, h); stove(c, t, sx, lit=lit) if sx < 860 else None; bed(c, t, breath); (stove(c, t, sx, lit=lit) if sx >= 860 else None)
+def room(c, t, sim, f, h, door=0., gap=0., sx=STOVE[0], lit=1., breath=1., day=None): sky(c, t); sim.draw(c, f); shell(c, t, door, gap); things(c, t, day or (("JAN", "1") if sim is OPEN else ("DEC", "22"))); clock(c, h); stove(c, t, sx, lit=lit) if sx < 860 else None; bed(c, t, breath); (stove(c, t, sx, lit=lit) if sx >= 860 else None)
 def frame_(c): c.drawPaint(P(Color4f=C(NIGHT))); rect(c, 0, PY - 6, W, PH + 12, "#1c2644")
 SMALL = "samjhane ke liye: asal mein ye gas DIKHTI nahi"
 T2, T3, T4, T5, T6 = (CUT(i) for i in (2, 3, 4, 5, 6)); DK = A(3, "पिछले"); HV = A(5, "हवा"); N0 = CLOSED.n - 1
@@ -54,8 +54,8 @@ def after(t):
     """what the second test looks like at time t: simulation picture, door, where the stove is, how hot"""
     bj, bh = A(5, "बुझाओ"), A(5, "बाहर"); lit = 1 - out(t, bj + .05, .6); mv = inout(t, bh - .25, .95); op = out(t, bh - .45, .4); shut = (270 / 30 if 0 else HV + .15); f = clamp((t - bh + .35) * 30 * 2.1, 0, 269); cl = inout(t, HV - .15, .5); return f, op * (1 - cl), mix(STOVE[0], OUT[0] + 46, mv), max(.0, lit)
 def test2(c, t):
-    f, d, sx, lit = after(t); k = [(0, 540, 500, 1.), (A(5, "अंगीठी") - .15, 300, 690, 1.6), (A(5, "बाहर") - .35, 700, 660, 1.35), (HV - .25, 540, 500, 1.)]; frame_(c); view(c, lambda c: room(c, t, OPEN, f, 22.6 + .1 * (t - T5), door=d, sx=sx, lit=lit), cams(t, k)); bj = A(5, "बुझाओ")
-    head(c, t, 2, "Sone se pehle BAHAR", A(5, "सोने") - .05, col="#22b07a"); bar(c, t, "Hawa mein ZEHER", OPEN.level(f) / FULL * 1.0, T5 + .1); caps(c, t); note(c, SMALL); z = t - A(5, "नींद")
+    f, d, sx, lit = after(t); pre = A(5, "बाहर") - .35 - t; sim, f = (CLOSED, max(0, 210 - 30 * pre)) if pre > 0 else (OPEN, f); k = [(0, 540, 500, 1.), (A(5, "अंगीठी") - .15, 300, 690, 1.6), (A(5, "बाहर") - .35, 700, 660, 1.35), (HV - .25, 540, 500, 1.)]; frame_(c); view(c, lambda c: room(c, t, sim, f, 22.6 + .1 * (t - T5), door=d, sx=sx, lit=lit, day=("JAN", "1")), cams(t, k)); bj = A(5, "बुझाओ")
+    head(c, t, 2, "Sone se pehle BAHAR", A(5, "सोने") - .05, col="#22b07a"); bar(c, t, "Hawa mein ZEHER", sim.level(f) / FULL, T5 + .1); caps(c, t); note(c, SMALL); z = t - A(5, "नींद")
     if z > 0: [txt(c, "z", 760 + i * 34 + 8 * math.sin(t * 2 + i), PY + 660 - i * 46 - 20 * z, 40 + i * 10, "#dce8ff", clamp(z * 3 - i * .5)) for i in range(3)]
 CMP = T6 - 1.75
 def compare(c, t):
@@ -66,6 +66,6 @@ def compare(c, t):
     txt(c, "EK HI KAMRA,", 540, 132, 84, "#ffffff", u); txt(c, "DO RAATEIN", 540, 240, 104, "#ffd23a", u); caps(c, t, until=T6 - .9); note(c, SMALL)
 def keep(c, t):
     frame_(c); view(c, lambda c: room(c, t, OPEN, 300 + 10 * (t - T6), 23.5, sx=OUT[0] + 46, lit=0.), (540, 500, 1.)); c.drawPaint(P(Color4f=C("#0b1020", .72 * out(t, T6, .3)))); k, v = A(6, "अंगीठी"), A(6, "और")
-    yaad(c, t, [("sone se pehle", "ANGEETHI BAHAR", k, "#c8281c"), ("khidki khuli ho, tab bhi", "KHATRA hai", A(6, "कभी"), "#a8481a"), ("sar dard ya chakkar aaye?", "TURANT BAHAR jao", A(6, "मत") + .45, "#1f8a4a")], T6 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "GHARWALON ko BHEJO", s, "#ffd23a", "#2a1408", 84, -1.5)
+    yaad(c, t, [("sone se pehle", "ANGEETHI BAHAR", k, "#c8281c"), ("khidki khuli ho, tab bhi", "KHATRA hai", A(6, "कभी"), "#a8481a"), ("sar dard ya chakkar aaye?", "TURANT BAHAR jao", A(6, "मत") + .45, "#1f8a4a")], T6 + .02, y=860); s = spring(t, v, 2., .5); plate(c, 540, 1560, "ye video", "GHARWALON ko BHEJO", s * (1 + .018 * math.sin((t - v) * 5)), "#ffd23a", "#2a1408", 84, -1.5)
 SC = [(0, "cut", hook), (T2, "cut", test1), (T4, "cut", test1b), (T5, "cut", test2), (CMP, "cut", compare), (T6, "cut", keep)]
 if __name__ == "__main__": run(SC)
