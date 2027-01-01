@@ -61,6 +61,27 @@ For us: about 50 to 60 s, four or five problems, side views cut open (our flow s
 | D | **Dam ek jagah se tootta kyun hai?** | as in the reel, but one Indian dam and its true story | 3.5M |
 | E | **Duniya ka sabse ooncha rail pul (Chenab)** | no ground below, wind, quakes, cold, how the arch met in the middle | 78K |
 
+# Third format: "Agar TUM hote?" (now it is up to you)
+
+From the reel by maniishexplains, in Hindi, 80 s, 1.26M likes and 29K comments in two weeks: "Dono pilot behosh ho jaayein toh A320 kaun utaarega? Tum". https://www.instagram.com/reel/DhDnMjkh2g9/
+- The question puts YOU in the seat. Nobody needs it, everybody wants to feel able to do it. Comments: "New year resolution day 1: new skill added", "380K viewers saved this".
+- It starts with the plane, then the fainted pilot, then a boy in shorts opens the door: the story is clear in three seconds, without one word on the screen.
+- Hands only: each step is one close-up of one thing to touch. A new picture about every 2 seconds.
+- Spoken jokes ("bicycle handle nahi hai"). The caption says "for fun, real landings need years of training". Ends with "Us dost ko bhejo jo bolta hai: main toh plane bhi utaar lunga".
+
+For us: an emergency that can really happen to an Indian viewer, so it is fun AND useful. 45 to 60 s, close-ups of things and hands, no text but the YAAD RAKHO card at the end. Every step must come from an official source, and the film says "asli training lo".
+
+| # | Question | Steps to look up | Views |
+|---|---|---|---|
+| i | **Chalti gaadi ke brake fail. Ab TUM kya karoge?** | pump, lower gears, handbrake slowly, horn and lights, where to steer | 206M |
+| ii | **Lift beech mein ruk gayi. Ab?** | bell, phone, never force the doors, sit, wait | 40M |
+| iii | **Saap ne kaat liya. Ab?** | keep still, no cutting, no tight rope, hospital | 28M |
+| iv | **Papa achanak gir gaye. TUM karoge CPR?** | 112 or 108, hard and fast in the middle of the chest, 100 to 120 a minute | 22M |
+| v | **Building mein aag, dhuaan bhar raha hai. Ab?** (our smoke simulator) | low under the smoke, no lift, wet cloth, close doors | 10M |
+| vi | **Train ka driver behosh. Train kaun rokega?** | how it stops by itself | 4.5M |
+| vii | **Gale mein khaana atak gaya. Ab?** | back blows, then the belly | 3.2M |
+| viii | **Gaadi paani mein gir gayi, 60 second hain** (our water simulator) | belt, window, children first, out | 447K |
+
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
 
 # Reels still to learn from
