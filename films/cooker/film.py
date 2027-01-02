@@ -7,7 +7,7 @@ import cv2
 T2, T3, T4, T5, T6, T7 = (CUT(i) for i in (2, 3, 4, 5, 6, 7)); Zl7 = Z(7)
 BOMB = A(1, "बम") + .10; BACK = A(1, "और") - .12; DAL = A(1, "दाल"); HOT, TUBE, WHIS = A(2, "एक_सौ_बीस"), A(2, "नली") - .30, A(2, "सीटी"); FOAM, FULL, IN, JAM = A(3, "झाग"), A(3, "ऊपर"), A(3, "तो") + .05, A(3, "जाम"); NOSEE, PRES = A(4, "सीटी"), A(4, "प्रेशर"); VALVE, MELT, FREE = A(5, "सेफ़्टी"), A(5, "पिघल"), A(5, "भाप"); FAKE, OLD, FLY = A(6, "नक़ली"), A(6, "पुराना"), A(6, "उड़") + .05; HALF, NOT, LOOK, THRU, LAST, YEAR, REAL = A(7, "आधे"), A(7, "नहीं"), A(7, "बंद"), A(7, "आर-पार"), A(7, "और"), A(7, "हर"), A(7, "असली")
 def F(x, z): return 540 + 200 * x, 1000 - 200 * z
-TP = shot((-.9, -6, 6.6), (-.28, 0, 2.95), 2.9); NP = shot((0, -9, 3.12), (0, 0, 3.12), 1.35); UP_ = shot((0, -9, 0), (.15, 0, 0), 4.2); SAFE = TP(-.76, -.04, 3.10); TIPY = NP(0, 0, 3.30)[1]; HOLE = UP_(0, .05, -.10)
+TP = shot((-.9, -6, 6.6), (-.28, 0, 2.95), 2.9); NP = shot((0, -9, 3.12), (0, 0, 3.12), 1.35); UP_ = shot((0, -9, 0), (.15, 0, 0), 4.2); SAFE = TP(-.76, -.04, 3.10); TIPY = NP(0, 0, 3.30)[1]; HOLE = UP_(0, .119, .063)
 BURST, JET = (np.load(HERE / f"sim/{n}.npy", mmap_mode="r") for n in ("burst", "jet"))
 @functools.lru_cache(12)
 def white(kind, i):
@@ -55,7 +55,7 @@ def stove(c, t, kind="closed", shake=0., level=1.75, foam=.06, steam=.6, jets=0.
 DROPS_ = [(lambda R: (R.uniform(-2.75, -.39), R.uniform(500, 1750), R.uniform(8, 30), R.uniform(0, 6)))(random.Random(i + 31)) for i in range(150)]
 def boom(c, u):
     """the lid flies off, and the dal with it. u = seconds since"""
-    k = 20 * math.exp(-u * 3.2); c.save(); c.translate(k * math.sin(u * 91), k * math.sin(u * 77 + 1)); img(c, "room"); img(c, "pot"); f = clamp(44 * (1 - math.exp(-u / .5)) + 6 * u, 0, len(BURST) - 2); cloud(c, "burst", f, skia.Rect.MakeXYWH(0, 0, 1080, 1000)); y = -(1500 * u + 1300 * u * u)
+    k = 20 * math.exp(-u * 3.2); c.save(); c.translate(k * math.sin(u * 91), k * math.sin(u * 77 + 1)); img(c, "room"); flames(c, u * 3, 1. - .5 * clamp(u)); f = clamp(38 * (1 - math.exp(-u / .5)) + 6 * u, 0, len(BURST) - 2); cloud(c, "burst", f, skia.Rect.MakeXYWH(0, 0, 1080, 1000)); img(c, "pot"); y = -(1500 * u + 1300 * u * u)
     if y > -1000: c.save(); c.translate(540 - 120 * u, 480 + y); c.rotate(-55 * u); c.translate(-540, -480); img(c, "lid"); c.restore()
     for a, v, s, ph in DROPS_:
         x, yy = 540 + math.cos(a) * v * u + 120 * math.cos(a), 500 + math.sin(a) * v * u + 1150 * u * u
@@ -67,7 +67,11 @@ def close(c, t, lift=0., foam=0., on=1., jam=0.):
     """the thin tube cut open, with the whistle on it; foam = how far the foam has climbed (0 to 1)"""
     img(c, "nozzle"); x0, x1 = NP(-.055, 0, 3)[0], NP(.055, 0, 3)[0]; yb, yt = NP(0, 0, 2.79)[1], TIPY; ylid = NP(0, 0, 2.905)[1]
     if on > .02: [glowat(c, 540 + 10 * math.sin(i * 5 + t * 8), mix(1000, yt - 20, ((i / 16 + t * 1.5) % 1)), 46, "#ffffff", .42 * on) for i in range(16)]
-    if foam > 0: top = mix(1080, yt + 6, clamp(foam)); c.save(); c.clipRect(skia.Rect.MakeLTRB(x0 + 2, yt - 2, x1 - 2, yb + 2)); froth(c, t, x0, x1, yb + 30, min(top, yb + 30), 150, .42, 7); c.restore(); c.save(); c.clipRect(skia.Rect.MakeLTRB(0, yb, 1080, 1100)); froth(c, t, 0, 1080, 1060, max(yb - 4, min(top, 1050)), 400, .62, 20); c.restore(); rect(c, x0, yt, x1 - x0, yb - yt, "#8a5a14", .30 * jam)
+    if foam > 0:
+        top = mix(1080, yt + 6, clamp(foam)); z = lambda x, h: NP(x, 0, h); p = skia.Path(); p.addRect(skia.Rect.MakeLTRB(-10, yb, 1090, 1100))
+        for s_ in (-1, 1): q = [z(s_ * x, h) for x, h in ((.15, 2.78), (.15, 2.895), (.54, 2.875), (.98, 2.785), (.98, 2.78))]; g = skia.Path(); g.moveTo(*q[0]); [g.lineTo(*v) for v in q[1:]]; g.close(); p = skia.Op(p, g, skia.PathOp.kUnion_PathOp)
+        c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); k = max(ylid - 30, min(top, 1070)); froth(c, t, -20, 1100, 1090, k, 420, 1.55, 20); froth(c, t, -20, 1100, 1090, k, 420, 1.0, 190, 0.) if 0 else None; c.restore()
+        if top < yb: c.save(); c.clipRect(skia.Rect.MakeLTRB(x0 + 2, yt - 2, x1 - 2, yb + 2)); froth(c, t, x0, x1, yb + 40, top, 170, .82, 7); c.restore(); rect(c, x0, yt, x1 - x0, yb - yt, "#8a5a14", .30 * jam)
     c.save(); c.translate(3 * lift * math.sin(t * 60), -46 * lift + 5 * lift * math.sin(t * 47)); img(c, "whistle"); c.restore()
     if lift > .05: [jet(c, t + .3 * s, 540 + s * 64, NP(0, 0, 3.24)[1] - 40 * lift, .62, lift, 0., s * 68) for s in (-1, 1)]
     sheen(c, t)
@@ -100,18 +104,18 @@ def normal(c, t):
 def foamup(c, t):
     frame_(c); rise = inout(t, FOAM - .2, max(.8, IN - FOAM)); lv = mix(1.72, 2.20, inout(t, FULL - .25, .6))
     if t < IN - .05: view(c, lambda c: (stove(c, t, "cut", 1.2, level=lv, foam=.05 + .72 * rise, steam=.8), [rect(c, 300 + i * 40, F(0, 2.20)[1] - 3, 24, 6, "#ffffff", clamp((t - FULL) * 5)) for i in range(12)]), cams(t, [(0, 540, 560, 1.35), (FULL - .2, 540, 560, 1.6)])); sign(c, 540, PY + 830, "UPAR tak bhara", spring(t, FULL + .1, 2., .5), "#c8281c", 78); head(c, t, 0, "DAAL = JHAAG", T3 + .03, FULL - .1); head(c, t, 0, "jhaag ko JAGAH nahi", FULL - .05, IN - .1, col=RED_)
-    else: g = inout(t, IN - .05, max(.5, JAM - IN)); view(c, lambda c: close(c, t, .5 * (1 - g) * (t < JAM), .25 + .78 * g, 1 - g, clamp((t - JAM) * 4)), cams(t, [(0, 540, 560, 1.0), (JAM - .2, 540, 500, 1.15)])); cross(c, 820, PY + 300, 130, spring(t, JAM, 2.1, .45), RED_); sign(c, 540, PY + 130, "NALI JAAM", spring(t, JAM, 2., .5), "#c8281c", 120); head(c, t, 0, "jhaag nali mein GHUSA", IN)
+    else: g = inout(t, IN - .05, max(.5, JAM - IN)); view(c, lambda c: close(c, t, .5 * (1 - g) * (t < JAM), .25 + .78 * g, 1 - g, clamp((t - JAM) * 4)), cams(t, [(0, 540, 560, 1.0), (JAM - .2, 540, 500, 1.15)])); cross(c, 220, PY + 440, 120, spring(t, JAM + .1, 2.1, .45), RED_); sign(c, 540, PY + 130, "NALI JAAM", spring(t, JAM, 2., .5), "#c8281c", 120); head(c, t, 0, "jhaag nali mein GHUSA", IN)
     pbar(c, t); caps(c, t); note(c, "daal, chana aur chaawal sabse zyada jhaag banate hain")
 def silent(c, t):
     frame_(c); p = pres(t); k = clamp((t - T4) / max(.1, T5 - T4)); view(c, lambda c: stove(c, t, "closed", .6 + 4 * k), cams(t, [(0, 540, 420, 1.5), (PRES - .2, 540, 500, 1.14)])); red(c, .16 * k * (.7 + .3 * math.sin(t * 9))); s = spring(t, NOSEE + .05, 2., .5) * clamp((PRES - .1 - t) / .12)
-    if s > .02: c.save(); c.translate(540, PY + 150); c.scale(s, s); txt(c, "...", 0, 0, 220, "#ffffff"); c.restore()
+    if s > .02: c.save(); c.translate(540, PY + 150); c.scale(s, s); txt(c, "SEEEE", 0, 0, 150, "#ffffff", .75); c.drawLine(-250, 20, 250, -20, P(AntiAlias=True, Color4f=C("#ff3a2a"), StrokeWidth=18, StrokeCap=P.kRound_Cap)) if t > NOSEE + .25 else None; c.restore()
     for i in range(3): a = clamp((t - PRES) * 4) * (.5 + .5 * math.sin(t * 7 - i)); [(c.drawLine(540 + q * 180, PY + 560 - i * 70, 540 + q * 180, PY + 600 - i * 70, P(AntiAlias=True, Color4f=C("#ff4a34", a), StrokeWidth=20, StrokeCap=P.kRound_Cap)), poly(c, [(540 + q * 180, PY + 520 - i * 70), (540 + q * 180 - 34, PY + 560 - i * 70), (540 + q * 180 + 34, PY + 560 - i * 70)], "#ff4a34", a)) for q in (-1, 1)] if 0 else None
     head(c, t, 0, "SEETI aana band", T4 + .03, PRES - .1, col=RED_); head(c, t, 0, "PRESSURE badhta hi ja raha", PRES - .05, col=RED_); pbar(c, t); caps(c, t); note(c, "kaafi der se seeti nahi? gas band karo, cooker ko haath mat lagao")
 def saver(c, t):
     frame_(c); m = inout(t, MELT - .05, .35); x, y = SAFE
     def d(c):
         img(c, "top"); img(c, "topmelt", m); glowat(c, x, y, 70, "#ff7a2e", .7 * clamp((t - VALVE - .3) * .8) * (1 - .5 * m)); ringat(c, t, x, y + 18, 210, 210, VALVE - .1, MELT - .1, GRN); jet(c, t, x, y, .78, clamp((t - MELT - .1) * 5), MELT + .1, -8); sheen(c, t)
-    view(c, d, cams(t, [(0, 540, 500, 1.0), (VALVE - .25, x + 110, y + 90, 1.55), (MELT + .05, x + 190, y + 20, 1.12)])); head(c, t, 0, "ab kaun bachayega?", T5 + .03, VALVE - .1); head(c, t, 0, "SAFETY VALVE", VALVE - .05, MELT - .1, col=GRN, z=100); head(c, t, 0, "PIGHAL gaya, bhaap BAHAR", MELT - .05); tick(c, 850, PY + 200, 110 * spring(t, FREE + .15, 2., .5), 1.) if t > FREE + .15 else None; pbar(c, t); caps(c, t); note(c, "andar naram dhaatu: zyada garmi mein pighalti hai. phir NAYA valve lagta hai" if t > MELT else "dhakkan par, seeti ke bagal mein")
+    view(c, d, cams(t, [(0, 540, 500, 1.0), (VALVE - .25, x + 110, y + 90, 1.55), (MELT + .05, x + 190, y + 20, 1.12)])); head(c, t, 0, "ab kaun bachayega?", T5 + .03, VALVE - .1); head(c, t, 0, "SAFETY VALVE", VALVE - .05, MELT - .1, col=GRN, z=100); head(c, t, 0, "PIGHAL gaya, bhaap BAHAR", MELT - .05); tick(c, 850, PY + 200, 110 * spring(t, FREE + .15, 2., .5), 1.) if t > FREE + .15 else None; pbar(c, t); caps(c, t); note(c, "andar ki naram dhaatu pighal jaati hai. phir NAYA valve lagao" if t > MELT else "dhakkan par, seeti ke bagal mein")
 def flyoff(c, t):
     frame_(c); u = t - FLY; x, y = SAFE
     if t < A(6, "तो") - .05: view(c, lambda c: (img(c, "top"), glowat(c, x, y, 70, "#ff7a2e", .6), sheen(c, t)), cams(t, [(0, x + 110, y + 90, 1.5), (OLD - .2, x + 90, y + 70, 1.7)])); sign(c, 700, PY + 190, "NAKLI?", spring(t, FAKE, 2., .5), "#c8281c", 110); sign(c, 700, PY + 820, "saalon PURANA?", spring(t, OLD - .3, 2., .5), "#c8281c", 84); red(c, .14)

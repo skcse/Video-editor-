@@ -137,8 +137,8 @@ Made for `films/geyser` on 2 January 2027; the channel owner liked it and asked 
 
 | # | Question | The ignored guard (twist) | Useful end | Shorts seen, 2 January 2027 |
 |---|---|---|---|---|
-| 1 | **Ghar mein MCB hai, phir bhi CURRENT lag sakta hai?** | MCB saves the wires, not you; the RCCB and its small TEST button save you | look for it in your board, press TEST once a month. **check** makers' and BIS advice | 2.1M in 5 days (MCB and geyser shock), 2.9M in 2 weeks (RCCB test), 500K in 3 days |
-| 2 | **Pressure cooker BOMB kaise banta hai?** | the small safety plug on the lid, and the vent under the whistle | look through the vent before closing, real gasket and plug only. **check** makers' manuals | 4.6M in 5 days |
+| 1 ✅ | **Ghar mein MCB hai, phir bhi CURRENT lag sakta hai?** | MCB saves the wires, not you; the RCCB and its small TEST button save you | look for it in your board, press TEST once a month. **check** makers' and BIS advice | 2.1M in 5 days (MCB and geyser shock), 2.9M in 2 weeks (RCCB test), 500K in 3 days |
+| 2 ✅ | **Pressure cooker BOMB kaise banta hai?** | the small safety plug on the lid, and the vent under the whistle | look through the vent before closing, real gasket and plug only. **check** makers' manuals | 4.6M in 5 days |
 | 3 | **Room heater raat bhar chala: kamre mein kya hua?** | the gap under the door, and the tilt switch | **check** blower, rod and gas heaters one by one | 1.3M in 2 weeks |
 | 4 | **Phone ki battery phool gayi, charge karoge?** | the swelling itself is a warning: gas inside | do not charge, press or prick it; service centre. **check** | 90K in 2 days, new |
 | 5 | **Paani garam karne ki rod: haath kab daal sakte hain?** | switch off is not enough, pull the plug | **check** | 110K in 5 days, winter only |

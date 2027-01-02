@@ -420,6 +420,23 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Apne board mein dekho: RCCB (TEST button wala) hai ya nahi? HAI ya NAHI likho 👇
 
+### 25. cooker-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Pressure Cooker BOMB kaise ban jaata hai? 💣 Galti daal ki hai! #shorts
+
+**Description:**
+Cooker mein seeti aani band ho gayi? Ye achhi baat nahi hai. Aksar daal ka jhaag patli nali (vent tube) ko jaam kar deta hai, aur pressure badhta rehta hai.
+✅ Daal, chana, chaawal: cooker AADHE se zyada mat bharo.
+✅ Dhakkan band karne se pehle nali ke aar-paar dekho. Roshni dikhe, matlab nali saaf hai.
+✅ Safety valve aur gasket: roz cooker chalta hai toh har saal naya, aur apni hi company ka ASLI.
+🚫 Kaafi der se seeti nahi aayi? Gas band karo. Cooker ko chhedo mat, zabardasti mat kholo, poora thanda hone do.
+Jaankari: Hawkins aur Prestige ki instruction books. Andar ka hissa aur dhamaaka samjhane ke liye dikhaya hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#pressurecooker #kitchen #safety #daal #aisakyun #hinglish
+
+**Pinned comment:** Sach batao: cooker ka safety valve aakhri baar kab badla tha? 😅👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
