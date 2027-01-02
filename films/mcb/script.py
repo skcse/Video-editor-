@@ -6,7 +6,7 @@ RAW = {
     4: "तो आपको कौन बचाता है? आर_सी_सी_बी। ये बस इतना देखता है, जितना करंट गया... उतना वापस आया?",
     5: "ज़रा सा भी कम? मतलब करंट, किसी के शरीर से जा रहा है। और पलक झपकते ही, बिजली बंद।",
     6: "इस पर एक छोटा सा बटन है, टेस्ट। महीने में एक बार दबाओ। गिर गया, तो ठीक। नहीं गिरा... तो इलेक्ट्रीशियन बुलाओ।",
-    7: "और घर में ये है ही नहीं? तो जल्दी लगवाओ। जाओ, अभी अपना बोर्ड देखो।",
+    7: "और घर में आर_सी_सी_बी है ही नहीं? तो जल्दी लगवाओ। जाओ, अभी अपना बोर्ड देखो।",
 }
 CAP = {
     1: "Ghar mein MCB hai... phir bhi CURRENT lag gaya! KYUN?",
@@ -15,7 +15,7 @@ CAP = {
     4: "Toh AAPKO kaun bachata hai? RCCB. Ye bas itna dekhta hai, jitna current GAYA... utna WAPAS aaya?",
     5: "Zara sa bhi KAM? Matlab current, kisi ke SHARIR se ja raha hai. Aur PALAK jhapakte hi, bijli BAND.",
     6: "Is par ek chhota sa BUTTON hai, TEST. Mahine mein ek baar DABAO. Gir gaya, toh THEEK. NAHI gira... toh ELECTRICIAN bulao.",
-    7: "Aur ghar mein ye HAI hi nahi? Toh jaldi LAGWAO. Jaao, abhi apna BOARD dekho.",
+    7: "Aur ghar mein RCCB hai HI nahi? Toh jaldi LAGWAO. Jaao, abhi apna BOARD dekho.",
 }
 TAKES = {"A": [1, 2], "B": [3, 4], "C": [5, 6], "D": [7]}
 GAPS = {"A": .40, "B": .40, "C": .40}
