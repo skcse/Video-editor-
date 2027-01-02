@@ -286,9 +286,9 @@ Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se
 | Day | 7:00 am | 1:30 pm |
 |---|---|---|
 | Sat 2 Jan | 18 Angeethi (live at 8:14) | 20 Brake fail. Ab TUM? |
-| Sun 3 Jan | 21 Gas leak (1906) | 19 Kohre mein high beam |
+| Sun 3 Jan | 21 Gas leak (1906) | 23 Geyser bomb |
 | Mon 4 Jan | 17 ATM | 22 Samundar mein khamba |
-| Tue 5 Jan | 10 Fake payment screenshot | |
+| Tue 5 Jan | 10 Fake payment screenshot | 19 Kohre mein high beam |
 
 16 Flight is live since 1 January.
 

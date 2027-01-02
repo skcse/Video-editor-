@@ -129,6 +129,21 @@ From the reel by fewshot.studio, in Hindi, 3D, 150 s: "Barrier pehle khula, pais
 | 6 | **Toll ka barrier pehle khula, paise baad mein kyun?** | the line waits for the bank | keep the balance up before the trip. **check** the NPCI and NHAI rules for a low balance, and the new tolls without barriers | 207K in 2 weeks, most others tiny |
 | 7 | **ATM card pehle, note baad mein kyun?** | people take the notes and forget the card | count, take the card, then go. **check** | many tries, none did well |
 
+# Sixth format: "Andar kya hota hai?" (cut open, and the thing you ignore is what saves you)
+
+Made for `films/geyser` on 2 January 2027; the channel owner liked it and asked for more of this kind.
+
+**The recipe (about 40 s):** the bang in the first second, then rewind · cut a real-looking 3D thing open · two or three guards, each does its job, then each fails · one true simulation (heat, gas, water, current) and one bar that rises · the twist: the small thing everybody ignores or blocks is the last guard · the bang again, now you know why · YAAD RAKHO card with three things to do at home.
+
+| # | Question | The ignored guard (twist) | Useful end | Shorts seen, 2 January 2027 |
+|---|---|---|---|---|
+| 1 | **Ghar mein MCB hai, phir bhi CURRENT lag sakta hai?** | MCB saves the wires, not you; the RCCB and its small TEST button save you | look for it in your board, press TEST once a month. **check** makers' and BIS advice | 2.1M in 5 days (MCB and geyser shock), 2.9M in 2 weeks (RCCB test), 500K in 3 days |
+| 2 | **Pressure cooker BOMB kaise banta hai?** | the small safety plug on the lid, and the vent under the whistle | look through the vent before closing, real gasket and plug only. **check** makers' manuals | 4.6M in 5 days |
+| 3 | **Room heater raat bhar chala: kamre mein kya hua?** | the gap under the door, and the tilt switch | **check** blower, rod and gas heaters one by one | 1.3M in 2 weeks |
+| 4 | **Phone ki battery phool gayi, charge karoge?** | the swelling itself is a warning: gas inside | do not charge, press or prick it; service centre. **check** | 90K in 2 days, new |
+| 5 | **Paani garam karne ki rod: haath kab daal sakte hain?** | switch off is not enough, pull the plug | **check** | 110K in 5 days, winter only |
+| 6 | **Inverter ki battery phat ti kyun hai?** | the small vent caps, and the room's air | no flame near it, keep the vents clean. **check** | few made, open field |
+
 # Outlier Desk, 2 January 2027
 
 `python3 tools/outlier_desk.py OUT.json [topic ...]` looks through Hindi and Hinglish Shorts and finds videos of channels that did far better than that channel's usual video (idea from https://www.instagram.com/reel/DhjLSt6uJc_/). A small channel with a huge video means: the topic did it, not the name. First run, only fresh ones:
