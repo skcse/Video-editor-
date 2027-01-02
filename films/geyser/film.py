@@ -143,7 +143,7 @@ def wisp(t, i):
     return p
 def brass(c, t, lift=0., cap=0.):
     """the valve from close; lift turns the lever up, cap screws the cap on"""
-    img(c, "bare"); v = out(cap, .90, .10)
+    img(c, "bare"); v = clamp((cap - .985) / .015)
     if 0 < cap < 1: c.save(); c.translate(0, 560 * (1 - cap) ** 1.0); q = cap * 30; i = int(q); img(c, f"cap/{i % 6:03d}"); c.restore()
     if v > 0: img(c, "seated", v)
     c.save(); c.translate(*PIV); c.rotate(-54 * lift); c.translate(-PIV[0], -PIV[1]); img(c, "arm"); c.restore()
