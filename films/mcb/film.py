@@ -53,7 +53,7 @@ def wires(c, t):
     """inside the MCB: too much current warms the strip, it bends, and the contact opens"""
     frame_(c); v = amps(t); h = clamp((v - 7) / 10) * (t < DOWN); off = clamp((t - DOWN) * 18)
     def d(c): img(c, "mcb"); img(c, "mcbhot", h); img(c, "mcboff", off); stream(c, LOOP, t * (1 + .0 * v), 300, max(26, 74 - 3 * v), 6 + .2 * v, "#ffb040" if h > .5 else "#ffe27a", a=(1 - off)); glowat(c, *MP(.45, -.1, .82), 220 * math.exp(-max(0, t - DOWN) * 7), "#9ae4ff", 1.) if t >= DOWN else None; sheen(c, t)
-    view(c, d, cams(t, [(0, 540, 500, 1.0), (WIRE - .2, 470, 560, 1.16), (DOWN - .35, 600, 430, 1.25)])); k = spring(t, T2 + .15, 2., .5) * clamp((WIRE - .05 - t) / .12)
+    view(c, d, cams(t, [(0, 540, 500, 1.0), (WIRE - .2, 470, 560, 1.16), (DOWN - .35, 600, 430, 1.25)])); k = spring(t, T2 + .10, 2.2, .45) * clamp((WIRE + .45 - t) / .12)
     if k > .02: c.save(); c.translate(850, PY + 720); c.scale(k, k); disc(c, 0, 0, 170, "#0b1020", .92); r = skia.Rect.MakeXYWH(-205, -185, 410, 410); c.save(); p = skia.Path(); p.addCircle(0, 0, 158); c.clipPath(p, skia.ClipOp.kIntersect, True); q_ = pic("body").width() / 1080; c.drawImageRect(pic("body"), skia.Rect.MakeXYWH(70 * q_, 120 * q_, 620 * q_, 620 * q_), r, SAMP); c.restore(); cross(c, 0, 0, 130, spring(t, NOTYOU - .04, 2.1, .5), RED_); c.restore()
     sign(c, 330, PY + 130, "GIR GAYA", spring(t, DOWN, 2., .5), "#1f8a4a", 76); head(c, t, 0, "MCB ke andar", T2 + .03, WIRE - .1); head(c, t, 0, "MCB = TAAR ka guard", WIRE - .05); abar(c, t, T2 + .1); caps(c, t); note(c, "misaal: 16 ampere wala MCB")
 def tiny(c, t):
