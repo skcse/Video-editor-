@@ -108,6 +108,27 @@ From the reel by kkexplains2026, 105 s, 1.19M likes in three days: "This man in 
 
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
 
+# Fifth format: "Roz dikhta hai. Aisa kyun?" (you see it every day, and one thing is odd)
+
+From the reel by fewshot.studio, in Hindi, 3D, 150 s: "Barrier pehle khula, paise baad mein kate. Aisa kyun?" (FASTag at the toll). https://www.instagram.com/reel/Dg7n1kPT0AW/ The title is our channel name, so this can be our house style.
+- It starts with something everybody has seen but nobody thought about: the barrier opens, the SMS comes later. No hard word, no fact, just "did you notice?".
+- "Ye galti nahi, design hai." Then it shows the OTHER way first: pay before the barrier opens, the bank's computer is slow, the whole line waits and hoots. Now the odd thing makes sense.
+- Every answer wakes the next doubt ("and if there is no money in the account?", "and if the internet is gone?", "then who pays the loss?").
+- The last question is easy to answer from one's own life: "Aapka SMS kab aata hai, toll pe ya ghar pahunchne ke baad?" That brings comments.
+- For us: 35 to 45 s, two doubts and not five, no technical words (it teaches engineers), and a useful end.
+
+**How we tell it:** 0 to 2 s the odd thing, seen close up · 2 to 8 s "ulta hota toh?", the other way goes wrong · then the reason · one doubt and its answer · what YOU do with it · an easy question.
+
+| # | Odd thing | If it were the other way | Useful end | Best Short found, 2 January 2027 |
+|---|---|---|---|---|
+| 1 | **Train ke aakhri dabbe par X kyun?** | a coach is left behind on the track and nobody knows | what the yellow marks and letters on coaches tell you. **check** | 1.8M in 3 days |
+| 2 | **Petrol bharte hi nozzle khud kaise ruk jaati hai?** | petrol runs over, fumes, fire | after the click, do not fill more. **check** | 1.1M, a month old |
+| 3 | **Plane ki khidki mein chhota chhed kyun?** | fog on the glass, all the pressure on the wrong pane | why you need not be afraid of it. **check** | 13M, 3 years old |
+| 4 | **Metro mein peeli ubhri patti kyun?** | a blind person walks over the edge | do not stand on it, keep it free | 4.7M, a year old |
+| 5 | **Train mein AC dabba beech mein hi kyun?** | everybody runs the whole platform | where to stand for your coach. **check** | 209K in 10 days |
+| 6 | **Toll ka barrier pehle khula, paise baad mein kyun?** | the line waits for the bank | keep the balance up before the trip. **check** the NPCI and NHAI rules for a low balance, and the new tolls without barriers | 207K in 2 weeks, most others tiny |
+| 7 | **ATM card pehle, note baad mein kyun?** | people take the notes and forget the card | count, take the card, then go. **check** | many tries, none did well |
+
 # Outlier Desk, 2 January 2027
 
 `python3 tools/outlier_desk.py OUT.json [topic ...]` looks through Hindi and Hinglish Shorts and finds videos of channels that did far better than that channel's usual video (idea from https://www.instagram.com/reel/DhjLSt6uJc_/). A small channel with a huge video means: the topic did it, not the name. First run, only fresh ones:
@@ -128,7 +149,3 @@ More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS
 | Gas Cylinder Safety: Never Make These Mistakes at Home | 2.5M | 2 weeks | 5.2K | 94 |
 
 **Make next, in this order:** Lift beech mein ruk gayi, Ab TUM? · Geyser bam kyun ban jaata hai? (winter, now) · Bike ka brake fail, Ab TUM? · Dam kaise banta hai? · Metro ki tunnel. **check** every fact; own story, own pictures, never a copy.
-
-# Reels still to learn from
-Instagram refused these on 1 January 2027 (too many requests). Open one at a time, with a long rest between.
-- https://www.instagram.com/reel/Dg7n1kPT0AW/
