@@ -47,7 +47,7 @@ def hook(c, t):
     frame_(c)
     if t < SEEM or t >= ZAP - .12:
         t0 = ZAP0 if t < SEEM else ZAP; on = clamp((t - t0) * 20) * (1. if t < SEEM else .75 + .25 * math.sin(t * 40)); view(c, lambda c: (shower(c, t, cur=on, wild=float(t > ZAP + .5), hrt=clamp((t - ZAP + .1) * 5)), flash(c, t, t0, .07)), cams(t, [(0, 600, 440, 1.20), (WHY - .2, 470, 420, 1.45)]) if t > SEEM else (600, 440, 1.20)); red(c, .16 * (t > ZAP) * (.6 + .4 * math.sin(t * 20)))
-    else: x, y = DP(-.45, -.4, .1); view(c, lambda c: (panel(c, t), ringat(c, t, *DP(.90, -.5, .0), 560, 220, SEEM + .12, 1e9, GRN)), (620, 480, 1.15 + .10 * (t - SEEM))); sign(c, 620, PY + 700, "MCB: ON", spring(t, SEEM + .2, 2., .5), "#1f8a4a", 70)
+    else: x, y = DP(-.45, -.4, .1); view(c, lambda c: (panel(c, t, 0., "boardno"), ringat(c, t, *DP(.90, -.5, .0), 560, 220, SEEM + .12, 1e9, GRN)), (620, 480, 1.15 + .10 * (t - SEEM))); sign(c, 620, PY + 700, "MCB: ON", spring(t, SEEM + .2, 2., .5), "#1f8a4a", 70)
     title(c, t, "MCB HAI, PHIR BHI", "CURRENT KYUN?"); q = spring(t, WHY - .05, 2., .45); (c.save(), c.translate(840, PY + 330), c.rotate(6), c.scale(q, q), txt(c, "?", 8, 10, 420, "#000000", .5), txt(c, "?", 0, 0, 420, "#ffd23a"), c.restore()) if q > .02 else None; caps(c, t); note(c, SMALL)
 def wires(c, t):
     """inside the MCB: too much current warms the strip, it bends, and the contact opens"""
@@ -60,7 +60,7 @@ def tiny(c, t):
     frame_(c); w = clamp((t - LIFE - .15) * 4); view(c, lambda c: shower(c, t, cur=.35 + .25 * math.sin(t * 30) * .5 + .3 * w, wild=w), cams(t, [(0, 470, 400, 1.45), (LIFE - .1, 420, 380, 1.95), (BLIND - .15, 560, 470, 1.15)])); red(c, .14 * w * (.6 + .4 * math.sin(t * 9))); ecg(c, t, 560, PY + 40, 480, 190, LIFE + .2, out(t, T3 + .1, .3) * clamp((BLIND - t) / .2)); s = spring(t, TENTH, 1.9, .5) * clamp((BLIND - .05 - t) / .14)
     if s > .02: c.save(); c.translate(760, PY + 640); c.scale(s, s); rrect(c, -230, -150, 460, 300, 50, "#0b1020", .92, .3); txt(c, "0.1 A", 0, -36, 170, "#ff5a4a"); txt(c, "= ampere ka 1/10", 0, 88, 50, "#ffffff", f=5); c.restore()
     k = spring(t, BLIND + .05, 1.9, .55)
-    if k > .02: c.save(); c.translate(770, PY + 690); c.scale(k, k); rrect(c, -262, -232, 524, 464, 44, "#0b1020", .95, .3); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-246, -216, 492, 330), 32, 32), skia.ClipOp.kIntersect, True); c.drawImageRect(pic("board"), skia.Rect.MakeXYWH(-300, -350, 620, 620), SAMP) if pic("board") else None; c.restore(); txt(c, "MCB: abhi bhi ON", 0, 172, 56, "#3ae08a"); c.restore()
+    if k > .02: c.save(); c.translate(770, PY + 690); c.scale(k, k); rrect(c, -262, -232, 524, 464, 44, "#0b1020", .95, .3); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-246, -216, 492, 330), 32, 32), skia.ClipOp.kIntersect, True); c.drawImageRect(pic("boardno"), skia.Rect.MakeXYWH(-300, -350, 620, 620), SAMP); c.restore(); txt(c, "MCB: abhi bhi ON", 0, 172, 56, "#3ae08a"); c.restore()
     head(c, t, 0, "JAAN ke liye kitna?", T3 + .03, TENTH - .1, col=RED_); head(c, t, 0, "sirf 0.1 AMPERE", TENTH - .05, BLIND - .1); head(c, t, 0, "MCB ko PATA hi nahi", BLIND - .05); abar(c, t, T3 - 1, small=True); caps(c, t); note(c, "0.1 ampere ya zyada: dil ki dhadkan bigad sakti hai (NIOSH)")
 def count(c, t, x, y, a, v, col, t0):
     s = spring(t, t0, 2., .5)
@@ -74,7 +74,7 @@ def ring2(c, t, leak=0., off=0., press=0.):
     sheen(c, t)
 def guard(c, t):
     frame_(c)
-    if t < LOOK - .15: view(c, lambda c: (panel(c, t), ringat(c, t, *DP(-2.28, -.5, .0), 236, 232, WHO - .1, 1e9, GRN)), cams(t, [(0, 560, 480, 1.05), (WHO - .25, 330, 480, 1.70)])); sign(c, 690, PY + 760, "RCCB", spring(t, WHO, 2., .5), "#1f5fc0", 120); head(c, t, 0, "AAPKO kaun bachata hai?", T4 + .03, WHO - .1); head(c, t, 0, "RCCB = AAPKA guard", WHO - .05, LOOK - .2)
+    if t < LOOK - .15: ad = clamp((t - WHO + .15) * 5); view(c, lambda c: (panel(c, t, 0., "boardno"), img(c, "board", ad), ringat(c, t, *DP(-2.28, -.5, .0), 236, 232, WHO - .1, 1e9, GRN)), cams(t, [(0, 560, 480, 1.05), (WHO - .25, 330, 480, 1.70)])); sign(c, 690, PY + 760, "RCCB", spring(t, WHO, 2., .5), "#1f5fc0", 120); head(c, t, 0, "AAPKO kaun bachata hai?", T4 + .03, WHO - .1); head(c, t, 0, "RCCB = AAPKA guard", WHO - .05, LOOK - .2)
     else: view(c, lambda c: ring2(c, t), cams(t, [(0, 540, 500, 1.0), (LOOK + .3, 500, 510, 1.06)])); head(c, t, 0, "jitna GAYA, utna WAPAS?", LOOK - .1); count(c, t, 170, PY + 130, "GAYA", 5., "#ff7a6a", GONE - .1); count(c, t, 560, PY + 130, "WAPAS", 5., "#8ad0ff", CAME - .1); tick(c, 850, PY + 130, 70 * spring(t, CAME + .45, 2., .5), 1.) if t > CAME + .45 else None
     caps(c, t); note(c, "RCCB ke andar: dono taar ek hi chhalle se guzarte hain" if t > LOOK else "board mein: thoda chauda switch, saath mein TEST button")
 def leak(c, t):
