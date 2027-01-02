@@ -115,7 +115,13 @@ More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS
 | Video | Views | Age | Channel size | Times its usual |
 |---|---|---|---|---|
 | What to Do If Your Bike Brakes Fail? | 19M | 5 days | 57K | 2,815 |
+| Chalti Car Ka Brake Fail Ho Jaye To? Ye Galti Mat Karna | 1.6M | 2 days | 1K | |
+| Brake Fail Ho Gaya! Handbrake Kheenchoge? | 1.1M | 5 days | 6.6K | |
 | Lift Mein Phas Jaye To Kya Kare? Ye Galti Mat Karna | 681K | 5 days | 1.5K | 592 |
+| Train Ke Toilet Mein Giri Anguthi Kahaan Gayi? | 923K | 3 days | 11K | |
+| Behti Nadi Ke Beech Dam Kaise Banta Hai? | 2.4M | 7 days | 4.8K | |
+| Airport Par Check-in Ke Baad Tumhara Bag Kahan Jaata Hai? | 782K | 7 days | 4.8K | |
+| Geyser Bomb Kaise Banta Hai? (3D) | 4.3M | 2 weeks | 82K | 59 |
 | How Dams Are Built via 3D Animation | 565K | 17 hours | 468 | 290 |
 | Why Do Geysers Explode? What Happens When the Thermostat Fails | 4.3M | 4 weeks | 344K | 287 |
 | Delhi ki zameen ke neeche metro kaise bani (underground tunnel) | 838K | 2 months | 4.8K | 250 |
