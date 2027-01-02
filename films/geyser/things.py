@@ -82,16 +82,18 @@ def full(what, hot=0.):
 def base(hot=0., pop_=0.):
     def b(): r = empty(None); wall(r); cutopen(r, hot, pop_); pipes(r); return r, None
     return b
-def drip(plug):
-    """the valve from close; u lifts the lever, or screws a cap onto the little nozzle"""
+def drip(what):
+    """the valve from close, in pieces that the film moves: bare = wall and valve, arm = its lever, cap = the cap that people screw on (turning by one rib), seated = the cap in its place"""
     def b():
-        r = empty(None); wall(r, 5, 5, 1.6, -2.5, t=.9); k = 2.2; ch = metal(CHROME, .13, .02); can(r, (.30, 0, 0), .15, 6, metal("#dfe4ea", .30, .02), .01); e, h = valve(r, .30, 0, .25, k); cap = empty(e, (-.30, 0, 0)); rb = gloss("#2b2f38", .45, .3); lathe(cap, [(0, -.07), (.066, -.07), (.076, -.06), (.076, .03), (.055, .03), (.055, -.02), (0, -.02)], rb, seg=48); [box(cap, (.076 * math.cos(a), .076 * math.sin(a), -.02), (.010, .014, .08), rb, .003, (0, 0, a)) for a in np.linspace(0, 2 * pi, 19)[:-1]]
-        def mv(u):
-            h.rotation_euler = (0, 0 if plug else rad(-52 * u), 0); cap.location = (-.30, 0, mix(-.62, -.215, u) if plug else -4); cap.rotation_euler = (0, 0, rad(420 * u))
-        mv(0); return r, mv
+        r = empty(None); alone = what in ("arm", "cap"); k = 2.2; e, h = valve(r, .30, 0, .25, k); cap = empty(e, (-.30, 0, -.215)); rb = gloss("#2b2f38", .45, .3); lathe(cap, [(0, -.07), (.066, -.07), (.076, -.06), (.076, .03), (.055, .03), (.055, -.02), (0, -.02)], rb, seg=48); [box(cap, (.076 * math.cos(a), .076 * math.sin(a), -.02), (.010, .014, .08), rb, .003, (0, 0, a)) for a in np.linspace(0, 2 * pi, 19)[:-1]]
+        if not alone: wall(r, 5, 5, 1.6, -2.5, t=.9); can(r, (.30, 0, 0), .15, 6, metal("#dfe4ea", .30, .02), .01)
+        mine = {"arm": h, "cap": cap}.get(what)
+        for o in e.children_recursive:
+            if o.data: o.hide_render = (o.parent not in (mine,)) if alone else (o.parent == h or o.parent == cap and what == "bare")
+        return r, (lambda u: setattr(cap, "rotation_euler", (0, 0, rad(20 * u)))) if what == "cap" else None
     return b
 def cup():
     r = empty(None); w = gloss("#f7f3ea", .16, .8); lathe(r, [(0, .0), (.34, 0), (.36, .03), (.34, .06), (.50, .22), (.62, .50), (.66, .82), (.68, .84), (.66, .86), (.63, .83), (.58, .50), (.46, .24), (.30, .12), (0, .10)], w, seg=128); ring(r, (0, 0, .78), .652, .012, gloss("#d8582c", .2, .6), (0, 0, 0)); curve(r, [(.60, 0, .68), (.82, 0, .72), (.98, 0, .56), (.92, 0, .34), (.72, 0, .26), (.52, 0, .30)], .055, w); can(r, (0, 0, .70), .625, .02, gloss("#8fd0e8", .03), .004); return r, None
 F_ = ((0, -9, 2.5), (0, 0, 2.5), 5.4); B_ = ((0, -9, 2.45), (0, 0, 2.45), 2.2); V_ = ((-.5, -9, .55), (-.25, 0, .02), 2.6)
-JOBS = dict(room=J(*F_, full("room"), res=1404), closed=J(*F_, full("closed"), res=1404), gey=J(*F_, full("gey"), res=1404), cut=J(*F_, full("cut"), res=1404), hot=J(*F_, full("cut", 5.), res=1404), base=J(*B_, base(), res=1200), basehot=J(*B_, base(5.), res=1200), basepop=J(*B_, base(0., 1.), res=1200), lever=J(*V_, drip(False), 8, res=1000), plug=J(*V_, drip(True), 12, res=1000), cup=J((0, -8, 4.2), (.1, 0, .42), 2.1, cup, res=700))
-if __name__ == "__main__": main(JOBS)
+JOBS = dict(room=J(*F_, full("room"), res=1404), closed=J(*F_, full("closed"), res=1404), gey=J(*F_, full("gey"), res=1404), cut=J(*F_, full("cut"), res=1404), hot=J(*F_, full("cut", 5.), res=1404), base=J(*B_, base(), res=1200), basehot=J(*B_, base(5.), res=1200), basepop=J(*B_, base(0., 1.), res=1200), bare=J(*V_, drip('bare'), res=1200), seated=J(*V_, drip('seated'), res=1200), arm=J(*V_, drip('arm'), res=1200), cap=J(*V_, drip('cap'), 6, res=1200), cup=J((0, -8, 4.2), (.1, 0, .42), 2.1, cup, res=700))
+if __name__ == "__main__": main(JOBS, loops=("cap",))

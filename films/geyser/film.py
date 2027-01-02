@@ -18,8 +18,6 @@ ALLV = skia.Rect.MakeXYWH(0, -40, 1080, 1080)
 def img(c, name, a=1., r=ALLV):
     im = pic(name)
     if im and a > .01: c.drawImageRect(im, r, SAMP, P(Alphaf=min(1, a)))
-def frames(c, name, n, u):
-    q = clamp(u) * (n - 1); i = int(q); f = q - i; img(c, f"{name}/{i:03d}"); img(c, f"{name}/{min(i + 1, n - 1):03d}", f)
 def F(x, z): return 540 + 200 * x, 1000 - 200 * z
 KB = 1080 / 2.2
 def B(x, z): return 540 + KB * x, 500 - KB * (z - 2.45)
@@ -28,10 +26,10 @@ def shot(cam, at, span):
     cam, at = np.array(cam, float), np.array(at, float); d = cam - at; d /= np.linalg.norm(d); pos = at + d * span * 2.5; rt = np.cross((0, 0, 1), d); rt /= np.linalg.norm(rt); up = np.cross(d, rt)
     def f(*p): v = np.array(p, float) - pos; z = -v @ d; k = 2.5 * 1080 / z; return 540 + k * (v @ rt), 500 - k * (v @ up)
     return f
-VP = shot((-.5, -9, .55), (-.25, 0, .02), 2.6); NOZ = VP(-.36, 0, -.30)
+VP = shot((-.5, -9, .55), (-.25, 0, .02), 2.6); NOZ = VP(-.36, 0, -.30); PIV = VP(-.734, 0, .382)
 HEAT = Sim("heat", [(0, "#2f93e0"), (.30, "#57c6dc"), (.52, "#ffe06a"), (.74, "#ff962e"), (1, "#ff2f18")], 1.); SD = np.load(HERE / "sim/steam.npy", mmap_mode="r")
 def heatf(t): return float(np.interp(t, [0, T2, OFF1, STUCK, CUTS, T3, T4, T6, BURST, 99], [40, 40, 150, 175, 290, 300, 480, 640, HEAT.n - 2, HEAT.n - 1]))
-def temp(t): return float(np.interp(t, [0, T2, OFF1, STUCK, CUTS, T3, Z(3), T4, T6, BURST - .1], [20, 20, 60, 60, 90, 60, 92, 92, 99, 150]))
+def temp(t): return float(np.interp(t, [0, T2, OFF1, STUCK, CUTS, T3 - .01, T3, Z(3), T4, T6, BURST - .1], [20, 20, 60, 60, 90, 89, 60, 92, 92, 99, 150]))
 def hot(t):
     if t < T2: return .9
     if t < SEC - .05: return clamp(1 - (t - OFF1) * 4)
@@ -110,7 +108,7 @@ def hook(c, t):
         def both(c):
             if w < 1: house(c, t, "closed", 0.)
             if w > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(0, 0, 1080, 1000 * w)); house(c, t, "cut"); c.restore(); rect(c, 0, 1000 * w - 4, 1080, 8, "#ffffff", 1 - w ** 8)
-        def more(c): both(c); pin(c, t, 1, 230, 560, *F(-.33, 2.17), GUARD + .12, FAIL); pin(c, t, 2, 850, 560, *F(.33, 2.17), GUARD + .30, FAIL + .14); pin(c, t, 3, 230, 745, *F(-.60, 1.37), GUARD + .48, FAIL + .28)
+        def more(c): both(c); pin(c, t, 1, 230, 560, *F(-.33, 2.17), GUARD + .12, FAIL); pin(c, t, 2, 790, 620, *F(.33, 2.17), GUARD + .30, FAIL + .14); pin(c, t, 3, 230, 745, *F(-.60, 1.37), GUARD + .48, FAIL + .28)
         view(c, more, z); red(c, .22 * math.exp(-max(0, t - FAIL - .28) * 2.5) * (t > FAIL))
     title(c, t, "GEYSER BOMB", "KAISE BANTA HAI?"); caps(c, t); note(c, "samjhane ke liye: andar ka hissa kaat kar dikhaya hai")
 WIRE = (((-.86, 1.97), (-.74, 1.96), (-.66, 2.02), (-.60, 2.12), (-.54, 2.14)), ((-.12, 2.14), (-.04, 2.10), (.04, 2.10), (.14, 2.14)), ((.51, 2.20), (.58, 2.26), (.50, 2.36), (.36, 2.385), (.23, 2.40)))
@@ -135,25 +133,31 @@ def inside(c, t):
 def swell(c, t):
     """both have failed; the warm water needs room for one more cup"""
     frame_(c); p = pres(t)
-    def d(c): house(c, t, "cut", 1.5 * p, drops=False); push(c, t, p * 1.4) if p > .02 else None; pin(c, t, 1, 250, 600, *F(-.33, 2.17), T3 - .5, T3 - .4, SWELL - .1); pin(c, t, 2, 830, 600, *F(.33, 2.17), T3 - .5, T3 - .25, SWELL - .1)
+    def d(c): house(c, t, "cut", 1.5 * p, drops=False); push(c, t, p * 1.4) if p > .02 else None; pin(c, t, 1, 270, 640, *F(-.33, 2.17), T3 - .5, T3 - .4, SWELL - .1); pin(c, t, 2, 790, 640, *F(.33, 2.17), T3 - .5, T3 - .25, SWELL - .1)
     view(c, d, cams(t, [(0, 540, 430, 1.35), (SWELL - .2, 540, 360, 1.95), (CUPS - .35, 700, 400, 1.55)])); s = spring(t, CUPS - .05, 1.9, .5)
     if s > .02: c.save(); c.translate(820, PY + 560 + 6 * math.sin(t * 2.4)); c.scale(s, s); c.drawCircle(0, 0, 232, P(AntiAlias=True, Color4f=C("#0b1020", .88))); img(c, "cup", 1., skia.Rect.MakeXYWH(-175, -200, 350, 350)); [c.drawPath(wisp(t, i), P(AntiAlias=True, Style=P.kStroke_Style, StrokeWidth=9, StrokeCap=P.kRound_Cap, Color4f=C("#ffffff", .5))) for i in range(3)]; txt(c, "+1 CUP", 0, 168, 78, "#ffd23a"); c.restore()
-    head(c, t, 0, "DONO FAIL", T3 + .03, SWELL - .15, col=RED_); head(c, t, 0, "garam paani PHAILTA hai", SWELL - .1, CUPS - .1); head(c, t, 0, "15 LITRE + 1 CUP", CUPS - .05); degree(c, t, temp(t), x=180); pbar(c, t, SWELL - .05); caps(c, t); note(c, "15 L paani, 15 se 60 degree tak: karib 240 ml zyada" if t > SWELL else "ab bijli koi nahi rok raha")
+    head(c, t, 0, "DONO FAIL", T3 + .03, SWELL - .15, col=RED_); head(c, t, 0, "garam paani PHAILTA hai", SWELL - .1, CUPS - .1); head(c, t, 0, "15 LITRE + 1 CUP", CUPS - .05); degree(c, t, temp(t), x=180); pbar(c, t, SWELL - .05); caps(c, t); note(c, "60 degree tak hi itna (karib 240 ml), aage aur zyada" if t > SWELL else "ab bijli koi nahi rok raha")
 def wisp(t, i):
     p = skia.Path(); x = -46 + i * 40
     for k in range(13): v = k / 12; q = (x + 11 * math.sin(v * 7 - t * 4 + i * 2) * (.3 + v), -128 - 74 * v); p.moveTo(*q) if k == 0 else p.lineTo(*q)
     return p
+def brass(c, t, lift=0., cap=0.):
+    """the valve from close; lift turns the lever up, cap screws the cap on"""
+    img(c, "bare"); v = out(cap, .90, .10)
+    if 0 < cap < 1: c.save(); c.translate(0, 560 * (1 - cap) ** 1.0); q = cap * 30; i = int(q); img(c, f"cap/{i % 6:03d}"); c.restore()
+    if v > 0: img(c, "seated", v)
+    c.save(); c.translate(*PIV); c.rotate(-54 * lift); c.translate(-PIV[0], -PIV[1]); img(c, "arm"); c.restore()
 def guard3(c, t):
     frame_(c); p = pres(t); go = THIRD - .22
     if t < go: view(c, lambda c: (house(c, t, "cut", 4 * p, drops=False), push(c, t, p * 1.3)), (540, 360, 1.72 + .10 * (t - T4))); head(c, t, 0, "JAGAH NAHI, toh PRESSURE", T4 + .03, go - .05); red(c, .12 * p)
-    else: view(c, lambda c: (img(c, "lever/000"), dripping(c, t, *NOZ, 1100, 27, DRIP - .06), sheen(c, t)), cams(t, [(0, 560, 480, 1.0), (DRIP - .2, 450, 600, 1.22)])); head(c, t, 3, "SAFETY VALVE", go + .05, col=BLU); tick(c, 850, PY + 180, 92 * spring(t, DRIP + .55, 2., .5), 1.) if t > DRIP + .55 else None
+    else: view(c, lambda c: (brass(c, t), dripping(c, t, *NOZ, 1100, 27, DRIP - .06), sheen(c, t)), cams(t, [(0, 560, 480, 1.0), (DRIP - .2, 450, 600, 1.22)])); head(c, t, 3, "SAFETY VALVE", go + .05, col=BLU); tick(c, 220, PY + 720, 100 * spring(t, DRIP + .55, 2., .5), 1.) if t > DRIP + .55 else None
     pbar(c, t); caps(c, t); note(c, "yahi boond pressure ko bahar nikaalti hai" if t > DRIP else "safety valve: geyser ke neeche, thande paani ke pipe par")
 def plugged(c, t):
-    frame_(c); u = inout(t, PLUG - .25, .62); done = t > PLUG + .30
-    view(c, lambda c: (frames(c, "plug", 12, u), dripping(c, t, *NOZ, 1100 if u < .02 else NOZ[1] + 210 * (1 - u), 27, -1e9, PLUG - .15), sheen(c, t)), cams(t, [(0, 450, 600, 1.22), (PLUG - .3, 470, 590, 1.36)])); red(c, .34 * math.exp(-max(0, t - PLUG - .3) * 1.8) * done + .10 * done); cross(c, 800, PY + 720, 140, spring(t, PLUG + .30, 2.1, .45), RED_); head(c, t, 0, "HUM kya karte hain?", T5 + .03, PLUG, col=RED_); head(c, t, 3, "ye bhi BAND!", PLUG + .05, col=RED_); pbar(c, t); caps(c, t); note(c, "tapakta nozzle band karna sabse badi galti")
+    frame_(c); u = clamp((t - PLUG + .30) / .62); u = 1 - (1 - u) ** 1.6; done = t > PLUG + .30
+    view(c, lambda c: (brass(c, t, 0., u), dripping(c, t, *NOZ, 1100 if u < .02 else NOZ[1] + 420 * (1 - u), 27, -1e9, PLUG - .2), sheen(c, t)), cams(t, [(0, 450, 600, 1.22), (PLUG - .3, 470, 590, 1.36)])); red(c, .34 * math.exp(-max(0, t - PLUG - .3) * 1.8) * done + .10 * done); cross(c, 800, PY + 720, 140, spring(t, PLUG + .30, 2.1, .45), RED_); head(c, t, 0, "HUM kya karte hain?", T5 + .03, PLUG, col=RED_); head(c, t, 3, "ye bhi BAND!", PLUG + .05, col=RED_); pbar(c, t); caps(c, t); note(c, "tapakta nozzle band karna sabse badi galti")
 def burst_(c, t):
-    frame_(c); p = pres(t); u = t - BURST; hundred = A(6, "पार")
-    if u < 0: k = clamp((t - T6) / (BURST - T6)); view(c, lambda c: (house(c, t, "cut", 2 + 11 * k ** 2, drops=False), push(c, t, .5 + .6 * k)), cams(t, [(0, 540, 380, 1.5), (A(6, "दबाव") - .2, 540, 350, 1.85), (A(6, "जैसे") - .1, 540, 420, 1.35)])); red(c, .10 + .22 * k ** 2 * (.7 + .3 * math.sin(t * 14))); degree(c, t, temp(t)); head(c, t, 0, "100°C paar, par UBLA NAHI", hundred - .1, BURST, col=RED_); pbar(c, t, 0, BURST)
+    frame_(c); p = pres(t); u = t - BURST
+    if u < 0: k = clamp((t - T6) / (BURST - T6)); view(c, lambda c: (house(c, t, "cut", 2 + 11 * k ** 2, drops=False), push(c, t, .5 + .6 * k)), cams(t, [(0, 540, 380, 1.5), (A(6, "दबाव") - .2, 540, 350, 1.85), (A(6, "जैसे") - .1, 540, 420, 1.35)])); red(c, .10 + .22 * k ** 2 * (.7 + .3 * math.sin(t * 14))); degree(c, t, temp(t)); head(c, t, 0, "PAANI 100°C ke PAAR", T6 + .03, A(6, "पर") - .1, col=RED_); head(c, t, 0, "phir bhi UBLA NAHI", A(6, "पर") - .05, BURST, col=RED_); pbar(c, t, 0, BURST)
     else:
         view(c, lambda c: boom(c, u), (540, 500, 1.06)); s = spring(t, STEAM - .05, 1.9, .5)
         if s > .02: n = int(round(2200 * inout(t, STEAM - .05, .7) / 50) * 50); c.save(); c.translate(540, PY + 470); c.scale(s, s); rrect(c, -440, -190, 880, 380, 60, "#0b1020", .90, .3); txt(c, f"{n:,} LITRE", 0, -62, 150, "#ffd23a"); txt(c, "BHAAP, ek jhatke mein", 0, 92, 74, "#ffffff"); c.restore()
@@ -164,10 +168,10 @@ def care(c, t):
     if t < LAST - .12:
         v = inout(t, LEVER - .12, .45); gush = clamp((v - .35) / .4)
         def d(c):
-            frames(c, "lever", 8, v); dripping(c, t, *NOZ, 1100, 27, -1e9, LEVER - .15)
+            brass(c, t, v); dripping(c, t, *NOZ, 1100, 27, -1e9, LEVER - .15)
             if gush > 0: x, y = NOZ; p = skia.Path(); w = [30 + 5 * math.sin(t * 31 + i * 1.3) for i in range(12)]; pts = [(x - w[i] * gush * (1 + .03 * i) + 3 * math.sin(t * 23 - i), y + i * 64) for i in range(12)]; qts = [(x + w[i] * gush * (1 + .03 * i) + 3 * math.sin(t * 27 - i), y + i * 64) for i in range(12)]; p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:] + qts[::-1]]; p.close(); c.drawPath(p, P(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(x - 34, 0), (x + 34, 0)], [C("#5ab0e8", .9).toColor(), C("#e6f7ff", .95).toColor(), C("#3a92d4", .9).toColor()]))); [drop(c, x + random.Random(i).uniform(-90, 90) * ((t * 2 + i * .13) % 1), y + 900 * ((t * 2 + i * .13) % 1), 9, .8) for i in range(12)]
             sheen(c, t)
-        view(c, d, cams(t, [(0, 450, 590, 1.22), (m - .15, 540, 480, 1.0)])); head(c, t, 0, "TAPAKNE DO", T7 + .03, m - .15, col=GRN, z=100); head(c, t, 0, "LEVER: mahine mein 1 baar", m - .1, col=GRN); tick(c, 850, PY + 190, 92 * (spring(t, A(7, "टपकने"), 2., .5) * clamp((m - .2 - t) / .12) + spring(t, LEVER + .45, 2., .5)), 1.) if t > A(7, "टपकने") else None; note(c, "garam karte waqt thoda tapakna theek hai" if t < m else "paani nikla, matlab valve zinda hai"); caps(c, t)
+        view(c, d, cams(t, [(0, 450, 590, 1.22), (m - .15, 540, 480, 1.0)])); head(c, t, 0, "TAPAKNE DO", T7 + .03, m - .15, col=GRN, z=100); head(c, t, 0, "LEVER: mahine mein 1 baar", m - .1, col=GRN); tick(c, 220, PY + 720, 100 * (spring(t, A(7, "टपकने"), 2., .5) * clamp((m - .2 - t) / .12) + spring(t, LEVER + .45, 2., .5)), 1.) if t > A(7, "टपकने") else None; note(c, "garam karte waqt thoda tapakna theek hai" if t < m else "paani nikla, matlab valve zinda hai"); caps(c, t)
     else:
         q = clamp(1 - (t - SWOFF) * 6); view(c, lambda c: house(c, t, "closed", 0., led=q), cams(t, [(0, 760, 520, 1.5), (LAST + .1, 800, 540, 1.62)])); c.drawPaint(P(Color4f=C("#0b1020", .62 * out(t, LAST, .3)))); yaad(c, t, [("garam hote waqt TAPKE", "TAPAKNE do", LAST + .12, "#1f5fc0"), ("mahine mein 1 baar", "LEVER uthakar dekho", LAST + .34, "#1f8a4a"), ("nahaane se pehle", "SWITCH band", A(7, "स्विच"), "#c8281c")], LAST - .02, y=850); s = spring(t, Zl7 + .25, 2., .5); plate(c, 540, 1550, "ye video", "ghar ke GROUP mein bhejo", s * (1 + .018 * math.sin(t * 5)), "#ffd23a", "#2a1408", 80, -1.5); txt(c, "hamesha tapke, ya kabhi na tapke? mechanic ko dikhao", 540, 1700, 36, "#c8d2e8", out(t, Zl7 + .1, .3), f=5)
 Zl7 = Z(7)

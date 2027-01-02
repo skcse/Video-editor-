@@ -148,4 +148,4 @@ From the reel by fewshot.studio, in Hindi, 3D, 150 s: "Barrier pehle khula, pais
 | Delhi ki zameen ke neeche metro kaise bani (underground tunnel) | 838K | 2 months | 4.8K | 250 |
 | Gas Cylinder Safety: Never Make These Mistakes at Home | 2.5M | 2 weeks | 5.2K | 94 |
 
-**Make next, in this order:** Lift beech mein ruk gayi, Ab TUM? · Geyser bam kyun ban jaata hai? (winter, now) · Bike ka brake fail, Ab TUM? · Dam kaise banta hai? · Metro ki tunnel. **check** every fact; own story, own pictures, never a copy.
+**Make next, in this order:** Geyser bam kyun ban jaata hai? ✅ (films/geyser) · Lift beech mein ruk gayi, Ab TUM? · Bike ka brake fail, Ab TUM? · Dam kaise banta hai? · Metro ki tunnel. **check** every fact; own story, own pictures, never a copy.

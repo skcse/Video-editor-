@@ -380,6 +380,27 @@ Chaudai samjhane ke liye badi dikhayi hai. Awaaz aur animation: AI aur code ki m
 
 **Pinned comment:** Agla kya kholein: metro ki tunnel, dam, ya Chenab pul? 👇
 
+### 23. geyser-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Geyser BOMB kaise ban jaata hai? 💣 Ye boond mat rokna #shorts
+
+**Description:**
+Geyser se paani tapakta dekha, aur nozzle band kar diya? Ruko. Yahi boond use bomb banne se rokti hai.
+1️⃣ Thermostat: paani garam hote hi bijli band.
+2️⃣ Cut-out: thermostat atak jaaye toh ye bijli kaat deta hai.
+3️⃣ Safety valve: garam paani phailta hai, aur extra paani boond-boond bahar nikalta hai.
+✅ Garam hote waqt thoda tapke, toh tapakne do. Valve ya uske pipe ko kabhi band mat karo.
+✅ Mahine mein ek baar valve ka lever uthao: paani nikla, matlab valve chal raha hai. Lever na ho toh mechanic se check karao.
+✅ Nahaane se pehle geyser ka switch band.
+⚠️ Hamesha tapakta rahe, ya kabhi na tapke? Mechanic ko dikhao.
+Hisaab: 15 litre paani 15 se 60 degree tak karib 240 ml phailta hai. 2,200 litre bhaap ek andaaza hai: tank 150 degree par phate toh. Lever aur tapakne ki jaankari: Haier India.
+Ye video bijli wale storage geyser ke baare mein hai. Andar ka hissa samjhane ke liye kaat kar dikhaya hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#geyser #winter #safety #bathroom #aisakyun #hinglish
+
+**Pinned comment:** Aapka geyser tapakta hai? Aap ab tak kya karte the: tapakne dete the, ya band kar dete the? 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)

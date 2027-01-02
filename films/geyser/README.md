@@ -13,5 +13,5 @@ A storage geyser cut open: three guards keep it safe, and the third one is the d
 
 1. Voice, relaxed: `python ../voice/talk.py geyser A:12 B:12 C:12 D:12`; check with `../voice/check.py`
 2. `python3 align_long.py A=12 B=12 C=12 D=12`, `python3 snap.py`, `python3 fixtimes.py`
-3. `python3 sim.py`, blender-python `things.py objects` (big pictures `--samples 24`, `lever,plug` 12)
+3. `python3 sim.py`, blender-python `things.py objects` (`--samples 24`)
 4. `python3 sound.py`, `python3 film.py ../../out/geyser-short.mp4 --audio audio/mix.wav`
