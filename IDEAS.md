@@ -108,6 +108,21 @@ From the reel by kkexplains2026, 105 s, 1.19M likes in three days: "This man in 
 
 More ideas of other kinds ("Pakad sakte ho?", rights, money) are in `NEXT_VIDEOS.md`: petrol pump, SIMs in your name, fake 60% off, UPI AutoPay, QR code, hallmark gold.
 
+# Outlier Desk, 2 January 2027
+
+`python3 tools/outlier_desk.py OUT.json [topic ...]` looks through Hindi and Hinglish Shorts and finds videos of channels that did far better than that channel's usual video (idea from https://www.instagram.com/reel/DhjLSt6uJc_/). A small channel with a huge video means: the topic did it, not the name. First run, only fresh ones:
+
+| Video | Views | Age | Channel size | Times its usual |
+|---|---|---|---|---|
+| What to Do If Your Bike Brakes Fail? | 19M | 5 days | 57K | 2,815 |
+| Lift Mein Phas Jaye To Kya Kare? Ye Galti Mat Karna | 681K | 5 days | 1.5K | 592 |
+| How Dams Are Built via 3D Animation | 565K | 17 hours | 468 | 290 |
+| Why Do Geysers Explode? What Happens When the Thermostat Fails | 4.3M | 4 weeks | 344K | 287 |
+| Delhi ki zameen ke neeche metro kaise bani (underground tunnel) | 838K | 2 months | 4.8K | 250 |
+| Gas Cylinder Safety: Never Make These Mistakes at Home | 2.5M | 2 weeks | 5.2K | 94 |
+
+**Make next, in this order:** Lift beech mein ruk gayi, Ab TUM? · Geyser bam kyun ban jaata hai? (winter, now) · Bike ka brake fail, Ab TUM? · Dam kaise banta hai? · Metro ki tunnel. **check** every fact; own story, own pictures, never a copy.
+
 # Reels still to learn from
 Instagram refused these on 1 January 2027 (too many requests). Open one at a time, with a long rest between.
 - https://www.instagram.com/reel/Dg7n1kPT0AW/
