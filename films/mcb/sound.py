@@ -1,5 +1,5 @@
 """Soundtrack for the MCB short: crackle, a heart, switches that fall with a clack. python3 sound.py -> audio/mix.wav"""
-import sys, pathlib
+import sys, math, pathlib
 import script; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "upi-long"))
 import film as F
 from tune import *
