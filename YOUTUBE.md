@@ -279,20 +279,21 @@ Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se
 
 **Pinned comment:** Aapke saath kabhi hua? Paisa kitne din mein wapas aaya? 👇
 
-## Posting plan from 2 January 2027 (one a day, 7 pm India time)
+## Posting plan from 2 January 2027 (one a day)
 
-| Day | Video | Why then |
-|---|---|---|
-| Sat 2 Jan | 18 Angeethi | cold nights now |
-| Sun 3 Jan | 19 Kohre mein high beam | fog season, people drive back from the weekend |
-| Mon 4 Jan | 21 Gas leak (1906) | for families, good to share |
-| Tue 5 Jan | 20 Brake fail. Ab TUM? | the strongest topic by views of similar videos |
-| Wed 6 Jan | 16 Flight late | fog delays flights |
-| Thu 7 Jan | 22 Samundar mein khamba | no season, a change of subject |
-| Fri 8 Jan | 17 ATM | money day |
-| Sat 9 Jan | fake payment screenshot | shopkeepers, weekend |
+1:30 pm India time: Hindi Shorts did better around then than at 7 pm in a benchmark of Hindi channels (past year). To be tested on our own channel.
 
-After a week compare "Viewed vs swiped away" and "Stayed to watch" of the new ones with the older ones, and make more of the format that holds people best.
+| Day | Video |
+|---|---|
+| Sat 2 Jan | 18 Angeethi (live since the morning) |
+| Sun 3 Jan | 20 Brake fail. Ab TUM? |
+| Mon 4 Jan | 19 Kohre mein high beam |
+| Tue 5 Jan | 21 Gas leak (1906) |
+| Wed 6 Jan | 17 ATM |
+| Thu 7 Jan | 22 Samundar mein khamba |
+| Fri 8 Jan | 10 Fake payment screenshot |
+
+16 Flight is live since 1 January.
 
 ### 18. angeethi-short.mp4 (playlist: Cheezein Kyun?)
 
