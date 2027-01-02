@@ -8,7 +8,7 @@ chapters([(0, "bare", LOW, 0), (F.T2, "tease", HAPPY, 0), (F.T3, "bare", LOW, 0)
 holes(mus, [(F.ZAP - .1, F.WHY - .1, .2), (F.WHY - .1, Zl(1) + .1, .12), (F.DOWN - .2, F.DOWN + .5, .2), (F.LIFE, F.TENTH, .3), (F.TRIP - .25, F.TRIP + .5, .12), (F.NOT - .2, F.NOT + .8, .3)])
 def crackle(d): t = tt(d); g = np.interp(t, np.arange(0, d + .05, .018), (rng.uniform(0, 1, len(np.arange(0, d + .05, .018))) > .45) * rng.uniform(.3, 1, len(np.arange(0, d + .05, .018)))); return (filt(noise(d), [1200, 9000], "band") * g + .5 * np.sign(np.sin(pi2 * 100 * t)) * .35 * (.6 + .4 * g)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .05)
 def snap(): t = tt(.25); return filt(noise(.25), [300, 8000], "band") * np.exp(-t / .03) * 1.4 + np.sin(pi2 * 90 * t) * np.exp(-t / .05)
-def clack(k=1.): t = tt(.16); return filt(noise(.16), [500, 6000], "band") * np.exp(-t / .010) + .9 * np.sin(pi2 * 170 * k * t) * np.exp(-t / .035) + .4 * np.pad(filt(noise(.10), [900, 7000], "band") * np.exp(-tt(.10) / .008), (int(SR * .05), 0))[:len(t)]
+def clack(k=1.): t = tt(.16); return filt(noise(.16), [500, 6000], "band") * np.exp(-t / .010) + .9 * np.sin(pi2 * 170 * k * t) * np.exp(-t / .035) + .4 * np.pad(filt(noise(.12), [900, 7000], "band") * np.exp(-tt(.12) / .008), (int(SR * .05), 0))[:len(t)]
 def hum(d, f=100): t = tt(d); return (np.sin(pi2 * f * t) + .5 * np.sin(pi2 * 2 * f * t) + .25 * np.sin(pi2 * 3 * f * t)) * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .05)
 def rise(d, a, b): t = tt(d); f = a * (b / a) ** (t / d); return (np.sin(pi2 * np.cumsum(f) / SR) + .4 * np.sin(pi2 * 2 * np.cumsum(f) / SR)) * np.minimum(1, t / .2) * np.minimum(1, (d - t) / .05)
 def lub(k=1.): t = tt(.16); return np.sin(pi2 * np.cumsum(62 * k * (1 + .5 * np.exp(-t / .02))) / SR) * np.exp(-t / .05)

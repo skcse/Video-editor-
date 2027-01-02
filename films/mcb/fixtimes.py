@@ -5,7 +5,7 @@ KEEP, SR = .42, 48000
 HOLD = {}
 BEAT = {}      # silence after one word
 d = json.load(open("audio/words.json")); w = d["words"]
-FIX = ()      # (line, word, seconds)
+FIX = ((1, 9, 3.12), (2, 15, 8.20), (2, 16, 8.45), (6, 13, 34.94))      # (line, word, seconds)
 for l, j, a in FIX: q = w[str(l)][j]; q[0] = a; q[1] = max(a + .05, q[1])
 x = np.frombuffer(subprocess.run(f"ffmpeg -v error -i audio/voice.flac -f f32le -ac 1 -ar {SR} -".split(), capture_output=True, check=True).stdout, np.float32); h = SR // 50; e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-6); q = e < -44; cuts = []; i = 0
 while i < len(q):

@@ -401,6 +401,25 @@ Awaaz aur animation: AI aur code ki madad se.
 
 **Pinned comment:** Aapka geyser tapakta hai? Aap ab tak kya karte the: tapakne dete the, ya band kar dete the? 👇
 
+### 24. mcb-short.mp4 (playlist: Cheezein Kyun?)
+
+**Title:** Ghar mein MCB hai, phir bhi CURRENT kyun lagta hai? ⚡ #shorts
+
+**Description:**
+MCB laga hai, phir bhi current lag gaya? Kyunki MCB aapko nahi, taar ko bachata hai.
+⚡ 16 ampere wala MCB tab girta hai jab taar mein usse zyada current jaaye.
+❤️ Par sirf 0.1 ampere bhi dil ki dhadkan bigaad sakta hai. MCB ko iska pata bhi nahi chalta.
+🛡️ Aapko bachata hai RCCB (30 mA): jitna current gaya, utna wapas nahi aaya, toh turant bijli band.
+✅ Mahine mein ek baar RCCB ka TEST button dabao. Gir gaya toh theek, lever wapas upar karo.
+❌ Nahi gira, ya ghar mein RCCB hai hi nahi? Electrician ko bulao.
+⚠️ Earthing bhi zaroori hai. Board ka kaam khud mat karo.
+0.1 ampere ki jaankari: NIOSH (CDC). Sharir mein current ka raasta samjhane ke liye dikhaya hai.
+Awaaz aur animation: AI aur code ki madad se.
+
+#mcb #rccb #electricity #safety #aisakyun #hinglish
+
+**Pinned comment:** Apne board mein dekho: RCCB (TEST button wala) hai ya nahi? HAI ya NAHI likho 👇
+
 ## Long videos
 
 ### 1. upi-long.mp4 (playlist: Paisa Kyun?)
