@@ -7,3 +7,4 @@ public/clips/*
 public/music/*
 !public/clips/.gitkeep
 !public/music/.gitkeep
+__pycache__/
