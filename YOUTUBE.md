@@ -279,19 +279,16 @@ Ye jaankari hai, legal advice nahi. Awaaz aur animation: AI aur code ki madad se
 
 **Pinned comment:** Aapke saath kabhi hua? Paisa kitne din mein wapas aaya? 👇
 
-## Posting plan from 2 January 2027 (one a day)
+## Posting plan from 2 January 2027 (two a day)
 
-1:30 pm India time: Hindi Shorts did better around then than at 7 pm in a benchmark of Hindi channels (past year). To be tested on our own channel.
+7:00 am and 1:30 pm India time: Hindi Shorts did better around then than at 7 pm in a benchmark of Hindi channels (past year). To be tested on our own channel.
 
-| Day | Video |
-|---|---|
-| Sat 2 Jan | 18 Angeethi (live since the morning) |
-| Sun 3 Jan | 20 Brake fail. Ab TUM? |
-| Mon 4 Jan | 19 Kohre mein high beam |
-| Tue 5 Jan | 21 Gas leak (1906) |
-| Wed 6 Jan | 17 ATM |
-| Thu 7 Jan | 22 Samundar mein khamba |
-| Fri 8 Jan | 10 Fake payment screenshot |
+| Day | 7:00 am | 1:30 pm |
+|---|---|---|
+| Sat 2 Jan | 18 Angeethi (live at 8:14) | 20 Brake fail. Ab TUM? |
+| Sun 3 Jan | 21 Gas leak (1906) | 19 Kohre mein high beam |
+| Mon 4 Jan | 17 ATM | 22 Samundar mein khamba |
+| Tue 5 Jan | 10 Fake payment screenshot | |
 
 16 Flight is live since 1 January.
 
